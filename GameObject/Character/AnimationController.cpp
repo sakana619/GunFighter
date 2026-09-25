@@ -58,7 +58,7 @@ void AnimationController::Update(float deltaTime)
 
 	}
 
-	if (m_modelHandle[m_index][m_motionFrame % m_modelHandle[m_index].size()] == 0) {
+	if (m_modelHandle[m_index][m_motionFrame] >= m_modelHandle[m_index].size()) {
 
 		if (m_isLoop) {
 

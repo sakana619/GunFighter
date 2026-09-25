@@ -2,6 +2,8 @@
 #include"../GameObject/GameObject.h"
 #include<vector>
 
+class AnimationController;
+
 /// <summary>
 /// キャラクターの基底クラス
 /// </summary>
@@ -11,7 +13,7 @@ class CharacterBase :public GameObject
 public:
 
 	CharacterBase();
-	~CharacterBase()override = default;
+	virtual ~CharacterBase()override = default;
 
 	virtual void Init()override = 0;
 	virtual void Update(float deltaTime)override = 0;
@@ -39,6 +41,11 @@ protected:
 	/// 画像
 	/// </summary>
 	std::vector<std::vector<int>>m_graphHandle;
+
+	/// <summary>
+	/// アニメーション管理
+	/// </summary>
+	std::unique_ptr<AnimationController>m_animController;
 
 	/// <summary>
 	/// 落下速度

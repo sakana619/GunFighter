@@ -139,10 +139,13 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="GameObject\Character\AnimationController.cpp" />
+    <ClCompile Include="GameObject\Character\CharacterBase.cpp" />
     <ClCompile Include="GameObject\Component\Collision.cpp" />
     <ClCompile Include="GameObject\Component\CollisionJudge.cpp" />
     <ClCompile Include="GameObject\GameObject.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="GameObject\Character\Player\Player.cpp" />
     <ClCompile Include="Scene\SceneBase.cpp" />
     <ClCompile Include="Scene\SceneManager.cpp" />
     <ClCompile Include="System\GameSetting.cpp" />
@@ -154,10 +157,14 @@
     <Image Include="Image\Cloud.png" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="GameObject\Character\Animation.h" />
+    <ClInclude Include="GameObject\Character\AnimationController.h" />
+    <ClInclude Include="GameObject\Character\CharacterBase.h" />
     <ClInclude Include="GameObject\Component\Collision.h" />
     <ClInclude Include="GameObject\Component\CollisionJudge.h" />
     <ClInclude Include="GameObject\Component\Transform.h" />
     <ClInclude Include="GameObject\GameObject.h" />
+    <ClInclude Include="GameObject\Character\Player\Player.h" />
     <ClInclude Include="Scene\SceneBase.h" />
     <ClInclude Include="Scene\SceneManager.h" />
     <ClInclude Include="System\Game.h" />
