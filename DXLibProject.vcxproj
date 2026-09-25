@@ -139,89 +139,15 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Scene\ResultScene.cpp" />
-    <ClCompile Include="System\SoundManager.cpp" />
-    <ClCompile Include="Utility\FadeManager.cpp" />
-    <ClCompile Include="UI\CanAttackUI.cpp" />
-    <ClCompile Include="Scene\TitleScene.cpp" />
-    <ClCompile Include="UI\UIBillboard.cpp" />
-    <ClCompile Include="UI\UIImage.cpp" />
-    <ClCompile Include="UI\UIManager.cpp" />
-    <ClCompile Include="UI\UIBase.cpp" />
-    <ClCompile Include="Utility\Input.cpp" />
-    <ClCompile Include="Utility\Loader\LoadData.cpp" />
-    <ClCompile Include="World\GameObjectManager.cpp" />
-    <ClCompile Include="World\Component\AttackCollision.cpp" />
-    <ClCompile Include="World\Component\Collision.cpp" />
-    <ClCompile Include="World\Component\CollisionJudge.cpp" />
-    <ClCompile Include="World\Map\MapObjectModelAssignor.cpp" />
-    <ClCompile Include="World\Map\MapData.cpp" />
-    <ClCompile Include="World\Map\MapObject.cpp" />
-    <ClCompile Include="World\Map\Map.cpp" />
-    <ClCompile Include="World\Chara\CharacterBase.cpp" />
-    <ClCompile Include="World\Chara\AnimationController.cpp" />
-    <ClCompile Include="Camera\Camera.cpp" />
-    <ClCompile Include="System\Time.cpp" />
-    <ClCompile Include="World\Chara\Enemy\EnemyManager.cpp" />
-    <ClCompile Include="World\Chara\Enemy\EnemyBee.cpp" />
-    <ClCompile Include="World\Chara\Enemy\EnemyBase.cpp" />
-    <ClCompile Include="World\Chara\Player.cpp" />
-    <ClCompile Include="World\GameObject.cpp" />
-    <ClCompile Include="Scene\GameScene.cpp" />
+    <ClCompile Include="InputKey.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="Scene\SceneBase.cpp" />
-    <ClCompile Include="Scene\SceneManager.cpp" />
-    <ClCompile Include="System\GameSetting.cpp" />
-    <ClCompile Include="Utility\Vector3.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Image\Cloud.png" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Scene\ResultScene.h" />
-    <ClInclude Include="System\SoundManager.h" />
-    <ClInclude Include="Utility\FadeManager.h" />
-    <ClInclude Include="UI\CanAttackUI.h" />
-    <ClInclude Include="Scene\TitleScene.h" />
-    <ClInclude Include="UI\UIBillboard.h" />
-    <ClInclude Include="UI\UIImage.h" />
-    <ClInclude Include="UI\UIManager.h" />
-    <ClInclude Include="UI\UIBase.h" />
-    <ClInclude Include="Utility\Input.h" />
-    <ClInclude Include="Utility\Loader\DataBinder.h" />
-    <ClInclude Include="Utility\Loader\DataConvert.h" />
-    <ClInclude Include="Utility\Loader\DataLoader.h" />
-    <ClInclude Include="Utility\Loader\LoadData.h" />
-    <ClInclude Include="World\Component\AttackInfo.h" />
-    <ClInclude Include="World\GameObjectManager.h" />
-    <ClInclude Include="World\Component\AttackCollision.h" />
-    <ClInclude Include="World\Component\Collision.h" />
-    <ClInclude Include="World\Component\CollisionJudge.h" />
-    <ClInclude Include="World\Map\GoalData.h" />
-    <ClInclude Include="World\Map\MapObjectModelAssignor.h" />
-    <ClInclude Include="World\Map\MapData.h" />
-    <ClInclude Include="World\Map\MapObject.h" />
-    <ClInclude Include="World\Map\Map.h" />
-    <ClInclude Include="World\Chara\CharacterBase.h" />
-    <ClInclude Include="World\Chara\Enemy\EnemyData.h" />
-    <ClInclude Include="World\Chara\AnimationController.h" />
-    <ClInclude Include="World\Chara\Animation.h" />
-    <ClInclude Include="Camera\Camera.h" />
-    <ClInclude Include="System\Time.h" />
-    <ClInclude Include="World\Chara\Enemy\EnemyManager.h" />
-    <ClInclude Include="World\Chara\Enemy\EnemyBee.h" />
-    <ClInclude Include="World\Chara\Enemy\EnemyBase.h" />
-    <ClInclude Include="Utility\Color.h" />
-    <ClInclude Include="Utility\MyMath.h" />
-    <ClInclude Include="World\Chara\Player.h" />
-    <ClInclude Include="World\Component\Transform.h" />
-    <ClInclude Include="World\GameObject.h" />
-    <ClInclude Include="Scene\GameScene.h" />
-    <ClInclude Include="Scene\SceneBase.h" />
-    <ClInclude Include="Scene\SceneManager.h" />
-    <ClInclude Include="System\Game.h" />
-    <ClInclude Include="System\GameSetting.h" />
-    <ClInclude Include="Utility\Vector3.h" />
+    <ClInclude Include="InputKey.h" />
+    <ClInclude Include="Literal.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
