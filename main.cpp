@@ -20,10 +20,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	// 描画先を裏面にセット
 	SetDrawScreen(DX_SCREEN_BACK);
 
-	GameSetting* pGameSet;
-	pGameSet = new GameSetting;
-	pGameSet->InitDxLib3D();
-
 	SceneManager* pSceneMgr;
 	pSceneMgr = new SceneManager();
 	pSceneMgr->Init();
@@ -39,9 +35,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 		ClearDrawScreen();		// 画面の初期化
 		clsDx();				// デバッグ文字の初期化
-
-		//printfDx("FPS %f\n", Time::GetFPS());
-		//printfDx("deltaTime %f\n", Time::GetDeltaTime());
 
 		pSceneMgr->Update();
 		pSceneMgr->Draw();

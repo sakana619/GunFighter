@@ -1,0 +1,58 @@
+#pragma once
+#include"../GameObject/GameObject.h"
+#include<vector>
+
+/// <summary>
+/// キャラクターの基底クラス
+/// </summary>
+class CharacterBase :public GameObject
+{
+
+public:
+
+	CharacterBase();
+	~CharacterBase()override = default;
+
+	virtual void Init()override = 0;
+	virtual void Update(float deltaTime)override = 0;
+	virtual void Draw()override = 0;
+	virtual void End()override;
+
+	/// <summary>
+	/// 衝突結果の解決を行う
+	/// </summary>
+	/// <param name="result"></param>
+	/// <param name="myData"></param>
+	/// <param name="otherData"></param>
+	/// <param name="other"></param>
+	virtual void ResolveCollision(
+		const Collision::Result result,
+		const CollisionData& myData,
+		const CollisionData& otherData,
+		CollisionTag other)override = 0;
+
+	bool IsDead()const { return m_isDead; }
+
+protected:
+
+	/// <summary>
+	/// 画像
+	/// </summary>
+	std::vector<std::vector<int>>m_graphHandle;
+
+	/// <summary>
+	/// 落下速度
+	/// </summary>
+	float m_fallSpeed;
+
+	/// <summary>
+	/// 体力
+	/// </summary>
+	int m_hp;
+
+	/// <summary>
+	/// 死亡しているか
+	/// </summary>
+	bool m_isDead;
+
+};

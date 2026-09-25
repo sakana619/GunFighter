@@ -13,10 +13,4 @@ public:
 	/// </summary>
 	void static InitWindow();
 
-	/// <summary>
-	/// 3D‚Ì•`‰æİ’è
-	/// </summary>
-	void InitDxLib3D();
-
 };
-

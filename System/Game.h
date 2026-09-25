@@ -23,9 +23,6 @@ namespace Game {
 	// 60FPSで動作させるので、1000000(マイクロ秒) / 60 (FPS)
 	constexpr int kElapsedTime = 16667;
 
-	//マイクロ秒を秒に直す
-	constexpr float kOneFrameSeconds = static_cast<float>(kElapsedTime) / 1000000.0f;
-
 	// ウィンドウモード
 	constexpr bool kWindowMode = true;
 

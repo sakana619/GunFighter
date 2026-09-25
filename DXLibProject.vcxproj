@@ -139,15 +139,34 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="InputKey.cpp" />
+    <ClCompile Include="GameObject\Component\Collision.cpp" />
+    <ClCompile Include="GameObject\Component\CollisionJudge.cpp" />
+    <ClCompile Include="GameObject\GameObject.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Scene\SceneBase.cpp" />
+    <ClCompile Include="Scene\SceneManager.cpp" />
+    <ClCompile Include="System\GameSetting.cpp" />
+    <ClCompile Include="System\Time.cpp" />
+    <ClCompile Include="Utility\FadeManager.cpp" />
+    <ClCompile Include="Utility\Vector3.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Image\Cloud.png" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="InputKey.h" />
-    <ClInclude Include="Literal.h" />
+    <ClInclude Include="GameObject\Component\Collision.h" />
+    <ClInclude Include="GameObject\Component\CollisionJudge.h" />
+    <ClInclude Include="GameObject\Component\Transform.h" />
+    <ClInclude Include="GameObject\GameObject.h" />
+    <ClInclude Include="Scene\SceneBase.h" />
+    <ClInclude Include="Scene\SceneManager.h" />
+    <ClInclude Include="System\Game.h" />
+    <ClInclude Include="System\GameSetting.h" />
+    <ClInclude Include="System\Time.h" />
+    <ClInclude Include="Utility\Color.h" />
+    <ClInclude Include="Utility\FadeManager.h" />
+    <ClInclude Include="Utility\MyMath.h" />
+    <ClInclude Include="Utility\Vector3.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -2,16 +2,11 @@
 #include<cassert>
 
 #include"DxLib.h"
-#include"GameScene.h"
-#include"ResultScene.h"
-#include"TitleScene.h"
 #include"SceneBase.h"
 #include"../System/Game.h"
-#include"../System/SoundManager.h"
 #include"../System/Time.h"
 #include"../Utility/Color.h"
 #include"../Utility/FadeManager.h"
-#include"../Utility/Input.h"
 
 SceneManager::SceneManager() :
 	m_pScene(nullptr),
@@ -27,12 +22,6 @@ SceneManager::~SceneManager()
 void SceneManager::Init()
 {
 
-	//m_pScene = new GameScene();
-	m_pScene = new ResultScene(Scene::ResultType::Clear);
-	//m_pScene = new TitleScene();
-
-	//BGMの読み込み
-	//SoundManager::GetInstance().Init();
 
 	assert(m_pScene);
 	//シーンの初期化
@@ -44,9 +33,6 @@ void SceneManager::Update()
 {
 	//経過時間を取得
 	float deltaTime = Time::GetDeltaTime();
-
-	//入力情報の更新
-	Input::Update();
 
 	//シーンの切り替え、更新
 	SceneBase* pScene = m_pScene->Update(deltaTime);
@@ -64,9 +50,6 @@ void SceneManager::Update()
 	}
 	//フェード処理の更新
 	FadeManager::GetInstance().Update(deltaTime);
-
-	//BGMフェードの更新
-	SoundManager::GetInstance().UpdateFade(deltaTime);
 
 	//次のシーンがあってフェードアウトが終わっていれば
 	if (m_pNextScene && !FadeManager::GetInstance().IsFadingOut()) {
@@ -106,8 +89,5 @@ void SceneManager::End()
 	}
 
 	delete m_pNextScene;
-
-	//サウンドの破棄
-	SoundManager::GetInstance().End();
 
 }

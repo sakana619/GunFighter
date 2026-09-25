@@ -14,16 +14,3 @@ void GameSetting::InitWindow()
 	ChangeWindowMode(Game::kWindowMode);
 
 }
-
-void GameSetting::InitDxLib3D()
-{
-	// Zバッファを使用する
-	SetUseZBuffer3D(true);
-	// Zバッファへの書き込みを行う
-	SetWriteZBuffer3D(true);
-	// ポリゴンの裏面を描画しない
-	SetUseBackCulling(true);
-
-	// 確認用に背景色を設定
-	SetBackgroundColor(112, 128, 128);
-}
