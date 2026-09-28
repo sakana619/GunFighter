@@ -8,6 +8,7 @@
 #include"../System/Time.h"
 #include"../Utility/Color.h"
 #include"../Utility/FadeManager.h"
+#include"../Utility/Input.h"
 
 SceneManager::SceneManager() :
 	m_pScene(nullptr),
@@ -35,6 +36,8 @@ void SceneManager::Update()
 {
 	//経過時間を取得
 	float deltaTime = Time::GetDeltaTime();
+
+	Input::Update();
 
 	//シーンの切り替え、更新
 	SceneBase* pScene = m_pScene->Update(deltaTime);

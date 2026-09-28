@@ -33,7 +33,7 @@ private:
 		Idle,
 		Run,
 		Jump,
-		Attack,
+		Shoot,
 		Dead,
 
 		MAX,

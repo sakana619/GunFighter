@@ -21,11 +21,19 @@ void SceneInGame::Init()
 
 SceneBase* SceneInGame::Update(float deltaTime)
 {
+
+	m_pPlayer->Update(deltaTime);
+
+	printfDx(" deltaTime %f\n",deltaTime);
+
 	return nullptr;
 }
 
 void SceneInGame::Draw()
 {
+
+	m_pPlayer->Draw();
+
 }
 
 void SceneInGame::End()

@@ -4,10 +4,19 @@
 #include<DxLib.h>
 #include<string>
 #include<cassert>
+#include"../Utility/Input.h"
 
 namespace {
-
+	//待機アニメーションのファイルパス
 	const char* const IDLE_ANIMATION_PATH = ".\\Resource\\Player\\Player-idle\\player-idle";
+	//走りアニメーションのファイルパス
+	const char* const RUN_ANIMATION_PATH = ".\\Resource\\Player\\player-run\\player-run";
+	//射撃アニメーションのファイルパス
+	const char* const SHOOT_ANIMATION_PATH = ".\\Resource\\Player\\Player-shoot\\player-shoot";
+	//死亡アニメーションのファイルパス
+	const char* const DEAD_ANIMATION_PATH = ".\\Resource\\Player\\Player-dead\\Player-dead";
+	//移動速度
+	constexpr float MOVE_SPEED = 100.0f;
 
 }
 
@@ -28,6 +37,20 @@ void Player::Init()
 
 void Player::Update(float deltaTime)
 {
+
+	m_animController->Update(deltaTime);
+
+	float moveSpeed = MOVE_SPEED * deltaTime;
+
+	if (Input::IsDown(PAD_INPUT_6)) {
+		m_transform.position.x += moveSpeed;
+	}
+
+	if (Input::IsDown(PAD_INPUT_4)) {
+		m_transform.position.x -= moveSpeed;
+	}
+
+
 }
 
 void Player::Draw()
@@ -49,7 +72,8 @@ void Player::PlayAction(Action action)
 {
 
 	m_state = action;
-	//m_animController->PlayAnimation();
+	//アニメーションの再生
+	m_animController->PlayAnimation(m_animData[static_cast<int>(m_state)]);
 
 }
 
@@ -57,15 +81,14 @@ void Player::InitAnimation()
 {
 
 	int animCount = static_cast<int>(Animation::PlayerAnimation::Max);
-	//
-	m_animData.resize(animCount);
-	//
+
+	//アニメーションの数にサイズの変更
 	m_graphHandle.resize(animCount);
 
 	//待機アニメーションの番号
 	int idleAnimID = static_cast<int>(Action::Idle);
 	//待機アニメーションの総フレーム数
-	int idleAnimFrameCount = 7;
+	int idleAnimFrameCount = 6;
 	//要素の確保
 	m_graphHandle[idleAnimID].reserve(idleAnimFrameCount);
 
@@ -81,7 +104,76 @@ void Player::InitAnimation()
 
 	}
 
+	//走りアニメーションの番号
+	int runAnimID = static_cast<int>(Action::Run);
+	//走りアニメーションの総フレーム数
+	int runAnimFrameCount = 6;
+	//要素の確保
+	m_graphHandle[runAnimID].reserve(runAnimFrameCount);
 
-	m_animController = std::make_unique<AnimationController>(m_graphHandle);
+	for (int i = 0; i < runAnimFrameCount; i++) {
+		//ファイルパスの作成
+		std::string filePath = RUN_ANIMATION_PATH + std::to_string(i + 1) + ".png";
+		//画像の読み込み
+		int graph = LoadGraph(filePath.c_str());
+		//失敗していたら警告
+		assert(graph != -1 && "プレイヤーの走りアニメーション読み込み失敗");
+		//画像の追加
+		m_graphHandle[runAnimID].push_back(graph);
+
+	}
+
+	//射撃アニメーションの番号
+	int shootAnimID = static_cast<int>(Action::Shoot);
+	//射撃アニメーションの総フレーム数
+	int shootAnimFrameCount = 3;
+	//要素の確保
+	m_graphHandle[shootAnimID].reserve(shootAnimFrameCount);
+
+	for (int i = 0; i < shootAnimFrameCount; i++) {
+		//ファイルパスの作成
+		std::string filePath = SHOOT_ANIMATION_PATH + std::to_string(i + 1) + ".png";
+		//画像の読み込み
+		int graph = LoadGraph(filePath.c_str());
+		//失敗していたら警告
+		assert(graph != -1 && "プレイヤーの射撃アニメーション読み込み失敗");
+		//画像の追加
+		m_graphHandle[shootAnimID].push_back(graph);
+
+	}
+
+	//死亡アニメーションの番号
+	int deadAnimID = static_cast<int>(Action::Dead);
+	//死亡アニメーションの総フレーム数
+	int deadAnimFrameCount = 5;
+	//要素の確保
+	m_graphHandle[deadAnimID].reserve(deadAnimFrameCount);
+
+	for (int i = 0; i < deadAnimFrameCount; i++) {
+		//ファイルパスの作成
+		std::string filePath = DEAD_ANIMATION_PATH + std::to_string(i + 1) + ".png";
+		//画像の読み込み
+		int graph = LoadGraph(filePath.c_str());
+		//失敗していたら警告
+		assert(graph != -1 && "プレイヤーの死亡アニメーション読み込み失敗");
+		//画像の追加
+		m_graphHandle[deadAnimID].push_back(graph);
+
+	}
+
+	m_animController = std::make_unique<AnimationController>(m_graphHandle, &m_transform.position);
+
+	m_animData.resize(animCount);
+
+	//アニメーションのデータ設定
+	for (int i = 0; i < animCount; i++) {
+
+		m_animData[i].index = i;
+		m_animData[i].isForcePlay = false;
+		m_animData[i].isLoop = true;
+
+	}
+
+	m_animController->PlayAnimation(m_animData[idleAnimID]);
 
 }

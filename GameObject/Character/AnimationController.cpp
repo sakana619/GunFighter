@@ -4,6 +4,12 @@
 #include"../System/Game.h"
 #include"../Utility/Vector3.h"
 
+namespace {
+
+	constexpr float FRAME_CHANGE_TIME_SEC = 0.1f;
+
+}
+
 AnimationController::AnimationController(std::vector<std::vector<int>> modelHandle, Vector3* position) :
 	m_modelHandle(modelHandle),
 	m_pCharacterPos(position),
@@ -51,22 +57,25 @@ void AnimationController::Update(float deltaTime)
 
 	m_motionCounter += deltaTime;
 
-	if (m_motionCounter >= deltaTime * 5) {
-
+	//フレーム切り替えのタイミングになったら
+	if (m_motionCounter >= FRAME_CHANGE_TIME_SEC) {
+		//リセット
 		m_motionCounter = 0;
+		//アニメーションの切り替え
 		m_motionFrame++;
 
 	}
 
-	if (m_modelHandle[m_index][m_motionFrame] >= m_modelHandle[m_index].size()) {
-
+	//次のアニメーションがなければ
+	if (m_motionFrame >= m_modelHandle[m_index].size() || m_modelHandle[m_index][m_motionFrame] == -1) {
+		//ループアニメーションなら
 		if (m_isLoop) {
 
 			m_motionFrame = 0;
 			m_motionCounter = 0;
 
 		}
-
+		//ループアニメーションじゃなければ
 		else {
 
 			m_motionFrame = 0;

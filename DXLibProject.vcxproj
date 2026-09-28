@@ -153,6 +153,7 @@
     <ClCompile Include="System\GameSetting.cpp" />
     <ClCompile Include="System\Time.cpp" />
     <ClCompile Include="Utility\FadeManager.cpp" />
+    <ClCompile Include="Utility\Input.cpp" />
     <ClCompile Include="Utility\Vector3.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -176,6 +177,7 @@
     <ClInclude Include="System\Time.h" />
     <ClInclude Include="Utility\Color.h" />
     <ClInclude Include="Utility\FadeManager.h" />
+    <ClInclude Include="Utility\Input.h" />
     <ClInclude Include="Utility\MyMath.h" />
     <ClInclude Include="Utility\Vector3.h" />
   </ItemGroup>
