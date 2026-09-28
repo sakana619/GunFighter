@@ -8,6 +8,7 @@ namespace Animation {
 	enum class PlayerAnimation {
 
 		Idle = 0,
+		Run,
 		Jump,
 		Attack,
 		Dead,

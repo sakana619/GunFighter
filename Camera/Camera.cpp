@@ -32,7 +32,7 @@ void Camera::Update()
 		break;
 
 	case State::Damage:
-
+		break;
 	}
 
 }

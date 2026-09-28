@@ -48,6 +48,10 @@ protected:
 	/// </summary>
 	std::unique_ptr<AnimationController>m_animController;
 
+	/// <summary>
+	/// アニメーションのデータ
+	/// </summary>
+	std::vector<Animation::Data>m_animData;
 
 	enum Direction {
 

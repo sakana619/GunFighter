@@ -7,7 +7,7 @@ class Player :public CharacterBase
 public:
 
 	Player();
-	~Player()override = 0;
+	~Player()override;
 
 	void Init()override;
 	void Update(float deltaTime)override;

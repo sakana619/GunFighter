@@ -3,6 +3,7 @@
 
 #include"DxLib.h"
 #include"SceneBase.h"
+#include"../Scene/SceneInGame.h"
 #include"../System/Game.h"
 #include"../System/Time.h"
 #include"../Utility/Color.h"
@@ -22,6 +23,7 @@ SceneManager::~SceneManager()
 void SceneManager::Init()
 {
 
+	m_pScene = new SceneInGame();
 
 	assert(m_pScene);
 	//ƒV[ƒ“‚Ì‰Šú‰»
