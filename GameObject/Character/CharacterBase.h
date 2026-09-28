@@ -1,8 +1,9 @@
 #pragma once
 #include"../GameObject/GameObject.h"
-#include<vector>
 
-class AnimationController;
+#include<vector>
+#include"../GameObject/Character/Animation.h"
+#include"../GameObject/Character/AnimationController.h"
 
 /// <summary>
 /// キャラクターの基底クラス
@@ -46,6 +47,16 @@ protected:
 	/// アニメーション管理
 	/// </summary>
 	std::unique_ptr<AnimationController>m_animController;
+
+
+	enum Direction {
+
+		Right = 0,
+		Left = 1
+
+	};
+
+	Direction m_direction;
 
 	/// <summary>
 	/// 落下速度

@@ -27,9 +27,28 @@ public:
 		const CollisionData& otherData,
 		CollisionTag other)override;
 
+private:
+
+	enum class Action {
+		Idle,
+		Run,
+		Jump,
+		Attack,
+		Dead,
+
+		MAX,
+	};
+
+	/// <summary>
+	/// アクションの実行
+	/// </summary>
+	/// <param name="action"></param>
+	void PlayAction(Action action);
+
+	void InitAnimation();
 
 private:
 
-
+	Action m_state;
 
 };
