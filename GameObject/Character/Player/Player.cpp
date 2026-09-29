@@ -48,19 +48,30 @@ void Player::Update(float deltaTime)
 	float moveSpeed = MOVE_SPEED * deltaTime;
 
 	if (Input::IsDown(PAD_INPUT_6)) {
+		m_direction = Direction::Right;
 		m_transform.position.x += moveSpeed;
 	}
 
 	if (Input::IsDown(PAD_INPUT_4)) {
+		m_direction = Direction::Left;
 		m_transform.position.x -= moveSpeed;
-	}
-
-	if ((GetMouseInput() & MOUSE_INPUT_LEFT) != 0) {
-		m_pBulletManager->Shoot(this, 1.0f);
 	}
 
 	for (auto& collision : m_collisions) {
 		collision.shape->SetCenterPos(m_transform.position);
+	}
+
+	int mouseX, mouseY;
+
+	GetMousePoint(&mouseX, &mouseY);
+
+	m_targetPoint.x = mouseX;
+	m_targetPoint.y = mouseY;
+
+	float toTargetAngleRad = atan2f(m_targetPoint.y - m_transform.position.y, m_targetPoint.x - m_transform.position.x);
+
+	if ((GetMouseInput() & MOUSE_INPUT_LEFT) != 0) {
+		m_pBulletManager->Shoot(this, toTargetAngleRad);
 	}
 
 }
@@ -74,6 +85,8 @@ void Player::Draw()
 		collision.shape->DrawCollisionShape();
 	}
 
+	DrawCircle(m_targetPoint.x, m_targetPoint.y, 10, 0xff0000, TRUE);
+
 }
 
 void Player::End()
@@ -82,6 +95,18 @@ void Player::End()
 
 void Player::ResolveCollision(const Collision::Result result, const CollisionData& myData, const CollisionData& otherData, CollisionTag other)
 {
+}
+
+void Player::Damage(int damage)
+{
+	//HP‚ðŒ¸‚ç‚·
+	m_hp -= damage;
+
+	if (m_hp < 0) {
+		m_hp = 0;
+		PlayAction(Action::Dead);
+	}
+
 }
 
 void Player::PlayAction(Action action)

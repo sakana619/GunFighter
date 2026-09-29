@@ -1,7 +1,6 @@
 #pragma once
 #include"../GameObject/Character/CharacterBase.h"
 
-
 class BulletManager;
 
 class Player :public CharacterBase
@@ -30,6 +29,8 @@ public:
 		const CollisionData& otherData,
 		CollisionTag other)override;
 
+	void Damage(int damage)override;
+
 	Character::Type GetType()const override { return Character::Type::Player; }
 
 private:
@@ -57,5 +58,7 @@ private:
 	Action m_state;
 
 	BulletManager* m_pBulletManager;
+
+	Vector3 m_targetPoint;
 
 };

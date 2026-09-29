@@ -89,6 +89,8 @@ public:
 		const CollisionData& otherData,
 		CollisionTag other) = 0;
 
+	virtual void Damage(int damage) {};
+
 	/// <summary>
 	/// 座標を取得
 	/// </summary>

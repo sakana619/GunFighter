@@ -35,6 +35,8 @@ public:
 		const CollisionData& otherData,
 		CollisionTag other)override = 0;
 
+	virtual void Damage(int damage) = 0;
+
 	virtual Character::Type GetType()const = 0;
 
 	bool IsDead()const { return m_isDead; }

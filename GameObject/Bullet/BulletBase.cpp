@@ -13,7 +13,7 @@ BulletBase::BulletBase() :
 	m_owner(Character::Type::Invalid),
 	m_graphHandle(),
 	m_animController(nullptr),
-	m_moveSpeed(1.0f),
+	m_moveSpeed(100.0f),
 	m_moveAngleRad(0.0f)
 {
 }
@@ -58,5 +58,7 @@ void BulletBase::Shoot(const CharacterBase* ownerCharacter, float moveAngleRad)
 	m_moveAngleRad = moveAngleRad;
 
 	m_state = State::Normal;
+
+	m_isActive = true;
 
 }

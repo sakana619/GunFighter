@@ -33,10 +33,12 @@ void BulletManager::Shoot(const CharacterBase* ownerCharacter, float moveAngleRa
 {
 
 	for (auto& bullet : m_pBullts) {
-
+		//既にアクティブ状態なら処理しない
 		if (bullet->IsActive())continue;
-
+		//弾の発射
 		bullet->Shoot(ownerCharacter, moveAngleRad);
+		//一つ作ったら処理を終了
+		return;
 
 	}
 
@@ -49,7 +51,9 @@ int BulletManager::GetActiveCount()
 
 	for (auto& bullet : m_pBullts) {
 
-		if (bullet->IsActive())count++;
+		if (bullet->IsActive()) {
+			count++;
+		}
 
 	}
 

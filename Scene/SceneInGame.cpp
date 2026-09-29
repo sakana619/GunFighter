@@ -42,6 +42,8 @@ void SceneInGame::Draw()
 
 	m_pGameObjectMgr->Draw();
 
+	printfDx("BulletCount %d\n", m_pBulletMgr->GetActiveCount());
+
 }
 
 void SceneInGame::End()
