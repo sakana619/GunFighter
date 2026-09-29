@@ -75,7 +75,6 @@ Result CheckToAABBByAABB(const Collision::Shape& AABB, const Collision::Shape& o
 	//衝突判定
 	if (minPos.x > otherMaxPos.x || maxPos.x < otherMinPos.x)return result;
 	if (minPos.y > otherMaxPos.y || maxPos.y < otherMinPos.y)return result;
-	if (minPos.z > otherMaxPos.z || maxPos.z < otherMinPos.z)return result;
 
 	//ここまで来たら当たっている
 	result.isHit = true;
@@ -83,26 +82,20 @@ Result CheckToAABBByAABB(const Collision::Shape& AABB, const Collision::Shape& o
 	//各軸の重なり具合を調べる
 	float overlapX = MyMath::Min(maxPos.x, otherMaxPos.x) - MyMath::Max(minPos.x, otherMinPos.x);
 	float overlapY = MyMath::Min(maxPos.y, otherMaxPos.y) - MyMath::Max(minPos.y, otherMinPos.y);
-	float overlapZ = MyMath::Min(maxPos.z, otherMaxPos.z) - MyMath::Max(minPos.z, otherMinPos.z);
 
 	//衝突の法線
 	Vector3 dir = centerPos - otherCenterPos;
 
 	//各軸のめり込み量を調べて最小の軸に合わせる
 	//X軸が一番小さければ
-	if (overlapX <= overlapY && overlapX <= overlapZ) {
+	if (overlapX <= overlapY) {
 		result.penetration = overlapX;
 		result.normal = dir.x < 0 ? -Vector3::XAxis : Vector3::XAxis;
 	}
 	//Y軸が一番小さければ
-	else if (overlapY <= overlapZ) {
+	else {
 		result.penetration = overlapY;
 		result.normal = dir.y < 0 ? -Vector3::YAxis : Vector3::YAxis;
-	}
-	//Z軸が一番小さければ
-	else {
-		result.penetration = overlapZ;
-		result.normal = dir.z < 0 ? -Vector3::ZAxis : Vector3::ZAxis;
 	}
 
 	return result;
@@ -129,7 +122,6 @@ Result CheckToSphereByAABB(const Collision::Shape& AABB, const Collision::Shape&
 	Vector3 closest = Vector3::Zero;
 	closest.x = MyMath::Max(minPos.x, MyMath::Min(spherePos.x, maxPos.x));
 	closest.y = MyMath::Max(minPos.y, MyMath::Min(spherePos.y, maxPos.y));
-	closest.z = MyMath::Max(minPos.z, MyMath::Min(spherePos.z, maxPos.z));
 
 	//最近接点との距離の2乗
 	float distanceSq = (closest - spherePos).GetSqLength();
@@ -189,13 +181,6 @@ Result CheckToAABBBySphere(const Collision::Shape& sphere, const Collision::Shap
 	Vector3 closest = Vector3::Zero;
 	closest.x = MyMath::Max(minPos.x, MyMath::Min(spherePos.x, maxPos.x));
 	closest.y = MyMath::Max(minPos.y, MyMath::Min(spherePos.y, maxPos.y));
-	closest.z = MyMath::Max(minPos.z, MyMath::Min(spherePos.z, maxPos.z));
-
-	//DrawSphere3D(closest.ToVECTOR(), 10.0f, 32, 0x000000, 0x000000, TRUE);
-
-	//printfDx("closest.x : %f\n", closest.x);
-	//printfDx("closest.y : %f\n", closest.y);
-	//printfDx("closest.z : %f\n", closest.z);
 
 	//距離の2乗を取得
 	float distanceSq = (closest - spherePos).GetSqLength();
@@ -205,13 +190,6 @@ Result CheckToAABBBySphere(const Collision::Shape& sphere, const Collision::Shap
 	if (distanceSq > sphereRadius * sphereRadius)return result;
 	//ここまで来たら当たっている
 	result.isHit = true;
-
-	//
-
-
-
-	//DrawSphere3D(closest.ToVECTOR(), 10.0f, 32, 0xff0000, 0xff0000, TRUE);
-
 
 	return result;
 

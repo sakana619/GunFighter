@@ -2,6 +2,7 @@
 #include"../GameObject/GameObject.h"
 
 #include<vector>
+#include"../GameObject/Character/Character.h"
 #include"../GameObject/Character/Animation.h"
 #include"../GameObject/Character/AnimationController.h"
 
@@ -33,6 +34,8 @@ public:
 		const CollisionData& myData,
 		const CollisionData& otherData,
 		CollisionTag other)override = 0;
+
+	virtual Character::Type GetType()const = 0;
 
 	bool IsDead()const { return m_isDead; }
 

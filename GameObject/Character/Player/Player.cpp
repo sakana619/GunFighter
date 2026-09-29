@@ -31,6 +31,8 @@ Player::~Player()
 void Player::Init()
 {
 
+	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(100, 100, 0)), CollisionType::Body);
+
 	InitAnimation();
 
 }
@@ -50,6 +52,9 @@ void Player::Update(float deltaTime)
 		m_transform.position.x -= moveSpeed;
 	}
 
+	for (auto& collision : m_collisions) {
+		collision.shape->SetCenterPos(m_transform.position);
+	}
 
 }
 
@@ -57,6 +62,10 @@ void Player::Draw()
 {
 
 	m_animController->Draw(1, m_direction);
+
+	for (auto& collision : m_collisions) {
+		collision.shape->DrawCollisionShape();
+	}
 
 }
 

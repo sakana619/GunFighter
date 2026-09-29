@@ -27,6 +27,8 @@ public:
 		const CollisionData& otherData,
 		CollisionTag other)override;
 
+	Character::Type GetType()const override { return Character::Type::Player; }
+
 private:
 
 	enum class Action {
