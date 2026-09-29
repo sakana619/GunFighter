@@ -1,0 +1,34 @@
+#pragma once
+#include"../GameObject/Gimmick/GimmickBase.h"
+
+/// <summary>
+/// í ÇËî≤ÇØâ¬î\Ç»è∞
+/// </summary>
+class PassableFloor :public GimmickBase
+{
+
+public:
+
+	PassableFloor();
+	~PassableFloor()override = default;
+
+	void Init()override;
+	void Update(float deltaTime)override;
+	void Draw()override;
+	void End()override;
+
+	void ResolveCollision(
+		GameObject* other,
+		const Collision::Result result,
+		const CollisionData& myData,
+		const CollisionData& otherData)override;
+
+private:
+
+	void HitToCharacter(CharacterBase* pHitCharacter);
+
+private:
+
+
+
+};

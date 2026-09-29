@@ -9,7 +9,6 @@
 
 BulletBase::BulletBase() :
 	m_state(State::Normal),
-	m_isActive(false),
 	m_owner(Character::Type::Invalid),
 	m_graphHandle(),
 	m_animController(nullptr),
@@ -46,7 +45,7 @@ void BulletBase::End()
 {
 }
 
-void BulletBase::ResolveCollision(const Collision::Result result, const CollisionData& myData, const CollisionData& otherData, CollisionTag other)
+void BulletBase::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
 {
 }
 

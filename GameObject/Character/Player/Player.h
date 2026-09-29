@@ -24,14 +24,22 @@ public:
 	/// <param name="otherData"></param>
 	/// <param name="other"></param>
 	void ResolveCollision(
+		GameObject* other,
 		const Collision::Result result,
 		const CollisionData& myData,
-		const CollisionData& otherData,
-		CollisionTag other)override;
+		const CollisionData& otherData)override;
 
 	void Damage(int damage)override;
 
 	Character::Type GetType()const override { return Character::Type::Player; }
+
+	bool GetIsDownwradInput()const override;
+
+private:
+
+
+	void UpdateInputMove(float deltaTime);
+
 
 private:
 

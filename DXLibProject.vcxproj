@@ -148,6 +148,7 @@
     <ClCompile Include="GameObject\Component\Collision.cpp" />
     <ClCompile Include="GameObject\Component\CollisionJudge.cpp" />
     <ClCompile Include="GameObject\GameObject.cpp" />
+    <ClCompile Include="GameObject\Gimmick\GimmickBase.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="GameObject\Character\Player\Player.cpp" />
     <ClCompile Include="GameObject\Bullet\NormalBullet.cpp" />
@@ -178,6 +179,7 @@
     <ClInclude Include="GameObject\GameObject.h" />
     <ClInclude Include="GameObject\Character\Player\Player.h" />
     <ClInclude Include="GameObject\Bullet\NormalBullet.h" />
+    <ClInclude Include="GameObject\Gimmick\GimmickBase.h" />
     <ClInclude Include="Scene\SceneInGame.h" />
     <ClInclude Include="Scene\SceneBase.h" />
     <ClInclude Include="Scene\SceneManager.h" />

@@ -1,0 +1,39 @@
+#pragma once
+#include"../GameObject/GameObject.h"
+
+class CharacterBase;
+
+/// <summary>
+/// ステージギミックの基底クラス
+/// </summary>
+class GimmickBase :public GameObject
+{
+
+public:
+
+	GimmickBase();
+	virtual ~GimmickBase()override = default;
+
+	virtual void Init()override = 0;
+	virtual void Update(float deltaTime)override = 0;
+	virtual void Draw()override = 0;
+	virtual void End()override = 0;
+
+	void ResolveCollision(
+		GameObject* other,
+		const Collision::Result result,
+		const CollisionData& myData,
+		const CollisionData& otherData)override = 0;
+
+protected:
+
+	virtual void HitToCharacter(CharacterBase* pHitCharacter) = 0;
+
+protected:
+
+	/// <summary>
+	/// 画像
+	/// </summary>
+	int m_graphHandle;
+
+};

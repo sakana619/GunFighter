@@ -18,6 +18,10 @@ namespace {
 	const char* const DEAD_ANIMATION_PATH = ".\\Resource\\Player\\Player-dead\\Player-dead";
 	//移動速度
 	constexpr float MOVE_SPEED = 100.0f;
+	//重力
+	constexpr float GRAVITY = 13.0f;
+	//ジャンプ力
+	constexpr float JUMP_POWER = -100.0f;
 
 }
 
@@ -45,33 +49,14 @@ void Player::Update(float deltaTime)
 
 	m_animController->Update(deltaTime);
 
-	float moveSpeed = MOVE_SPEED * deltaTime;
+	UpdateInputMove(deltaTime);
 
-	if (Input::IsDown(PAD_INPUT_6)) {
-		m_direction = Direction::Right;
-		m_transform.position.x += moveSpeed;
-	}
+	m_fallSpeed += GRAVITY * deltaTime;
+	m_transform.position.y += m_fallSpeed * deltaTime;
 
-	if (Input::IsDown(PAD_INPUT_4)) {
-		m_direction = Direction::Left;
-		m_transform.position.x -= moveSpeed;
-	}
-
+	//コリジョンの更新
 	for (auto& collision : m_collisions) {
 		collision.shape->SetCenterPos(m_transform.position);
-	}
-
-	int mouseX, mouseY;
-
-	GetMousePoint(&mouseX, &mouseY);
-
-	m_targetPoint.x = mouseX;
-	m_targetPoint.y = mouseY;
-
-	float toTargetAngleRad = atan2f(m_targetPoint.y - m_transform.position.y, m_targetPoint.x - m_transform.position.x);
-
-	if ((GetMouseInput() & MOUSE_INPUT_LEFT) != 0) {
-		m_pBulletManager->Shoot(this, toTargetAngleRad);
 	}
 
 }
@@ -93,7 +78,7 @@ void Player::End()
 {
 }
 
-void Player::ResolveCollision(const Collision::Result result, const CollisionData& myData, const CollisionData& otherData, CollisionTag other)
+void Player::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
 {
 }
 
@@ -105,6 +90,47 @@ void Player::Damage(int damage)
 	if (m_hp < 0) {
 		m_hp = 0;
 		PlayAction(Action::Dead);
+	}
+	
+}
+
+bool Player::GetIsDownwradInput() const
+{
+	return Input::IsDown(PAD_INPUT_5);
+}
+
+void Player::UpdateInputMove(float deltaTime)
+{
+
+	float moveSpeed = MOVE_SPEED * deltaTime;
+
+	if (Input::IsDown(PAD_INPUT_6)) {
+		m_direction = Direction::Right;
+		m_transform.position.x += moveSpeed;
+	}
+
+	if (Input::IsDown(PAD_INPUT_4)) {
+		m_direction = Direction::Left;
+		m_transform.position.x -= moveSpeed;
+	}
+
+	int mouseX, mouseY;
+	//マウスの座標を取得
+	GetMousePoint(&mouseX, &mouseY);
+
+	m_targetPoint.x = mouseX;
+	m_targetPoint.y = mouseY;
+	//ターゲット座標への角度を求める
+	float toTargetAngleRad = atan2f(m_targetPoint.y - m_transform.position.y, m_targetPoint.x - m_transform.position.x);
+
+	if ((GetMouseInput() & MOUSE_INPUT_LEFT) != 0) {
+		m_pBulletManager->Shoot(this, toTargetAngleRad);
+	}
+
+	if (Input::IsPressed(PAD_INPUT_10)) {
+		//ジャンプの処理
+		m_fallSpeed += JUMP_POWER;
+
 	}
 
 }

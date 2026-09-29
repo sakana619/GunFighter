@@ -75,11 +75,11 @@ void GameObjectManager::CheckCollision()
 					//“–‚½‚Á‚Ä‚¢‚È‚¯‚ê‚Îˆ—‚µ‚È‚¢
 					if (!result.isHit)continue;
 					//Õ“ËŒ‹‰Ê‚ð“n‚·
-					objA->ResolveCollision(result, collisionA, collisionB, objB->GetCollisionTag());
+					objA->ResolveCollision(objB, result, collisionA, collisionB);
 
 					//Õ“ËŒ‹‰Ê‚ð”½“]‚µ‚Ä“n‚·
 					result.normal = -result.normal;
-					objB->ResolveCollision(result, collisionB, collisionA, objA->GetCollisionTag());
+					objB->ResolveCollision(objA, result, collisionB, collisionA);
 
 				}
 

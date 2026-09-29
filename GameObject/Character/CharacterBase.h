@@ -30,14 +30,16 @@ public:
 	/// <param name="otherData"></param>
 	/// <param name="other"></param>
 	virtual void ResolveCollision(
+		GameObject* other,
 		const Collision::Result result,
 		const CollisionData& myData,
-		const CollisionData& otherData,
-		CollisionTag other)override = 0;
+		const CollisionData& otherData)override = 0;
 
 	virtual void Damage(int damage) = 0;
 
 	virtual Character::Type GetType()const = 0;
+
+	virtual bool GetIsDownwradInput()const { return false; }
 
 	bool IsDead()const { return m_isDead; }
 

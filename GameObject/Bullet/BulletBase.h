@@ -22,10 +22,10 @@ public:
 	virtual void End()override;
 
 	void ResolveCollision(
+		GameObject* other,
 		const Collision::Result result,
 		const CollisionData& myData,
-		const CollisionData& otherData,
-		CollisionTag other)override;
+		const CollisionData& otherData)override;
 
 	/// <summary>
 	/// 弾の発射
@@ -33,14 +33,6 @@ public:
 	/// <param name="ownerCharacter"></param>
 	/// <param name="moveAngleRad"></param>
 	virtual void Shoot(const CharacterBase* ownerCharacter, float moveAngleRad);
-
-	/// <summary>
-	/// アクティブ状態の取得
-	/// </summary>
-	/// <returns></returns>
-	bool IsActive() { return m_isActive; }
-
-	void SetActive(bool active) { m_isActive = active; }
 
 private:
 
@@ -50,11 +42,6 @@ private:
 	};
 
 	State m_state;
-
-	/// <summary>
-	/// アクティブ状態
-	/// </summary>
-	bool m_isActive;
 
 	/// <summary>
 	/// 所有者

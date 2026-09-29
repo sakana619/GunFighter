@@ -84,10 +84,10 @@ public:
 	/// <param name="otherData"></param>
 	/// <param name="other"></param>
 	virtual void ResolveCollision(
+		GameObject* other,
 		const Collision::Result result,
 		const CollisionData& myData,
-		const CollisionData& otherData,
-		CollisionTag other) = 0;
+		const CollisionData& otherData) = 0;
 
 	virtual void Damage(int damage) {};
 
