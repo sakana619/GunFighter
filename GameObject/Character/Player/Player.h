@@ -1,12 +1,15 @@
 #pragma once
 #include"../GameObject/Character/CharacterBase.h"
 
+
+class BulletManager;
+
 class Player :public CharacterBase
 {
 
 public:
 
-	Player();
+	Player(BulletManager* pBullletManager);
 	~Player()override;
 
 	void Init()override;
@@ -52,5 +55,7 @@ private:
 private:
 
 	Action m_state;
+
+	BulletManager* m_pBulletManager;
 
 };

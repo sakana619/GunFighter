@@ -1,5 +1,6 @@
 #include "Player.h"
 #include"../GameObject/Character/CharacterBase.h"
+#include"../GameObject/Bullet/BulletManager.h"
 
 #include<DxLib.h>
 #include<string>
@@ -20,7 +21,9 @@ namespace {
 
 }
 
-Player::Player()
+Player::Player(BulletManager* pBullletManager):
+	m_state(Action::Idle),
+	m_pBulletManager(pBullletManager)
 {
 }
 
@@ -50,6 +53,10 @@ void Player::Update(float deltaTime)
 
 	if (Input::IsDown(PAD_INPUT_4)) {
 		m_transform.position.x -= moveSpeed;
+	}
+
+	if ((GetMouseInput() & MOUSE_INPUT_LEFT) != 0) {
+		m_pBulletManager->Shoot(this, 1.0f);
 	}
 
 	for (auto& collision : m_collisions) {

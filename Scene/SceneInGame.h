@@ -3,9 +3,10 @@
 
 #include<memory>
 
+class GameObjectManager;
 class Player;
+class BulletManager;
 class Camera;
-
 
 class SceneInGame :public SceneBase
 {
@@ -22,7 +23,11 @@ public:
 
 private:
 
+	std::unique_ptr<GameObjectManager>m_pGameObjectMgr;
+
 	Player* m_pPlayer;
+
+	std::unique_ptr<BulletManager>m_pBulletMgr;
 
 	std::unique_ptr<Camera>m_pCamera;
 

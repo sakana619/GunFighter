@@ -19,8 +19,10 @@ public:
 
 	void Shoot(const CharacterBase* ownerCharacter, float moveAngleRad);
 
+	int GetActiveCount();
+
 private:
 
-	std::vector<std::unique_ptr<BulletBase>>m_pBullts;
+	std::vector<BulletBase*>m_pBullts;
 
 };

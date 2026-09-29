@@ -1,11 +1,15 @@
 #include "SceneInGame.h"
 
 #include<DxLib.h>
+#include"../GameObject/GameObjectManager.h"
+#include"../GameObject/Bullet/BulletManager.h"
 #include"../GameObject/Character/Player/Player.h"
 #include"../Camera/Camera.h"
 
 SceneInGame::SceneInGame() :
+	m_pGameObjectMgr(nullptr),
 	m_pPlayer(nullptr),
+	m_pBulletMgr(nullptr),
 	m_pCamera(nullptr)
 {
 }
@@ -13,18 +17,22 @@ SceneInGame::SceneInGame() :
 void SceneInGame::Init()
 {
 
-	m_pPlayer = new Player();
+	m_pGameObjectMgr = std::make_unique<GameObjectManager>();
+	m_pBulletMgr = std::make_unique<BulletManager>();
+
+	m_pPlayer = m_pGameObjectMgr->CreateObject<Player>(m_pBulletMgr.get());
 
 	m_pPlayer->Init();
+	m_pBulletMgr->Init(m_pGameObjectMgr.get());
 
 }
 
 SceneBase* SceneInGame::Update(float deltaTime)
 {
 
-	m_pPlayer->Update(deltaTime);
-
 	printfDx(" deltaTime %f\n",deltaTime);
+
+	m_pGameObjectMgr->Update(deltaTime);
 
 	return nullptr;
 }
@@ -32,7 +40,7 @@ SceneBase* SceneInGame::Update(float deltaTime)
 void SceneInGame::Draw()
 {
 
-	m_pPlayer->Draw();
+	m_pGameObjectMgr->Draw();
 
 }
 
