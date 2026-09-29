@@ -32,7 +32,7 @@ public:
 	/// </summary>
 	/// <param name="ownerCharacter"></param>
 	/// <param name="moveAngleRad"></param>
-	virtual void Shot(const CharacterBase* ownerCharacter, float moveAngleRad);
+	virtual void Shoot(const CharacterBase* ownerCharacter, float moveAngleRad);
 
 	/// <summary>
 	/// アクティブ状態の取得

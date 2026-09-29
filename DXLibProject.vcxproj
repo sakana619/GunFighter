@@ -139,6 +139,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="GameObject\GameObjectManager.cpp" />
+    <ClCompile Include="GameObject\Bullet\BulletManager.cpp" />
     <ClCompile Include="GameObject\Bullet\BulletBase.cpp" />
     <ClCompile Include="Camera\Camera.cpp" />
     <ClCompile Include="GameObject\Character\AnimationController.cpp" />
@@ -162,6 +164,8 @@
     <Image Include="Image\Cloud.png" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="GameObject\GameObjectManager.h" />
+    <ClInclude Include="GameObject\Bullet\BulletManager.h" />
     <ClInclude Include="GameObject\Bullet\BulletBase.h" />
     <ClInclude Include="Camera\Camera.h" />
     <ClInclude Include="GameObject\Character\Animation.h" />

@@ -8,6 +8,7 @@
 #include"../GameObject/Character/CharacterBase.h"
 
 BulletBase::BulletBase() :
+	m_state(State::Normal),
 	m_isActive(false),
 	m_owner(Character::Type::Invalid),
 	m_graphHandle(),
@@ -36,6 +37,9 @@ void BulletBase::Update(float deltaTime)
 
 void BulletBase::Draw()
 {
+
+	DrawCircle(m_transform.position.x, m_transform.position.y, 10, 0xffffff, true);
+
 }
 
 void BulletBase::End()
@@ -46,7 +50,7 @@ void BulletBase::ResolveCollision(const Collision::Result result, const Collisio
 {
 }
 
-void BulletBase::Shot(const CharacterBase* ownerCharacter, float moveAngleRad)
+void BulletBase::Shoot(const CharacterBase* ownerCharacter, float moveAngleRad)
 {
 	//Ý’è
 	m_owner = ownerCharacter->GetType();
