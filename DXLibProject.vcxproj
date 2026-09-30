@@ -152,6 +152,7 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="GameObject\Character\Player\Player.cpp" />
     <ClCompile Include="GameObject\Bullet\NormalBullet.cpp" />
+    <ClCompile Include="GameObject\Gimmick\PassableFloor.cpp" />
     <ClCompile Include="Scene\SceneInGame.cpp" />
     <ClCompile Include="Scene\SceneBase.cpp" />
     <ClCompile Include="Scene\SceneManager.cpp" />
@@ -180,6 +181,7 @@
     <ClInclude Include="GameObject\Character\Player\Player.h" />
     <ClInclude Include="GameObject\Bullet\NormalBullet.h" />
     <ClInclude Include="GameObject\Gimmick\GimmickBase.h" />
+    <ClInclude Include="GameObject\Gimmick\PassableFloor.h" />
     <ClInclude Include="Scene\SceneInGame.h" />
     <ClInclude Include="Scene\SceneBase.h" />
     <ClInclude Include="Scene\SceneManager.h" />

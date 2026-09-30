@@ -6,6 +6,11 @@
 #include"../GameObject/Character/Player/Player.h"
 #include"../Camera/Camera.h"
 
+#include"../GameObject/Gimmick/PassableFloor.h"
+
+//テスト用
+PassableFloor* passableFloor;
+
 SceneInGame::SceneInGame() :
 	m_pGameObjectMgr(nullptr),
 	m_pPlayer(nullptr),
@@ -22,6 +27,10 @@ void SceneInGame::Init()
 
 	m_pPlayer = m_pGameObjectMgr->CreateObject<Player>(m_pBulletMgr.get());
 
+	passableFloor = m_pGameObjectMgr->CreateObject<PassableFloor>();
+
+	passableFloor->SetPosition(Vector3(400, 300, 0));
+
 	m_pPlayer->Init();
 	m_pBulletMgr->Init(m_pGameObjectMgr.get());
 
@@ -33,6 +42,8 @@ SceneBase* SceneInGame::Update(float deltaTime)
 	printfDx(" deltaTime %f\n",deltaTime);
 
 	m_pGameObjectMgr->Update(deltaTime);
+
+	m_pGameObjectMgr->CheckCollision();
 
 	return nullptr;
 }

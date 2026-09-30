@@ -44,11 +44,13 @@ namespace Collision {
 
 	public:
 
-		Shape() :m_centerPos(Vector3::Zero), m_offset(Vector3::Zero) {};
-		Shape(const Vector3& offSet) :m_centerPos(Vector3::Zero), m_offset(offSet) {};
+		Shape() :m_isActive(true), m_centerPos(Vector3::Zero), m_offset(Vector3::Zero) {};
+		Shape(const Vector3& offSet) :m_isActive(true), m_centerPos(Vector3::Zero), m_offset(offSet) {};
 		virtual ~Shape() = default;
 
 		Collision::Result CheckCollision(const Shape& other) const;
+
+		bool GetActive()const { return m_isActive; }
 
 		const Vector3& GetCenterPos()const { return m_centerPos; }
 
@@ -64,6 +66,8 @@ namespace Collision {
 		/// <returns></returns>
 		virtual Collision::Type GetType()const = 0;
 
+		void SetActive(bool active) { m_isActive = active; }
+
 		void SetCenterPos(const Vector3& position) { m_centerPos = position + m_offset; }
 
 		/// <summary>
@@ -72,13 +76,15 @@ namespace Collision {
 		/// <param name="offset"></param>
 		void SetOffset(const Vector3& offset) { m_offset = offset; }
 
-		virtual void SetSize(const Vector3& size){}
+		virtual void SetSize(const Vector3& size) {}
 
-		virtual void SetSize(float size){}
+		virtual void SetSize(float size) {}
 
 		virtual void DrawCollisionShape(int color = 0xffffff) = 0;
 
 	protected:
+
+		bool m_isActive;
 
 		/// <summary>
 		/// íÜêSÇÃç¿ïW

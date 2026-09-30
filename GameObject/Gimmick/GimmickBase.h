@@ -27,6 +27,10 @@ public:
 
 protected:
 
+	/// <summary>
+	/// キャラクターとの衝突時の処理
+	/// </summary>
+	/// <param name="pHitCharacter"></param>
 	virtual void HitToCharacter(CharacterBase* pHitCharacter) = 0;
 
 protected:

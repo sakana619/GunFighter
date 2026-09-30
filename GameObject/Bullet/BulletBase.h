@@ -53,7 +53,15 @@ private:
 	/// </summary>
 	std::vector<std::vector<int>>m_graphHandle;
 
+	/// <summary>
+	/// アニメーションのコントローラー
+	/// </summary>
 	std::unique_ptr<AnimationController> m_animController;
+
+	/// <summary>
+	/// 経過時間
+	/// </summary>
+	float m_elapsedTimeSec;
 
 	/// <summary>
 	/// 移動速度

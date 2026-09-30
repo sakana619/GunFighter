@@ -17,6 +17,10 @@ Result CheckToSphereBySphere(const Collision::Shape& sphere, const Collision::Sh
 Collision::Result CollisionJudge::CheckCollision(const Collision::Shape& a, const Collision::Shape& b)
 {
 
+	Result result;
+	//コリジョンが非アクティブなら処理しない
+	if (!a.GetActive() || !b.GetActive())return result;
+
 	switch (a.GetType())
 	{
 	case Type::AABB:
@@ -28,7 +32,6 @@ Collision::Result CollisionJudge::CheckCollision(const Collision::Shape& a, cons
 
 	}
 
-	Result result;
 	return result;
 
 }

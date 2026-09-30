@@ -25,10 +25,15 @@ public:
 
 private:
 
-	void HitToCharacter(CharacterBase* pHitCharacter);
+	void HitToCharacter(CharacterBase* pHitCharacter)override;
+
+	void CheckHitToIgnoreCollision();
 
 private:
 
-
+	/// <summary>
+	/// 無効にするコリジョンリスト
+	/// </summary>
+	std::vector<Collision::Shape*>m_ignoreCollisionList;
 
 };

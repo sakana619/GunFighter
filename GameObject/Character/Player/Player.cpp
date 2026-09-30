@@ -42,6 +42,8 @@ void Player::Init()
 
 	InitAnimation();
 
+	m_collisionTag = CollisionTag::Player;
+
 }
 
 void Player::Update(float deltaTime)
@@ -80,6 +82,23 @@ void Player::End()
 
 void Player::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
 {
+	//Õ“Ë‚µ‚Ä‚¢‚È‚¢‚È‚ç‘¦ƒŠƒ^[ƒ“
+	if (!result.isHit)return;
+
+	//‰Ÿ‚µ–ß‚µ—Ê
+	Vector3 push = result.normal * result.penetration;
+
+	//‰º•ûŒü‚É“–‚½‚Á‚Ä‚¢‚ê‚Î
+	if (result.normal.y < 0 && myData.type == CollisionType::Body && other->GetCollisionTag() == CollisionTag::Floor) {
+		m_fallSpeed = 0;
+		m_transform.position.y += push.y;
+	}
+
+	for (auto& collision : m_collisions) {
+		collision.shape->SetCenterPos(m_transform.position);
+	}
+
+
 }
 
 void Player::Damage(int damage)
