@@ -72,24 +72,45 @@ void PassableFloor::CheckHitToIgnoreCollision()
 
 	for (auto it = m_ignoreCollisionList.begin(); it != m_ignoreCollisionList.end();) {
 		//衝突したか判定
-		bool isHit = true;
+		bool isNotHit = true;
 		//調べるコリジョン
-		auto checkCollision = *it;
+		auto ignoreCollision = *it;
 
 		for (int i = 0; i < myCollisionCount; i++) {
-			//当たっていれば処理しない
-			if (CollisionJudge::CheckCollision(*m_collisions[i].shape, *checkCollision).isHit);
+			//自身のコリジョン
+			const auto myColllision = m_collisions[i].shape.get();
+
+			//判定のために一時的にコリジョンを有効
+			myColllision->SetActive(true);
+			//当たっているかチェック
+			bool isHit = CollisionJudge::CheckCollision(*myColllision, *ignoreCollision).isHit;
+			//コリジョンを無効に戻す
+			myColllision->SetActive(false);
+
+			//当たっていなれば処理しない
+			if (!isHit) continue;
 			//ここまで来たら当たっている
-			isHit = false;
+			isNotHit = false;
+			//一つでも当たっていたらループ終了
+			break;
 
 		}
 
-		if (!isHit) {
+		if (isNotHit) {
 			//衝突しているコリジョンがなければ要素から消す
 			it = m_ignoreCollisionList.erase(it);
 		}
 		else {
 			it++;
+		}
+
+	}
+
+	//無効コリジョンリストが空かチェック
+	if (m_ignoreCollisionList.empty()) {
+		//自身の全てのコリジョンを有効にする
+		for (int i = 0; i < myCollisionCount; i++) {
+			m_collisions[i].shape->SetActive(true);
 		}
 
 	}
