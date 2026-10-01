@@ -41,6 +41,8 @@ public:
 
 	virtual bool GetIsDownwradInput()const { return false; }
 
+	int GetHP()const { return m_hp; }
+
 	bool IsDead()const { return m_isDead; }
 
 protected:

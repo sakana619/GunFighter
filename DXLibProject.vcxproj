@@ -170,6 +170,7 @@
   <ItemGroup>
     <ClInclude Include="GameObject\Character\Enemy\EnemyBase.h" />
     <ClInclude Include="GameObject\Bullet\BulletResourceManager.h" />
+    <ClInclude Include="GameObject\Character\Enemy\EnemyData.h" />
     <ClInclude Include="GameObject\GameObjectManager.h" />
     <ClInclude Include="GameObject\Bullet\BulletManager.h" />
     <ClInclude Include="GameObject\Bullet\BulletBase.h" />
