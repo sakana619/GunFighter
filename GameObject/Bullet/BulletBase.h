@@ -13,6 +13,14 @@ class BulletBase :public GameObject
 
 public:
 
+	enum class State {
+		Normal,
+		Hit,
+		Max
+	};
+
+public:
+
 	BulletBase();
 	virtual ~BulletBase()override = default;
 
@@ -35,11 +43,6 @@ public:
 	virtual void Shoot(const CharacterBase* ownerCharacter, float moveAngleRad);
 
 private:
-
-	enum class State {
-		Normal,
-		Hit,
-	};
 
 	State m_state;
 

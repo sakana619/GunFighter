@@ -4,6 +4,8 @@
 #include<memory>
 #include<vector>
 
+class Player;
+
 /// <summary>
 /// 全オブジェクトが持つ機能を持ったクラス
 /// </summary>
@@ -88,6 +90,8 @@ public:
 		const Collision::Result result,
 		const CollisionData& myData,
 		const CollisionData& otherData) = 0;
+
+	virtual void OnHitPlayer(Player* pPlayer,const CollisionData& hitCollisionData) {};
 
 	virtual void Damage(int damage) {};
 

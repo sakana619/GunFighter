@@ -15,7 +15,7 @@ namespace {
 	//射撃アニメーションのファイルパス
 	const char* const SHOOT_ANIMATION_PATH = ".\\Resource\\Player\\Player-shoot\\player-shoot";
 	//死亡アニメーションのファイルパス
-	const char* const DEAD_ANIMATION_PATH = ".\\Resource\\Player\\Player-dead\\Player-dead";
+	const char* const DEAD_ANIMATION_PATH = ".\\Resource\\Player\\Player-dead\\player-dead";
 	//移動速度
 	constexpr float MOVE_SPEED = 100.0f;
 	//重力
@@ -84,6 +84,8 @@ void Player::ResolveCollision(GameObject* other, const Collision::Result result,
 {
 	//衝突していないなら即時リターン
 	if (!result.isHit)return;
+
+	other->OnHitPlayer(this, myData);
 
 	//押し戻し量
 	Vector3 push = result.normal * result.penetration;

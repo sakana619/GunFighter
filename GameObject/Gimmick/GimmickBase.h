@@ -2,6 +2,7 @@
 #include"../GameObject/GameObject.h"
 
 class CharacterBase;
+class Player;
 
 /// <summary>
 /// ステージギミックの基底クラス
@@ -24,6 +25,8 @@ public:
 		const Collision::Result result,
 		const CollisionData& myData,
 		const CollisionData& otherData)override = 0;
+
+	virtual void OnHitPlayer(Player* pPlayer,const CollisionData& hitCollisionData)override = 0;
 
 protected:
 

@@ -12,6 +12,7 @@ namespace Character {
 		Invalid = -1,
 		Player,
 		Enemy,
+		Max,
 	};
 
 }

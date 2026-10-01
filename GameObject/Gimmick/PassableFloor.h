@@ -23,10 +23,15 @@ public:
 		const CollisionData& myData,
 		const CollisionData& otherData)override;
 
+	void OnHitPlayer(Player* pPlayer, const CollisionData& hitCollisionData)override;
+
 private:
 
 	void HitToCharacter(CharacterBase* pHitCharacter)override;
 
+	/// <summary>
+	/// 無効コリジョンリストと自身のコリジョンのが当たっているかチェック
+	/// </summary>
 	void CheckHitToIgnoreCollision();
 
 private:

@@ -2,6 +2,7 @@
 #include"../GameObject/Gimmick/GimmickBase.h"
 #include"../GameObject/Character/CharacterBase.h"
 
+#include"../GameObject/Character/Player/Player.h"
 #include"../GameObject/Component/Collision.h"
 #include"../GameObject/Component/CollisionJudge.h"
 
@@ -40,6 +41,13 @@ void PassableFloor::ResolveCollision(GameObject* other, const Collision::Result 
 		CharacterBase* pHitCharacter = dynamic_cast<CharacterBase*>(other);
 		HitToCharacter(pHitCharacter);
 	}
+
+}
+
+void PassableFloor::OnHitPlayer(Player* pPlayer, const CollisionData& hitCollisionData)
+{
+
+	HitToCharacter(pPlayer);
 
 }
 
