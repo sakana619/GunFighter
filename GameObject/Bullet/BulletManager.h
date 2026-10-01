@@ -16,6 +16,7 @@ public:
 	~BulletManager() = default;
 
 	void Init(GameObjectManager* pGameObjectManager);
+	void End();
 
 	void Shoot(const CharacterBase* ownerCharacter, float moveAngleRad);
 

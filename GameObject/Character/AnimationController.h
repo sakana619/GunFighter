@@ -22,6 +22,8 @@ public:
 
 	bool GetIsForcePlay()const { return m_isForcePlay; }
 
+	void SetModelHandle(std::vector<std::vector<int>>modelHandle) { m_modelHandle = modelHandle; }
+
 private:
 
 	/// <summary>

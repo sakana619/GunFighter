@@ -15,6 +15,10 @@ namespace {
 
 }
 
+BulletResourceManager::BulletResourceManager()
+{
+}
+
 BulletResourceManager& BulletResourceManager::GetInstance()
 {
 	static BulletResourceManager instance;

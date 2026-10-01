@@ -17,6 +17,12 @@ namespace Animation {
 
 	};
 
+	enum class BulletAnimation {
+		Normal,
+		Hit,
+		Max
+	};
+
 	/// <summary>
 	/// アニメーション情報をまとめたデータ
 	/// </summary>

@@ -5,6 +5,7 @@
 
 #include<DxLib.h>
 #include<math.h>
+#include"../GameObject/Bullet/BulletResourceManager.h"
 #include"../GameObject/Character/CharacterBase.h"
 
 namespace {
@@ -29,10 +30,22 @@ void BulletBase::Init()
 
 	m_animController = std::make_unique<AnimationController>(m_graphHandle, &m_transform.position);
 
+	int noramlAnimID = static_cast<int>(Animation::BulletAnimation::Normal);
+	m_animData[noramlAnimID].index = noramlAnimID;
+	m_animData[noramlAnimID].isForcePlay = false;
+	m_animData[noramlAnimID].isLoop = true;
+
+	int hitAnimID = static_cast<int>(Animation::BulletAnimation::Hit);
+	m_animData[hitAnimID].index = hitAnimID;
+	m_animData[hitAnimID].isForcePlay = false;
+	m_animData[hitAnimID].isLoop = true;
+
 }
 
 void BulletBase::Update(float deltaTime)
 {
+
+	m_animController->Update(deltaTime);
 
 	float speed = m_moveSpeed * deltaTime;
 
@@ -55,6 +68,7 @@ void BulletBase::Draw()
 
 	DrawCircle(m_transform.position.x, m_transform.position.y, 10, 0xffffff, true);
 
+	m_animController->Draw(10.0f, false);
 }
 
 void BulletBase::End()
@@ -67,10 +81,17 @@ void BulletBase::ResolveCollision(GameObject* other, const Collision::Result res
 
 void BulletBase::Shoot(const CharacterBase* ownerCharacter, float moveAngleRad)
 {
+
+	Character::Type ownerType = ownerCharacter->GetType();
+
 	//Ý’è
-	m_owner = ownerCharacter->GetType();
+	m_owner = ownerType;
 	m_transform.position = ownerCharacter->GetPosition();
 	m_moveAngleRad = moveAngleRad;
+	//‰æ‘œ‚Ì“Ç‚Ýž‚Ý
+	m_graphHandle = BulletResourceManager::GetInstance().GetGraphHandle(ownerType);
+	m_animController->SetModelHandle(m_graphHandle);
+	m_animController->PlayAnimation(m_animData[static_cast<int>(Animation::BulletAnimation::Normal)]);
 
 	m_state = State::Normal;
 

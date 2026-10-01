@@ -2,6 +2,7 @@
 #include"BulletBase.h"
 
 #include"../GameObject/GameObjectManager.h"
+#include"../GameObject/Bullet/BulletResourceManager.h"
 
 namespace {
 
@@ -22,11 +23,20 @@ void BulletManager::Init(GameObjectManager* pGameObjectManager)
 	for (int i = 0; i < MAX_BULLET_COUNT; i++) {
 		//弾の生成
 		auto bullet = pGameObjectManager->CreateObject<BulletBase>();
+		//非アクティブに設定
+		bullet->SetActive(false);
 		//追加
 		m_pBullts.push_back(bullet);
 
 	}
 
+	BulletResourceManager::GetInstance().LoadGraphHandle();
+
+}
+
+void BulletManager::End()
+{
+	BulletResourceManager::GetInstance().DeleteGraphHandle();
 }
 
 void BulletManager::Shoot(const CharacterBase* ownerCharacter, float moveAngleRad)

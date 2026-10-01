@@ -1,7 +1,10 @@
 #pragma once
 #include"../GameObject/GameObject.h"
 #include"../GameObject/Character/Character.h"
+#include"../GameObject/Character/Animation.h"
 #include"../GameObject/Character/AnimationController.h"
+
+#include<array>
 
 class CharacterBase;
 
@@ -60,6 +63,10 @@ private:
 	/// アニメーションのコントローラー
 	/// </summary>
 	std::unique_ptr<AnimationController> m_animController;
+	/// <summary>
+	/// アニメーションのデータ
+	/// </summary>
+	std::array<Animation::Data, static_cast<int>(Animation::BulletAnimation::Max)>m_animData;
 
 	/// <summary>
 	/// 経過時間

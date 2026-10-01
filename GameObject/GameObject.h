@@ -121,6 +121,8 @@ public:
 
 	void SetPosition(const Vector3& position);
 
+	void SetActive(bool active) { m_isActive = active; }
+
 protected:
 
 	/// <summary>
