@@ -1,6 +1,7 @@
 #pragma once
 #include"LoadData.h"
 #include"DataConvert.h"
+#include"../GameObject/Character/Enemy/EnemyData.h"
 
 /// <summary>
 /// ƒf[ƒ^‚ÌŠ„‚èU‚è
@@ -33,5 +34,21 @@ namespace Data {
 		return Convert<T>(it->second);
 
 	}
+
+	template<>
+	struct FromData<EnemyData> {
+		static EnemyData Binding(const HeaderData& data) {
+
+			EnemyData param;
+			
+			param.maxHp = Get<int>(data, "maxHp");
+			param.power = Get<int>(data, "power");
+			param.speed = Get<float>(data, "speed");
+
+			return param;
+
+		}
+
+	};
 
 }

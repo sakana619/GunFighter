@@ -139,6 +139,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="GameObject\Character\Enemy\EnemyBoss1.cpp" />
     <ClCompile Include="GameObject\Character\Enemy\EnemyBase.cpp" />
     <ClCompile Include="GameObject\Bullet\BulletResourceManager.cpp" />
     <ClCompile Include="GameObject\GameObjectManager.cpp" />
@@ -162,12 +163,14 @@
     <ClCompile Include="System\Time.cpp" />
     <ClCompile Include="Utility\FadeManager.cpp" />
     <ClCompile Include="Utility\Input.cpp" />
+    <ClCompile Include="Utility\Loader\LoadData.cpp" />
     <ClCompile Include="Utility\Vector3.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Image\Cloud.png" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="GameObject\Character\Enemy\EnemyBoss1.h" />
     <ClInclude Include="GameObject\Character\Enemy\EnemyBase.h" />
     <ClInclude Include="GameObject\Bullet\BulletResourceManager.h" />
     <ClInclude Include="GameObject\Character\Enemy\EnemyData.h" />
@@ -196,6 +199,10 @@
     <ClInclude Include="Utility\Color.h" />
     <ClInclude Include="Utility\FadeManager.h" />
     <ClInclude Include="Utility\Input.h" />
+    <ClInclude Include="Utility\Loader\DataBinder.h" />
+    <ClInclude Include="Utility\Loader\DataConvert.h" />
+    <ClInclude Include="Utility\Loader\DataLoader.h" />
+    <ClInclude Include="Utility\Loader\LoadData.h" />
     <ClInclude Include="Utility\MyMath.h" />
     <ClInclude Include="Utility\Vector3.h" />
   </ItemGroup>

@@ -14,6 +14,28 @@ public:
 	EnemyBase();
 	virtual ~EnemyBase()override = default;
 
+	virtual void Init()override = 0;
+	virtual void Update(float deltaTime)override = 0;
+	virtual void Draw()override = 0;
+	virtual void End()override;
+
+	/// <summary>
+	/// 衝突結果の解決を行う
+	/// </summary>
+	/// <param name="result"></param>
+	/// <param name="myData"></param>
+	/// <param name="otherData"></param>
+	/// <param name="other"></param>
+	virtual void ResolveCollision(
+		GameObject* other,
+		const Collision::Result result,
+		const CollisionData& myData,
+		const CollisionData& otherData)override = 0;
+
+	virtual void Damage(int damage) = 0;
+
+	Character::Type GetType()const override { return Character::Type::Enemy; }
+
 	/// <summary>
 	/// 敵のデータを取得
 	/// </summary>

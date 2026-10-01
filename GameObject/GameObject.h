@@ -131,11 +131,6 @@ protected:
 	Transform m_transform;
 
 	/// <summary>
-	/// モデルハンドル
-	/// </summary>
-	int m_modelHandle;
-
-	/// <summary>
 	/// アクティブ状態
 	/// </summary>
 	bool m_isActive;

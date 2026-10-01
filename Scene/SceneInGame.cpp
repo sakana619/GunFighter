@@ -7,9 +7,11 @@
 #include"../Camera/Camera.h"
 
 #include"../GameObject/Gimmick/PassableFloor.h"
+#include"../GameObject/Character/Enemy/EnemyBoss1.h"
 
 //テスト用
 PassableFloor* passableFloor;
+EnemyBoss1* enemy;
 
 SceneInGame::SceneInGame() :
 	m_pGameObjectMgr(nullptr),
@@ -28,8 +30,9 @@ void SceneInGame::Init()
 	m_pPlayer = m_pGameObjectMgr->CreateObject<Player>(m_pBulletMgr.get());
 
 	passableFloor = m_pGameObjectMgr->CreateObject<PassableFloor>();
-
 	passableFloor->SetPosition(Vector3(400, 300, 0));
+
+	enemy = m_pGameObjectMgr->CreateObject<EnemyBoss1>();
 
 	m_pPlayer->Init();
 	m_pBulletMgr->Init(m_pGameObjectMgr.get());

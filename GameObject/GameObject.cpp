@@ -6,7 +6,6 @@
 
 GameObject::GameObject():
 	m_transform(),
-	m_modelHandle(),
 	m_isActive(true),
 	m_collisionTag(CollisionTag::Invalid)
 {
@@ -15,15 +14,10 @@ GameObject::GameObject():
 void GameObject::Draw()
 {
 
-	MV1SetPosition(m_modelHandle, m_transform.position.ToVECTOR());
-	MV1SetRotationXYZ(m_modelHandle, m_transform.rotation.ToVECTOR());
-	MV1DrawModel(m_modelHandle);
-
 }
 
 void GameObject::End()
 {
-	MV1DeleteModel(m_modelHandle);
 }
 
 void GameObject::DebugDraw()
