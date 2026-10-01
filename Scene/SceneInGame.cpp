@@ -6,7 +6,7 @@
 #include"../GameObject/Character/Player/Player.h"
 #include"../Camera/Camera.h"
 
-#include"../GameObject/Gimmick/PassableFloor.h"
+#include"../GameObject/Stage/Gimmick/PassableFloor.h"
 #include"../GameObject/Character/Enemy/EnemyBoss1.h"
 
 //テスト用

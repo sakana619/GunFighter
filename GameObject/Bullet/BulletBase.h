@@ -55,6 +55,11 @@ private:
 	Character::Type m_owner;
 
 	/// <summary>
+	/// UŒ‚—Í
+	/// </summary>
+	int m_attackPower;
+
+	/// <summary>
 	/// ’e‚Ì‰æ‘œ
 	/// </summary>
 	std::vector<std::vector<int>>m_graphHandle;

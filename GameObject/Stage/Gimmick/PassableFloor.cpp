@@ -1,5 +1,5 @@
 #include "PassableFloor.h"
-#include"../GameObject/Gimmick/GimmickBase.h"
+#include"../GameObject/Stage/Gimmick/GimmickBase.h"
 #include"../GameObject/Character/CharacterBase.h"
 
 #include"../GameObject/Character/Player/Player.h"

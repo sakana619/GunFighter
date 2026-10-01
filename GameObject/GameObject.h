@@ -1,6 +1,7 @@
 #pragma once
 #include"../GameObject/Component/Transform.h"
 #include"../GameObject/Component/Collision.h"
+#include"../GameObject/Character/Character.h"
 #include<memory>
 #include<vector>
 
@@ -95,6 +96,8 @@ public:
 
 	virtual void Damage(int damage) {};
 
+	virtual Character::Type GetType()const { return Character::Type::Invalid; }
+
 	/// <summary>
 	/// 座標を取得
 	/// </summary>
@@ -118,6 +121,12 @@ public:
 	/// </summary>
 	/// <returns></returns>
 	virtual CollisionTag GetCollisionTag()const { return m_collisionTag; }
+
+	/// <summary>
+	/// キャラクターか判定
+	/// </summary>
+	/// <returns>キャラクターならtrue</returns>
+	bool IsCharacter()const;
 
 	void SetPosition(const Vector3& position);
 

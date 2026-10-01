@@ -33,6 +33,11 @@ void GameObject::AddCollision(std::unique_ptr<Collision::Shape> shape, Collision
 
 }
 
+bool GameObject::IsCharacter() const
+{
+	return m_collisionTag == CollisionTag::Enemy || m_collisionTag == CollisionTag::Player;
+}
+
 void GameObject::SetPosition(const Vector3& position)
 {
 	m_transform.position = position;

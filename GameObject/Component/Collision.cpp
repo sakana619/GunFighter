@@ -12,6 +12,7 @@ Collision::Result Collision::Shape::CheckCollision(const Shape& other) const
 
 void Collision::AABB::DrawCollisionShape(int color)
 {
+	if (!m_isActive)return;
 
 	//自分の端の座標
 	Vector3 minPos = m_centerPos - m_halfSize;
@@ -23,5 +24,6 @@ void Collision::AABB::DrawCollisionShape(int color)
 
 void Collision::Sphere::DrawCollisionShape(int color)
 {
-	DrawCircle(m_centerPos.x, m_centerPos.y, m_radius, FALSE);
+	if (!m_isActive)return;
+	DrawCircle(m_centerPos.x, m_centerPos.y, m_radius, color, FALSE);
 }

@@ -41,6 +41,8 @@ void BulletBase::Init()
 	m_animData[hitAnimID].isForcePlay = false;
 	m_animData[hitAnimID].isLoop = true;
 
+	AddCollision(std::make_unique<Collision::Sphere>(Vector3::Zero, 90), CollisionType::Body);
+
 }
 
 void BulletBase::Update(float deltaTime)
@@ -52,6 +54,10 @@ void BulletBase::Update(float deltaTime)
 
 	m_transform.position.x += cosf(m_moveAngleRad) * speed;
 	m_transform.position.y += sinf(m_moveAngleRad) * speed;
+
+	for (const auto& collision : m_collisions) {
+		collision.shape->SetCenterPos(m_transform.position);
+	}
 
 	//経過時間を加算
 	m_elapsedTimeSec += deltaTime;
@@ -71,6 +77,11 @@ void BulletBase::Draw()
 	bool isReverseX = MyMath::Abs(m_moveAngleRad) > DX_PI_F / 2 ? true : false;
 
 	m_animController->Draw(10.0f, isReverseX);
+
+	for (const auto& collision : m_collisions) {
+		collision.shape->DrawCollisionShape();
+	}
+
 }
 
 void BulletBase::End()
@@ -79,6 +90,11 @@ void BulletBase::End()
 
 void BulletBase::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
 {
+	//衝突相手と自身のタイプが一致しているか判定
+	if (other->GetType() != m_owner) {
+		other->Damage(m_attackPower);
+	}
+
 }
 
 void BulletBase::Shoot(const CharacterBase* ownerCharacter, float moveAngleRad)

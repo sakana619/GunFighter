@@ -1,5 +1,5 @@
 #pragma once
-#include"../GameObject/Gimmick/GimmickBase.h"
+#include"../GameObject/Stage/Gimmick/GimmickBase.h"
 
 /// <summary>
 /// ’Ê‚è”²‚¯‰Â”\‚È°
