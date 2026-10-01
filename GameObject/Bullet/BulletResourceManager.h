@@ -47,8 +47,14 @@ private:
 
 private:
 
+	/// <summary>
+	/// 弾のアニメーションのエイリアス
+	/// </summary>
 	using BulletGraph = std::vector<std::vector<int>>;
 
+	/// <summary>
+	/// キャラクターの弾のアニメーションリスト
+	/// </summary>
 	std::array<BulletGraph, static_cast<int>(Character::Type::Max)>m_graphList;
 
 };
