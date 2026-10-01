@@ -1,5 +1,5 @@
 #pragma once
-#include"../Character/Animation.h"
+#include"../GameObject/Animation/Animation.h"
 #include<vector>
 
 struct Vector3;

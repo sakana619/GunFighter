@@ -3,8 +3,8 @@
 
 #include<vector>
 #include"../GameObject/Character/Character.h"
-#include"../GameObject/Character/Animation.h"
-#include"../GameObject/Character/AnimationController.h"
+#include"../GameObject/Animation/Animation.h"
+#include"../GameObject/Animation/AnimationController.h"
 
 /// <summary>
 /// キャラクターの基底クラス

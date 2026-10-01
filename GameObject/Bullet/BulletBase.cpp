@@ -1,7 +1,7 @@
 #include "BulletBase.h"
 #include"../GameObject/GameObject.h"
 #include"../GameObject/Character/Character.h"
-#include"../GameObject/Character/AnimationController.h"
+#include"../GameObject/Animation/AnimationController.h"
 
 #include<DxLib.h>
 #include<math.h>
@@ -19,6 +19,7 @@ BulletBase::BulletBase() :
 	m_owner(Character::Type::Invalid),
 	m_graphHandle(),
 	m_animController(nullptr),
+	m_animData(),
 	m_elapsedTimeSec(0.0f),
 	m_moveSpeed(100.0f),
 	m_moveAngleRad(0.0f)
