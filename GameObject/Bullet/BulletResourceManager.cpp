@@ -81,18 +81,14 @@ void BulletResourceManager::LoadGraphHandle()
 void BulletResourceManager::DeleteGraphHandle()
 {
 
-	for (auto& bulletGraph : m_graphList) {
+	for (auto& characterBulletGraph : m_graphList) {
+		for (int stateNumber = 0; stateNumber < characterBulletGraph.size(); stateNumber++) {
+			for (int animNumber = 0; animNumber < characterBulletGraph[stateNumber].size(); animNumber++) {
 
-		for (int characterNumber = 0; characterNumber < bulletGraph.size(); characterNumber++) {
-
-			for (int animNumber = 0; animNumber < bulletGraph[characterNumber].size(); animNumber++) {
-
-				DeleteGraph(bulletGraph[characterNumber][animNumber]);
+				DeleteGraph(characterBulletGraph[stateNumber][animNumber]);
 
 			}
-
 		}
-
 	}
 
 }
