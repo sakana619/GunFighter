@@ -158,12 +158,17 @@
     <ClCompile Include="GameObject\Stage\Gimmick\PassableFloor.cpp" />
     <ClCompile Include="GameObject\Stage\Map\Map.cpp" />
     <ClCompile Include="GameObject\Stage\Map\MapObject.cpp" />
+    <ClCompile Include="UI\Menu\PlayerUIMenu.cpp" />
     <ClCompile Include="Scene\SceneInGame.cpp" />
     <ClCompile Include="Scene\SceneBase.cpp" />
     <ClCompile Include="Scene\SceneManager.cpp" />
     <ClCompile Include="GameObject\Stage\Stage.cpp" />
     <ClCompile Include="System\GameSetting.cpp" />
     <ClCompile Include="System\Time.cpp" />
+    <ClCompile Include="UI\Menu\UIMenu.cpp" />
+    <ClCompile Include="UI\UIGauge.cpp" />
+    <ClCompile Include="UI\UIImage.cpp" />
+    <ClCompile Include="UI\UIBase.cpp" />
     <ClCompile Include="Utility\FadeManager.cpp" />
     <ClCompile Include="Utility\Input.cpp" />
     <ClCompile Include="Utility\Loader\LoadData.cpp" />
@@ -197,6 +202,7 @@
     <ClInclude Include="GameObject\Stage\Map\MapData.h" />
     <ClInclude Include="GameObject\Stage\Map\MapObject.h" />
     <ClInclude Include="GameObject\Stage\Map\MapTile.h" />
+    <ClInclude Include="UI\Menu\PlayerUIMenu.h" />
     <ClInclude Include="Scene\SceneInGame.h" />
     <ClInclude Include="Scene\SceneBase.h" />
     <ClInclude Include="Scene\SceneManager.h" />
@@ -204,6 +210,10 @@
     <ClInclude Include="System\Game.h" />
     <ClInclude Include="System\GameSetting.h" />
     <ClInclude Include="System\Time.h" />
+    <ClInclude Include="UI\Menu\UIMenu.h" />
+    <ClInclude Include="UI\UIGauge.h" />
+    <ClInclude Include="UI\UIImage.h" />
+    <ClInclude Include="UI\UIBase.h" />
     <ClInclude Include="Utility\Color.h" />
     <ClInclude Include="Utility\FadeManager.h" />
     <ClInclude Include="Utility\Input.h" />

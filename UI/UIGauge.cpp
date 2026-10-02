@@ -13,11 +13,21 @@ UIGauge::UIGauge():
 {
 }
 
+UIGauge::UIGauge(int graphHandle):
+	UIImage(graphHandle),
+	m_maxValue(0.0f),
+	m_currentValue(0.0f),
+	m_rate(0.0f),
+	m_sizeX(0.0f),
+	m_sizeY(0.0f)
+{
+}
+
 void UIGauge::Init()
 {
 }
 
-void UIImage::Update(float deltaTime) 
+void UIGauge::Update(float deltaTime)
 {
 }
 

@@ -7,6 +7,7 @@ class UIGauge :public UIImage
 public:
 
 	UIGauge();
+	UIGauge(int graphHandle);
 	~UIGauge()override = default;
 
 	virtual void Init();

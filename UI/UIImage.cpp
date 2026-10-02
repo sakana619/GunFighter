@@ -7,7 +7,16 @@ UIImage::UIImage()
 {
 }
 
+UIImage::UIImage(int graphHandle) :
+	UIBase(graphHandle)
+{
+}
+
 void UIImage::Init()
+{
+}
+
+void UIImage::Update(float deltaTime)
 {
 }
 
