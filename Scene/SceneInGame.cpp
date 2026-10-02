@@ -36,7 +36,7 @@ void SceneInGame::Init()
 	passableFloor = m_pGameObjectMgr->CreateObject<PassableFloor>();
 	passableFloor->SetPosition(Vector3(400, 300, 0));
 
-	enemy = m_pGameObjectMgr->CreateObject<EnemyBoss1>();
+	enemy = m_pGameObjectMgr->CreateObject<EnemyBoss1>(m_pPlayer, m_pBulletMgr.get());
 
 	m_pStage = std::make_unique<Stage>();
 

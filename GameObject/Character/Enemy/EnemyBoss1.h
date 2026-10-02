@@ -6,7 +6,7 @@ class EnemyBoss1 :public EnemyBase
 
 public:
 
-	EnemyBoss1();
+	EnemyBoss1(Player* pPlayer, BulletManager* pBulletMgr);
 	~EnemyBoss1()override = default;
 
 	void Init()override;
@@ -30,6 +30,9 @@ public:
 
 private:
 
-
+	/// <summary>
+	/// Œ»İ‚ÌƒAƒNƒVƒ‡ƒ“ó‘Ô
+	/// </summary>
+	Animation::Boss1Action m_action;
 
 };

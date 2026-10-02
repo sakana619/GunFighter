@@ -1,6 +1,10 @@
 #include "EnemyBoss1.h"
 
-EnemyBoss1::EnemyBoss1()
+#include"../GameObject/Character/Player/Player.h"
+#include"../GameObject/Bullet/BulletManager.h"
+
+EnemyBoss1::EnemyBoss1(Player* pPlayer, BulletManager* pBulletMgr) :
+	EnemyBase(pPlayer, pBulletMgr)
 {
 }
 
@@ -15,6 +19,14 @@ void EnemyBoss1::Init()
 
 void EnemyBoss1::Update(float deltaTime)
 {
+
+	const Vector3& playerPos = m_pPlayer->GetPosition();
+
+	float toPlayer = atan2f(playerPos.y - m_transform.position.y, playerPos.x - m_transform.position.x);
+
+	m_pBulletMgr->Shoot(this, toPlayer);
+
+
 }
 
 void EnemyBoss1::Draw()

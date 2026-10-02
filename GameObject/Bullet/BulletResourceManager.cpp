@@ -74,7 +74,9 @@ void BulletResourceManager::LoadGraphHandle()
 
 	}
 	//プレイヤーの弾の画像をセットする
-	m_graphList[playerID] = (playerGraphList);
+	m_graphList[playerID] = playerGraphList;
+
+	m_graphList[1] = playerGraphList;
 
 }
 

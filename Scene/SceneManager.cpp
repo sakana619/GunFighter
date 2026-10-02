@@ -37,6 +37,10 @@ void SceneManager::Update()
 	//経過時間を取得
 	float deltaTime = Time::GetDeltaTime();
 
+	printfDx("%f\n", Time::GetFPS());
+	printfDx("%f\n", Time::GetFPS());
+	printfDx("%f\n", Time::GetFPS());
+
 	Input::Update();
 
 	//シーンの切り替え、更新

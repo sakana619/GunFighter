@@ -3,6 +3,9 @@
 
 #include"../GameObject/Character/Enemy/EnemyData.h"
 
+class Player;
+class BulletManager;
+
 /// <summary>
 /// “G‚Ì‹K’èƒNƒ‰ƒX
 /// </summary>
@@ -11,7 +14,7 @@ class EnemyBase :public CharacterBase
 
 public:
 
-	EnemyBase();
+	EnemyBase(Player* pPlayer, BulletManager* pBulletMgr);
 	virtual ~EnemyBase()override = default;
 
 	virtual void Init()override = 0;
@@ -45,5 +48,9 @@ public:
 protected:
 
 	EnemyData m_data;
+
+	Player* m_pPlayer;
+
+	BulletManager* m_pBulletMgr;
 
 };

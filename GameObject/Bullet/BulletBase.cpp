@@ -97,6 +97,7 @@ void BulletBase::ResolveCollision(GameObject* other, const Collision::Result res
 	//衝突相手と自身のタイプが一致しているか判定
 	if (other->GetCharacterType() != m_owner) {
 		other->Damage(m_attackPower);
+		//m_animController->PlayAnimation(m_animData[static_cast<int>(Animation::BulletAnimation::Hit)]);
 	}
 
 }

@@ -2,8 +2,10 @@
 
 #include<DxLib.h>
 
-EnemyBase::EnemyBase() :
-	m_data()
+EnemyBase::EnemyBase(Player* pPlayer, BulletManager* pBulletMgr) :
+	m_data(),
+	m_pPlayer(pPlayer),
+	m_pBulletMgr(pBulletMgr)
 {
 }
 
@@ -11,7 +13,6 @@ void EnemyBase::End()
 {
 
 	for (int state = 0; state < m_graphHandle.size(); state++) {
-
 		for (int animNumber = 0; animNumber < m_graphHandle[state].size(); animNumber++) {
 			//‰æ‘œ‚Ì”jŠü
 			DeleteGraph(m_graphHandle[state][animNumber]);

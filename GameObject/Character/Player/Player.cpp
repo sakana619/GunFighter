@@ -22,7 +22,7 @@ namespace {
 	//重力
 	constexpr float GRAVITY = 13.0f;
 	//ジャンプ力
-	constexpr float JUMP_POWER = -100.0f;
+	constexpr float JUMP_POWER = -20.0f;
 }
 
 Player::Player(BulletManager* pBullletManager):
@@ -51,13 +51,14 @@ void Player::Init()
 void Player::Update(float deltaTime)
 {
 
+	//アニメーションの更新
 	m_animController->Update(deltaTime);
-
+	//移動の更新
 	UpdateInputMove(deltaTime);
-
+	//重力の加算
 	m_fallSpeed += GRAVITY * deltaTime;
-	m_transform.position.y += m_fallSpeed * deltaTime;
-
+	m_transform.position.y += m_fallSpeed;
+	//射撃処理の更新
 	m_pShoot->Update(deltaTime, this);
 
 	//コリジョンの更新
