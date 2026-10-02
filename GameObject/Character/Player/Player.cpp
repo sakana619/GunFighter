@@ -22,7 +22,8 @@ namespace {
 	constexpr float GRAVITY = 13.0f;
 	//ジャンプ力
 	constexpr float JUMP_POWER = -100.0f;
-
+	//射撃間隔
+	constexpr float SHOOT_INTERVAL_SEC = 1.0f;
 }
 
 Player::Player(BulletManager* pBullletManager):
@@ -144,9 +145,15 @@ void Player::UpdateInputMove(float deltaTime)
 	//ターゲット座標への角度を求める
 	float toTargetAngleRad = atan2f(m_targetPoint.y - m_transform.position.y, m_targetPoint.x - m_transform.position.x);
 
-	if ((GetMouseInput() & MOUSE_INPUT_LEFT) != 0) {
-		m_pBulletManager->Shoot(this, toTargetAngleRad);
+	m_shootTimerSec += deltaTime;
+
+	if (m_shootTimerSec > SHOOT_INTERVAL_SEC) {
+		if ((GetMouseInput() & MOUSE_INPUT_LEFT) != 0) {
+			m_shootTimerSec = 0;
+			m_pBulletManager->Shoot(this, toTargetAngleRad);
+		}
 	}
+
 
 	if (Input::IsPressed(PAD_INPUT_10)) {
 		//ジャンプの処理

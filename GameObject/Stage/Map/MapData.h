@@ -1,6 +1,6 @@
 #pragma once
 
-struct MapData {
+struct MapObjectData {
 
 	int tileID;
 

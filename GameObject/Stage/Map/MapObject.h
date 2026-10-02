@@ -1,12 +1,14 @@
 #pragma once
 #include"../GameObject/GameObject.h"
 
+#include"../GameObject/Stage/Map/MapTile.h"
+
 class MapObject:public GameObject
 {
 
 public:
 
-	MapObject(int graphHandle);
+	MapObject(MapTile tile);
 	~MapObject()override = default;
 
 	void Init()override;
@@ -22,6 +24,11 @@ public:
 	{};
 
 private:
+
+	/// <summary>
+	/// ©g‚Ìƒ^ƒCƒ‹
+	/// </summary>
+	MapTile m_tile;
 
 	/// <summary>
 	/// ‰æ‘œ

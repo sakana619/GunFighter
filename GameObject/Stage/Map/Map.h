@@ -10,7 +10,9 @@ class Map
 public:
 
 	Map();
-	~Map() = default;
+	~Map();
+
+	void BuildMap(int id);
 
 private:
 

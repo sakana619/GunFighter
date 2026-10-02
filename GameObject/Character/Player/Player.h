@@ -67,6 +67,8 @@ private:
 
 	BulletManager* m_pBulletManager;
 
+	float m_shootTimerSec;
+
 	Vector3 m_targetPoint;
 
 };

@@ -2,8 +2,9 @@
 
 #include<DxLib.h>
 
-MapObject::MapObject(int graphHandle) :
-	m_graphHandle(graphHandle)
+MapObject::MapObject(MapTile tile) :
+	m_tile(tile),
+	m_graphHandle(-1)
 {
 }
 

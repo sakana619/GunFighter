@@ -161,6 +161,7 @@
     <ClCompile Include="Scene\SceneInGame.cpp" />
     <ClCompile Include="Scene\SceneBase.cpp" />
     <ClCompile Include="Scene\SceneManager.cpp" />
+    <ClCompile Include="GameObject\Stage\Stage.cpp" />
     <ClCompile Include="System\GameSetting.cpp" />
     <ClCompile Include="System\Time.cpp" />
     <ClCompile Include="Utility\FadeManager.cpp" />
@@ -195,9 +196,11 @@
     <ClInclude Include="GameObject\Stage\Map\Map.h" />
     <ClInclude Include="GameObject\Stage\Map\MapData.h" />
     <ClInclude Include="GameObject\Stage\Map\MapObject.h" />
+    <ClInclude Include="GameObject\Stage\Map\MapTile.h" />
     <ClInclude Include="Scene\SceneInGame.h" />
     <ClInclude Include="Scene\SceneBase.h" />
     <ClInclude Include="Scene\SceneManager.h" />
+    <ClInclude Include="GameObject\Stage\Stage.h" />
     <ClInclude Include="System\Game.h" />
     <ClInclude Include="System\GameSetting.h" />
     <ClInclude Include="System\Time.h" />

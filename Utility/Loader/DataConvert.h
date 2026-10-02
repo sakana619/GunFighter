@@ -1,6 +1,7 @@
 #pragma once
 #include<string>
 #include<cassert>
+#include"../GameObject/Stage/Map/MapTIle.h"
 
 namespace Data {
 
@@ -68,6 +69,30 @@ namespace Data {
 	template<>
 	inline std::string Convert<std::string>(const std::string& str) {
 		return str;
+	}
+
+	/// <summary>
+	/// MapTileに変換
+	/// </summary>
+	/// <param name="str"></param>
+	/// <returns></returns>
+	template<>
+	inline MapTile Convert<MapTile>(const std::string& str) {
+		//int型に変換
+		int tileID = Convert<int>(str);
+
+		//値が不正かチェック
+		if (tileID <= -1) {
+			tileID = -1;
+		}
+		else if (tileID >= static_cast<int>(MapTile::Max)) {
+			tileID = -1;
+		}
+		//値が不正なら警告
+		assert(tileID != -1 && "tileID is invalid");
+
+		return static_cast<MapTile>(tileID);
+
 	}
 
 }

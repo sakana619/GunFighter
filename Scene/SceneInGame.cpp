@@ -8,10 +8,12 @@
 
 #include"../GameObject/Stage/Gimmick/PassableFloor.h"
 #include"../GameObject/Character/Enemy/EnemyBoss1.h"
+#include"../GameObject/Stage/Stage.h"
 
 //テスト用
 PassableFloor* passableFloor;
 EnemyBoss1* enemy;
+Stage* stage;
 
 SceneInGame::SceneInGame() :
 	m_pGameObjectMgr(nullptr),
@@ -34,6 +36,10 @@ void SceneInGame::Init()
 
 	enemy = m_pGameObjectMgr->CreateObject<EnemyBoss1>();
 
+	stage = new Stage();
+
+	stage->BuildStage(1, m_pGameObjectMgr.get());
+
 	m_pPlayer->Init();
 	m_pBulletMgr->Init(m_pGameObjectMgr.get());
 
@@ -41,8 +47,6 @@ void SceneInGame::Init()
 
 SceneBase* SceneInGame::Update(float deltaTime)
 {
-
-	printfDx(" deltaTime %f\n",deltaTime);
 
 	m_pGameObjectMgr->Update(deltaTime);
 
@@ -55,8 +59,6 @@ void SceneInGame::Draw()
 {
 
 	m_pGameObjectMgr->Draw();
-
-	printfDx("BulletCount %d\n", m_pBulletMgr->GetActiveCount());
 
 }
 
