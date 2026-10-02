@@ -31,17 +31,21 @@ void BulletBase::Init()
 
 	m_animController = std::make_unique<AnimationController>(m_graphHandle, &m_transform.position);
 
+	//アニメーションの設定
 	int noramlAnimID = static_cast<int>(Animation::BulletAnimation::Normal);
 	m_animData[noramlAnimID].index = noramlAnimID;
 	m_animData[noramlAnimID].isForcePlay = false;
 	m_animData[noramlAnimID].isLoop = true;
-
+	//アニメーションの設定
 	int hitAnimID = static_cast<int>(Animation::BulletAnimation::Hit);
 	m_animData[hitAnimID].index = hitAnimID;
 	m_animData[hitAnimID].isForcePlay = false;
 	m_animData[hitAnimID].isLoop = true;
 
+
 	AddCollision(std::make_unique<Collision::Sphere>(Vector3::Zero, 90), CollisionType::Body);
+	//コリジョンのタグを設定
+	m_collisionTag = CollisionTag::Bullet;
 
 }
 
@@ -91,7 +95,7 @@ void BulletBase::End()
 void BulletBase::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
 {
 	//衝突相手と自身のタイプが一致しているか判定
-	if (other->GetType() != m_owner) {
+	if (other->GetCharacterType() != m_owner) {
 		other->Damage(m_attackPower);
 	}
 
@@ -100,7 +104,7 @@ void BulletBase::ResolveCollision(GameObject* other, const Collision::Result res
 void BulletBase::Shoot(const CharacterBase* ownerCharacter, float moveAngleRad)
 {
 
-	Character::Type ownerType = ownerCharacter->GetType();
+	Character::Type ownerType = ownerCharacter->GetCharacterType();
 
 	//設定
 	m_owner = ownerType;

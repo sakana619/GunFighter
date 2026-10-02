@@ -14,7 +14,7 @@ class Stage
 public:
 
 	Stage();
-	~Stage() = default;
+	~Stage();
 
 	void Draw();
 

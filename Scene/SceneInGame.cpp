@@ -14,13 +14,13 @@
 //テスト用
 PassableFloor* passableFloor;
 EnemyBoss1* enemy;
-Stage* stage;
 PlayerUIMenu* playerMenu;
 
 SceneInGame::SceneInGame() :
 	m_pGameObjectMgr(nullptr),
 	m_pPlayer(nullptr),
 	m_pBulletMgr(nullptr),
+	m_pStage(nullptr),
 	m_pCamera(nullptr)
 {
 }
@@ -38,9 +38,9 @@ void SceneInGame::Init()
 
 	enemy = m_pGameObjectMgr->CreateObject<EnemyBoss1>();
 
-	stage = new Stage();
+	m_pStage = std::make_unique<Stage>();
 
-	stage->BuildStage(1, m_pGameObjectMgr.get());
+	m_pStage->BuildStage(1, m_pGameObjectMgr.get());
 
 	playerMenu = new PlayerUIMenu();
 
@@ -58,7 +58,7 @@ SceneBase* SceneInGame::Update(float deltaTime)
 	m_pGameObjectMgr->Update(deltaTime);
 
 	m_pGameObjectMgr->CheckCollision();
-	stage->CheckCollision(m_pGameObjectMgr.get());
+	m_pStage->CheckCollision(m_pGameObjectMgr.get());
 
 	return nullptr;
 }
@@ -68,7 +68,7 @@ void SceneInGame::Draw()
 
 	m_pGameObjectMgr->Draw();
 	playerMenu->Draw();
-	stage->Draw();
+	m_pStage->Draw();
 }
 
 void SceneInGame::End()

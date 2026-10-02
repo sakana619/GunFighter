@@ -14,6 +14,8 @@ Stage::Stage() :
 {
 }
 
+Stage::~Stage() = default;
+
 void Stage::Draw()
 {
 	m_pMap->Draw();

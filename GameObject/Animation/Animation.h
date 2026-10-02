@@ -5,10 +5,11 @@ namespace Animation {
 	/// <summary>
 	/// プレイヤーのアニメーション状態
 	/// </summary>
-	enum class PlayerAnimation {
+	enum class PlayerAction {
 
 		Idle = 0,
 		Run,
+		Shoot,
 		Jump,
 		Attack,
 		Dead,
@@ -21,6 +22,12 @@ namespace Animation {
 		Normal,
 		Hit,
 		Max
+	};
+
+	enum class Boss1Action {
+		Shoot,
+
+		Max,
 	};
 
 	/// <summary>

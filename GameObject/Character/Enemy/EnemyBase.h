@@ -34,7 +34,7 @@ public:
 
 	virtual void Damage(int damage) = 0;
 
-	Character::Type GetType()const override { return Character::Type::Enemy; }
+	Character::Type GetCharacterType()const override { return Character::Type::Enemy; }
 
 	/// <summary>
 	/// “G‚Ìƒf[ƒ^‚ğæ“¾

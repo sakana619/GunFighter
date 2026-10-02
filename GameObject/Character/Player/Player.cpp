@@ -6,6 +6,7 @@
 #include<string>
 #include<cassert>
 #include"../Utility/Input.h"
+#include"../GameObject/Character/Player/PlayerShoot.h"
 
 namespace {
 	//待機アニメーションのファイルパス
@@ -22,13 +23,11 @@ namespace {
 	constexpr float GRAVITY = 13.0f;
 	//ジャンプ力
 	constexpr float JUMP_POWER = -100.0f;
-	//射撃間隔
-	constexpr float SHOOT_INTERVAL_SEC = 1.0f;
 }
 
 Player::Player(BulletManager* pBullletManager):
-	m_state(Action::Idle),
-	m_pBulletManager(pBullletManager)
+	m_state(Animation::PlayerAction::Idle),
+	m_pShoot(std::make_unique<PlayerShoot>(pBullletManager))
 {
 }
 
@@ -59,6 +58,8 @@ void Player::Update(float deltaTime)
 	m_fallSpeed += GRAVITY * deltaTime;
 	m_transform.position.y += m_fallSpeed * deltaTime;
 
+	m_pShoot->Update(deltaTime, this);
+
 	//コリジョンの更新
 	for (auto& collision : m_collisions) {
 		collision.shape->SetCenterPos(m_transform.position);
@@ -71,11 +72,11 @@ void Player::Draw()
 
 	m_animController->Draw(1, m_direction);
 
+	m_pShoot->Draw(this);
+
 	for (auto& collision : m_collisions) {
 		collision.shape->DrawCollisionShape();
 	}
-
-	DrawCircle(m_targetPoint.x, m_targetPoint.y, 10, 0xff0000, TRUE);
 
 }
 
@@ -98,7 +99,7 @@ void Player::ResolveCollision(GameObject* other, const Collision::Result result,
 		m_fallSpeed = 0;
 		m_transform.position.y += push.y;
 	}
-	else {
+	else if (other->GetCollisionTag() != CollisionTag::Bullet) {
 		m_transform.position += push;
 	}
 
@@ -116,7 +117,7 @@ void Player::Damage(int damage)
 
 	if (m_hp < 0) {
 		m_hp = 0;
-		PlayAction(Action::Dead);
+		PlayAction(Animation::PlayerAction::Dead);
 	}
 	
 }
@@ -124,6 +125,17 @@ void Player::Damage(int damage)
 bool Player::GetIsDownwradInput() const
 {
 	return Input::IsDown(PAD_INPUT_5);
+}
+
+void Player::PlayAction(Animation::PlayerAction action)
+{
+
+	if (m_state == action)return;
+
+	m_state = action;
+	//アニメーションの再生
+	m_animController->PlayAnimation(m_animData[static_cast<int>(m_state)]);
+
 }
 
 void Player::UpdateInputMove(float deltaTime)
@@ -141,25 +153,6 @@ void Player::UpdateInputMove(float deltaTime)
 		m_transform.position.x -= moveSpeed;
 	}
 
-	int mouseX, mouseY;
-	//マウスの座標を取得
-	GetMousePoint(&mouseX, &mouseY);
-
-	m_targetPoint.x = mouseX;
-	m_targetPoint.y = mouseY;
-	//ターゲット座標への角度を求める
-	float toTargetAngleRad = atan2f(m_targetPoint.y - m_transform.position.y, m_targetPoint.x - m_transform.position.x);
-
-	m_shootTimerSec += deltaTime;
-
-	if (m_shootTimerSec > SHOOT_INTERVAL_SEC) {
-		if ((GetMouseInput() & MOUSE_INPUT_LEFT) != 0) {
-			m_shootTimerSec = 0;
-			m_pBulletManager->Shoot(this, toTargetAngleRad);
-		}
-	}
-
-
 	if (Input::IsPressed(PAD_INPUT_10)) {
 		//ジャンプの処理
 		m_fallSpeed += JUMP_POWER;
@@ -168,25 +161,16 @@ void Player::UpdateInputMove(float deltaTime)
 
 }
 
-void Player::PlayAction(Action action)
-{
-
-	m_state = action;
-	//アニメーションの再生
-	m_animController->PlayAnimation(m_animData[static_cast<int>(m_state)]);
-
-}
-
 void Player::InitAnimation()
 {
 
-	int animCount = static_cast<int>(Animation::PlayerAnimation::Max);
+	int animCount = static_cast<int>(Animation::PlayerAction::Max);
 
 	//アニメーションの数にサイズの変更
 	m_graphHandle.resize(animCount);
 
 	//待機アニメーションの番号
-	int idleAnimID = static_cast<int>(Action::Idle);
+	int idleAnimID = static_cast<int>(Animation::PlayerAction::Idle);
 	//待機アニメーションの総フレーム数
 	int idleAnimFrameCount = 6;
 	//要素の確保
@@ -205,7 +189,7 @@ void Player::InitAnimation()
 	}
 
 	//走りアニメーションの番号
-	int runAnimID = static_cast<int>(Action::Run);
+	int runAnimID = static_cast<int>(Animation::PlayerAction::Run);
 	//走りアニメーションの総フレーム数
 	int runAnimFrameCount = 6;
 	//要素の確保
@@ -224,7 +208,7 @@ void Player::InitAnimation()
 	}
 
 	//射撃アニメーションの番号
-	int shootAnimID = static_cast<int>(Action::Shoot);
+	int shootAnimID = static_cast<int>(Animation::PlayerAction::Shoot);
 	//射撃アニメーションの総フレーム数
 	int shootAnimFrameCount = 3;
 	//要素の確保
@@ -243,7 +227,7 @@ void Player::InitAnimation()
 	}
 
 	//死亡アニメーションの番号
-	int deadAnimID = static_cast<int>(Action::Dead);
+	int deadAnimID = static_cast<int>(Animation::PlayerAction::Dead);
 	//死亡アニメーションの総フレーム数
 	int deadAnimFrameCount = 5;
 	//要素の確保

@@ -2,6 +2,7 @@
 #include"../GameObject/Character/CharacterBase.h"
 
 class BulletManager;
+class PlayerShoot;
 
 class Player :public CharacterBase
 {
@@ -31,44 +32,27 @@ public:
 
 	void Damage(int damage)override;
 
-	Character::Type GetType()const override { return Character::Type::Player; }
+	Character::Type GetCharacterType()const override { return Character::Type::Player; }
 
 	bool GetIsDownwradInput()const override;
-
-private:
-
-
-	void UpdateInputMove(float deltaTime);
-
-
-private:
-
-	enum class Action {
-		Idle,
-		Run,
-		Jump,
-		Shoot,
-		Dead,
-
-		MAX,
-	};
 
 	/// <summary>
 	/// アクションの実行
 	/// </summary>
 	/// <param name="action"></param>
-	void PlayAction(Action action);
+	void PlayAction(Animation::PlayerAction action);
+
+	void UpdateInputMove(float deltaTime);
+
+private:
+
 
 	void InitAnimation();
 
 private:
 
-	Action m_state;
+	Animation::PlayerAction m_state;
 
-	BulletManager* m_pBulletManager;
-
-	float m_shootTimerSec;
-
-	Vector3 m_targetPoint;
+	std::unique_ptr<PlayerShoot>m_pShoot;
 
 };

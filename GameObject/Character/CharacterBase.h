@@ -37,7 +37,7 @@ public:
 
 	virtual void Damage(int damage) = 0;
 
-	virtual Character::Type GetType()const override = 0;
+	virtual Character::Type GetCharacterType()const override = 0;
 
 	virtual bool GetIsDownwradInput()const { return false; }
 

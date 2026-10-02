@@ -7,6 +7,7 @@ class GameObjectManager;
 class Player;
 class BulletManager;
 class Camera;
+class Stage;
 
 class SceneInGame :public SceneBase
 {
@@ -28,6 +29,8 @@ private:
 	Player* m_pPlayer;
 
 	std::unique_ptr<BulletManager>m_pBulletMgr;
+
+	std::unique_ptr<Stage>m_pStage;
 
 	std::unique_ptr<Camera>m_pCamera;
 

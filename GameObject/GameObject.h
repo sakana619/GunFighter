@@ -22,6 +22,7 @@ public:
 		Invalid = -1,
 		Player,
 		Enemy,
+		Bullet,
 		Map,
 	};
 
@@ -95,7 +96,7 @@ public:
 
 	virtual void Damage(int damage) {};
 
-	virtual Character::Type GetType()const { return Character::Type::Invalid; }
+	virtual Character::Type GetCharacterType()const { return Character::Type::Invalid; }
 
 	/// <summary>
 	/// 座標を取得
