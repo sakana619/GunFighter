@@ -16,6 +16,10 @@ public:
 	Stage();
 	~Stage() = default;
 
+	void Draw();
+
+	void CheckCollision(GameObjectManager* pGameObjectMgr);
+
 	/// <summary>
 	/// ID指定でステージを作る
 	/// </summary>

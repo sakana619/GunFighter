@@ -14,7 +14,7 @@ void PassableFloor::Init()
 {
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(100, 100, 0)), CollisionType::Body);
 
-	m_collisionTag = CollisionTag::Floor;
+	m_collisionTag = CollisionTag::Map;
 
 }
 

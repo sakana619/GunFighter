@@ -67,15 +67,16 @@ inline T* UIMenu::AddUI(Args && ...args)
 	//継承しているかチェック
 	static_assert(std::is_base_of<T, UIBase>::value == false, "UIBaseを継承していません");
 
+	//UIの作成
 	auto newUI = std::make_unique<T>(std::forward<Args>(args)...);
-
+	//返すポインタ
 	T* resPtr = newUI.get();
-
-	//管理下に追加
-	m_uiList.push_back(std::move(newUI));
 
 	//初期化
 	newUI->Init();
+
+	//管理下に追加
+	m_uiList.push_back(std::move(newUI));
 
 	//追加したUIのポインタを返す
 	return resPtr;

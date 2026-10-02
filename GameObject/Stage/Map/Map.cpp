@@ -1,6 +1,8 @@
 #include "Map.h"
 #include"../GameObject/Stage/Map/MapObject.h"
 
+#include"../GameObject/Stage/Map/MapData.h"
+#include"../GameObject/GameObjectManager.h"
 #include"../Utility/Loader/LoadData.h"
 #include"../Utility/Loader/DataConvert.h"
 
@@ -16,6 +18,52 @@ Map::Map()
 
 Map::~Map() = default;
 
+void Map::Draw()
+{
+
+	for (const auto& object : m_pObjects) {
+		object->Draw();
+	}
+
+}
+
+void Map::CheckCollision(GameObjectManager* pGameObjectMgr)
+{
+
+	//空ならリターン
+	if (pGameObjectMgr->GetObjcts().empty())return;
+
+	for (const auto& mapObj : m_pObjects) {
+
+		for (const auto& mapCollision : mapObj->GetCollisionData()) {
+
+			if (!mapCollision.shape)continue;
+
+			//オブジェクトとマップの当たり判定を調べる
+			for (const auto& obj : pGameObjectMgr->GetObjcts()) {
+
+				for (const auto& objCollision : obj->GetCollisionData()) {
+
+					if (!objCollision.shape)continue;
+
+					//衝突の判定
+					auto result = objCollision.shape->CheckCollision(*mapCollision.shape);
+					//衝突していなかったら処理しない
+					if (!result.isHit)continue;
+					//衝突結果を渡す
+					obj->ResolveCollision(mapObj.get(), result, mapCollision, objCollision);
+
+				}
+
+			}
+
+		}
+
+	}
+
+
+}
+
 void Map::BuildMap(int id)
 {
 	//ファイルパスの作成
@@ -23,14 +71,25 @@ void Map::BuildMap(int id)
 	//データの読み込み
 	auto mapCsv = Data::LoadRaw(filePath);
 	//Xのマップサイズ
-	int mapSizeX = mapCsv.size();
+	int mapSizeY = mapCsv.size();
 	//要素数の確保
-	m_pObjects.reserve(mapSizeX * mapCsv[mapSizeX - 1].size());
+	m_pObjects.reserve(mapSizeY * mapCsv[mapSizeY - 1].size());
 
-	for (int x = 0; x < mapCsv.size(); x++) {
-		for (int y = 0; y < mapCsv[x].size(); y++) {
+	for (int y = 0; y < mapSizeY; y++) {
+		for (int x = 0; x < mapCsv[y].size(); x++) {
+			//オブジェクトの生成
+			auto createObject = std::make_unique<MapObject>(Data::Convert<MapTile>(mapCsv[y][x]));
+
+			float mapHarfSize = MapData::MAP_OBJECT_SIZE * 0.5f;
+
+			//オブジェクトの座標を設定
+			Vector3 position = { x * MapData::MAP_OBJECT_SIZE + mapHarfSize,y * MapData::MAP_OBJECT_SIZE + mapHarfSize,0.0f };
+			//初期化
+			createObject->Init();
+			//座標の設定
+			createObject->SetPosition(position);
 			//マップオブジェクトの追加
-			m_pObjects.push_back(std::make_unique<MapObject>(Data::Convert<MapTile>(mapCsv[x][y])));
+			m_pObjects.push_back(std::move(createObject));
 
 		}
 	}

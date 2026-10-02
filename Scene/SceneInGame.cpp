@@ -15,6 +15,7 @@
 PassableFloor* passableFloor;
 EnemyBoss1* enemy;
 Stage* stage;
+PlayerUIMenu* playerMenu;
 
 SceneInGame::SceneInGame() :
 	m_pGameObjectMgr(nullptr),
@@ -41,6 +42,11 @@ void SceneInGame::Init()
 
 	stage->BuildStage(1, m_pGameObjectMgr.get());
 
+	playerMenu = new PlayerUIMenu();
+
+	playerMenu->Init();
+	playerMenu->Open();
+
 	m_pPlayer->Init();
 	m_pBulletMgr->Init(m_pGameObjectMgr.get());
 
@@ -52,6 +58,7 @@ SceneBase* SceneInGame::Update(float deltaTime)
 	m_pGameObjectMgr->Update(deltaTime);
 
 	m_pGameObjectMgr->CheckCollision();
+	stage->CheckCollision(m_pGameObjectMgr.get());
 
 	return nullptr;
 }
@@ -60,7 +67,8 @@ void SceneInGame::Draw()
 {
 
 	m_pGameObjectMgr->Draw();
-
+	playerMenu->Draw();
+	stage->Draw();
 }
 
 void SceneInGame::End()

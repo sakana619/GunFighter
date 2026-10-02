@@ -22,8 +22,7 @@ public:
 		Invalid = -1,
 		Player,
 		Enemy,
-		Floor,
-		Wall,
+		Map,
 	};
 
 	/// <summary>

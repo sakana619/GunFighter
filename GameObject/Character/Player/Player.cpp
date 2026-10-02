@@ -45,6 +45,8 @@ void Player::Init()
 
 	m_collisionTag = CollisionTag::Player;
 
+	m_transform.position = Vector3(200, 200, 0);
+
 }
 
 void Player::Update(float deltaTime)
@@ -92,9 +94,12 @@ void Player::ResolveCollision(GameObject* other, const Collision::Result result,
 	Vector3 push = result.normal * result.penetration;
 
 	//‰º•ûŒü‚É“–‚½‚Á‚Ä‚¢‚ê‚Î
-	if (result.normal.y < 0 && myData.type == CollisionType::Body && other->GetCollisionTag() == CollisionTag::Floor) {
+	if (result.normal.y < 0 && myData.type == CollisionType::Body && other->GetCollisionTag() == CollisionTag::Map) {
 		m_fallSpeed = 0;
 		m_transform.position.y += push.y;
+	}
+	else {
+		m_transform.position += push;
 	}
 
 	for (auto& collision : m_collisions) {

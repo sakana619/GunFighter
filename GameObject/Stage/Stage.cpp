@@ -14,6 +14,16 @@ Stage::Stage() :
 {
 }
 
+void Stage::Draw()
+{
+	m_pMap->Draw();
+}
+
+void Stage::CheckCollision(GameObjectManager* pGameObjectMgr)
+{
+	m_pMap->CheckCollision(pGameObjectMgr);
+}
+
 void Stage::BuildStage(int id, GameObjectManager* pGameObjectManager)
 {
 	if (!m_pMap)m_pMap = std::make_unique<Map>();

@@ -1,7 +1,14 @@
 #pragma once
 
-struct MapObjectData {
+/// <summary>
+/// マップ情報をまとめた空間
+/// </summary>
+namespace MapData {
 
-	int tileID;
+	/// <summary>
+	/// マップオブジェクトのサイズ
+	/// </summary>
+	constexpr float MAP_OBJECT_SIZE = 40;
 
-};
+}
+

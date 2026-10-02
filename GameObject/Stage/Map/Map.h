@@ -3,6 +3,7 @@
 #include<vector>
 
 class MapObject;
+class GameObjectManager;
 
 class Map
 {
@@ -11,6 +12,10 @@ public:
 
 	Map();
 	~Map();
+	
+	void Draw();
+
+	void CheckCollision(GameObjectManager* pGameObjectMgr);
 
 	void BuildMap(int id);
 
