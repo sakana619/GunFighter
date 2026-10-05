@@ -1,6 +1,8 @@
 #pragma once
 #include"../GameObject/Character/Enemy/EnemyBase.h"
 
+class Boss1StateMachine;
+
 class EnemyBoss1 :public EnemyBase
 {
 
@@ -30,6 +32,6 @@ public:
 
 private:
 
-
+	std::unique_ptr<Boss1StateMachine>m_stateMachine;
 
 };
