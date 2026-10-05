@@ -19,6 +19,8 @@ PlayerShoot::PlayerShoot(BulletManager* pBulletMgr) :
 void PlayerShoot::Update(float deltaTime, Player* pPlayer)
 {
 
+
+
 	int mouseX, mouseY;
 	//マウスの座標を取得
 	GetMousePoint(&mouseX, &mouseY);

@@ -29,19 +29,20 @@ BulletBase::BulletBase() :
 void BulletBase::Init()
 {
 
-	m_animController = std::make_unique<AnimationController>(m_graphHandle, &m_transform.position);
+	m_animData.resize(static_cast<int>(Animation::BulletAnimation::Max));
 
 	//アニメーションの設定
 	int noramlAnimID = static_cast<int>(Animation::BulletAnimation::Normal);
 	m_animData[noramlAnimID].index = noramlAnimID;
 	m_animData[noramlAnimID].isForcePlay = false;
-	m_animData[noramlAnimID].isLoop = true;
+	m_animData[noramlAnimID].afterEndPlayAnimIndex = noramlAnimID;
 	//アニメーションの設定
 	int hitAnimID = static_cast<int>(Animation::BulletAnimation::Hit);
 	m_animData[hitAnimID].index = hitAnimID;
 	m_animData[hitAnimID].isForcePlay = false;
-	m_animData[hitAnimID].isLoop = true;
+	m_animData[hitAnimID].afterEndPlayAnimIndex = hitAnimID;
 
+	m_animController = std::make_unique<AnimationController>(m_graphHandle, m_animData, &m_transform.position);
 
 	AddCollision(std::make_unique<Collision::Sphere>(Vector3::Zero, 90), CollisionType::Body);
 	//コリジョンのタグを設定
@@ -52,7 +53,7 @@ void BulletBase::Init()
 void BulletBase::Update(float deltaTime)
 {
 
-	m_animController->Update(deltaTime);
+	//m_animController->Update(deltaTime);
 
 	float speed = m_moveSpeed * deltaTime;
 
@@ -114,7 +115,7 @@ void BulletBase::Shoot(const CharacterBase* ownerCharacter, float moveAngleRad)
 	//画像の読み込み
 	m_graphHandle = BulletResourceManager::GetInstance().GetGraphHandle(ownerType);
 	m_animController->SetModelHandle(m_graphHandle);
-	m_animController->PlayAnimation(m_animData[static_cast<int>(Animation::BulletAnimation::Normal)]);
+	m_animController->PlayAnimation(static_cast<int>(Animation::BulletAnimation::Normal));
 
 	m_state = State::Normal;
 

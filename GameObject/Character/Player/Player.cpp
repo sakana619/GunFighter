@@ -29,7 +29,6 @@ namespace {
 }
 
 Player::Player(BulletManager* pBullletManager) :
-	m_state(Animation::PlayerAction::Idle),
 	m_pShoot(std::make_unique<PlayerShoot>(pBullletManager)),
 	m_remainingInvincibleSec(0.0f)
 {
@@ -145,16 +144,15 @@ bool Player::GetIsDownwradInput() const
 void Player::PlayAction(Animation::PlayerAction action)
 {
 
-	if (m_state == action)return;
-
-	m_state = action;
 	//アニメーションの再生
-	m_animController->PlayAnimation(m_animData[static_cast<int>(m_state)]);
+	m_animController->PlayAnimation(static_cast<int>(action));
 
 }
 
 void Player::UpdateInputMove(float deltaTime)
 {
+
+	if (m_animController->GetIsForcePlay())return;
 
 	float moveSpeed = MOVE_SPEED * deltaTime;
 
@@ -260,7 +258,6 @@ void Player::InitAnimation()
 
 	}
 
-	m_animController = std::make_unique<AnimationController>(m_graphHandle, &m_transform.position);
 
 	m_animData.resize(animCount);
 
@@ -268,14 +265,12 @@ void Player::InitAnimation()
 	for (int i = 0; i < animCount; i++) {
 
 		m_animData[i].index = i;
-		m_animData[i].isForcePlay = false;
-		m_animData[i].isLoop = true;
+		m_animData[i].afterEndPlayAnimIndex = idleAnimID;
+		m_animData[i].isForcePlay = i == idleAnimID ? false : true;
 
 	}
 
-	m_animData[shootAnimID].isLoop = false;
-	m_animData[shootAnimID].isForcePlay = true;
-
-	m_animController->PlayAnimation(m_animData[idleAnimID]);
+	m_animController = std::make_unique<AnimationController>(m_graphHandle, m_animData, &m_transform.position);
+	m_animController->PlayAnimation(idleAnimID);
 
 }

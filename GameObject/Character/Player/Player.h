@@ -51,8 +51,6 @@ private:
 
 private:
 
-	Animation::PlayerAction m_state;
-
 	std::unique_ptr<PlayerShoot>m_pShoot;
 
 	float m_remainingInvincibleSec;

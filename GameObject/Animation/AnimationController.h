@@ -9,20 +9,49 @@ class AnimationController
 
 public:
 
-	AnimationController(std::vector<std::vector<int>> modelHandle, Vector3* position);
+	AnimationController(std::vector<std::vector<int>> modelHandle, std::vector<Animation::Data>animDataList, Vector3* position);
 	~AnimationController() = default;
 
-	void PlayAnimation(const Animation::Data& data);
+	/// <summary>
+	/// アニメーション番号指定でアニメーションの再生
+	/// </summary>
+	/// <param name="animationIndex"></param>
+	void PlayAnimation(int animationIndex);
 
 	void Update(float deltaTime);
-
 	void Draw(float scale, bool isReverseX);
 
+	/// <summary>
+	/// アニメーションの再生をしているか取得
+	/// </summary>
+	/// <returns></returns>
 	bool GetIsPlaying()const { return m_isPlaying; }
 
-	bool GetIsForcePlay()const { return m_isForcePlay; }
+	/// <summary>
+	/// アニメーションの割り込み可能か取得
+	/// </summary>
+	/// <returns></returns>
+	bool GetIsForcePlay()const { return m_currentData.isForcePlay; }
 
+	/// <summary>
+	/// 再生中のフレームを取得
+	/// </summary>
+	/// <returns></returns>
+	int GetMotionFrame()const { return m_motionFrame; }
+
+	/// <summary>
+	/// アニメーションモデルの設定
+	/// </summary>
+	/// <param name="modelHandle"></param>
 	void SetModelHandle(std::vector<std::vector<int>>modelHandle) { m_modelHandle = modelHandle; }
+
+private:
+
+	/// <summary>
+	/// 再生後のアニメーションの再生
+	/// </summary>
+	/// <param name="animationIndex"></param>
+	void PlayAfterEndAnimation(int animationIndex);
 
 private:
 
@@ -37,9 +66,14 @@ private:
 	Vector3* m_pCharacterPos;
 
 	/// <summary>
-	/// 現在再生中のアニメーション
+	/// アニメーションデータ
 	/// </summary>
-	int m_index;
+	std::vector<Animation::Data> m_animDataList;
+
+	/// <summary>
+	/// 現在のアニメーションデータ
+	/// </summary>
+	Animation::Data m_currentData;
 
 	/// <summary>
 	/// フレームを切り替えるまでのタイマー
@@ -52,18 +86,8 @@ private:
 	int m_motionFrame;
 
 	/// <summary>
-	/// 再生中のアニメーションがループするか
-	/// </summary>
-	bool m_isLoop;
-
-	/// <summary>
 	/// アニメーションが再生中かどうか
 	/// </summary>
 	bool m_isPlaying;
-
-	/// <summary>
-	/// 割り込み不可かどうか
-	/// </summary>
-	bool m_isForcePlay;
 
 };

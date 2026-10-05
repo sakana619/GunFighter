@@ -4,7 +4,7 @@
 #include"../GameObject/Animation/Animation.h"
 #include"../GameObject/Animation/AnimationController.h"
 
-#include<array>
+#include<vector>
 
 class CharacterBase;
 
@@ -71,7 +71,7 @@ private:
 	/// <summary>
 	/// アニメーションのデータ
 	/// </summary>
-	std::array<Animation::Data, static_cast<int>(Animation::BulletAnimation::Max)>m_animData;
+	std::vector<Animation::Data>m_animData;
 
 	/// <summary>
 	/// 経過時間

@@ -47,7 +47,6 @@ void SceneInGame::Init()
 	playerMenu->Init();
 	playerMenu->Open();
 
-	m_pPlayer->Init();
 	m_pBulletMgr->Init(m_pGameObjectMgr.get());
 
 }

@@ -13,7 +13,7 @@ EnemyBoss1::EnemyBoss1(Player* pPlayer, BulletManager* pBulletMgr) :
 void EnemyBoss1::Init()
 {
 
-	m_animController = std::make_unique<AnimationController>(m_graphHandle, &m_transform.position);
+	m_animController = std::make_unique<AnimationController>(m_graphHandle, m_animData, &m_transform.position);
 
 
 	m_stateMachine = std::make_unique<Boss1StateMachine>(*this);

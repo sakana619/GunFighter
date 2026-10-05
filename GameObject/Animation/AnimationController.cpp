@@ -6,46 +6,39 @@
 
 namespace {
 
-	constexpr float FRAME_CHANGE_TIME_SEC = 0.1f;
+	constexpr float FRAME_CHANGE_TIME_SEC = 0.2f;
 
 }
 
-AnimationController::AnimationController(std::vector<std::vector<int>> modelHandle, Vector3* position) :
+AnimationController::AnimationController(std::vector<std::vector<int>> modelHandle, std::vector<Animation::Data>animDataList, Vector3* position) :
 	m_modelHandle(modelHandle),
 	m_pCharacterPos(position),
-	m_index(-1),
+	m_animDataList(animDataList),
+	m_currentData(),
 	m_motionCounter(0),
 	m_motionFrame(0),
-	m_isLoop(false),
-	m_isPlaying(false),
-	m_isForcePlay(false)
+	m_isPlaying(false)
 {
 }
 
-void AnimationController::PlayAnimation(const Animation::Data& data)
+void AnimationController::PlayAnimation(int animationIndex)
 {
 
 	//割り込み再生できないアニメーションが再生されていたら即時return
-	if (m_isForcePlay && m_isPlaying) return;
+	if (m_currentData.isForcePlay && m_isPlaying) return;
 
 	//同じアニメーションが再生中なら即時return
-	if (m_index == data.index && m_isPlaying) return;
-
-	//アニメーションの設定
-	m_index = data.index;
+	if (m_currentData.index == animationIndex && m_isPlaying) return;
 
 	//再生時間をリセット
 	m_motionCounter = 0;
 	m_motionFrame = 0;
 
-	//ループ設定を更新
-	m_isLoop = data.isLoop;
-
 	//再生中に設定
 	m_isPlaying = true;
 
-	//割り込み不可の設定
-	m_isForcePlay = data.isForcePlay;
+	//アニメーションデータの設定
+	m_currentData = m_animDataList[animationIndex];
 
 }
 
@@ -67,21 +60,16 @@ void AnimationController::Update(float deltaTime)
 	}
 
 	//次のアニメーションがなければ
-	if (m_motionFrame >= m_modelHandle[m_index].size() || m_modelHandle[m_index][m_motionFrame] == -1) {
-		//ループアニメーションなら
-		if (m_isLoop) {
+	if (m_motionFrame >= m_modelHandle[m_currentData.index].size() || m_modelHandle[m_currentData.index][m_motionFrame] == -1) {
+		//再生終了後に再生するアニメーション番号と再生中のアニメーション番号が一致していればtrue
+		bool isLoop = m_currentData.index == m_currentData.afterEndPlayAnimIndex;
 
-			m_motionFrame = 0;
+		if (isLoop) {
 			m_motionCounter = 0;
-
-		}
-		//ループアニメーションじゃなければ
-		else {
-
 			m_motionFrame = 0;
-			m_isPlaying = false;
-			m_isForcePlay = false;
-
+		}
+		else {
+			PlayAfterEndAnimation(m_animDataList[m_currentData.afterEndPlayAnimIndex].index);
 		}
 
 	}
@@ -91,6 +79,21 @@ void AnimationController::Update(float deltaTime)
 void AnimationController::Draw(float scale, bool isReverseX)
 {
 
-	DrawRotaGraph(m_pCharacterPos->x, m_pCharacterPos->y, scale, 0.0f, m_modelHandle[m_index][m_motionFrame], TRUE, isReverseX);
+	DrawRotaGraph(m_pCharacterPos->x, m_pCharacterPos->y, scale, 0.0f, m_modelHandle[m_currentData.index][m_motionFrame], TRUE, isReverseX);
+
+}
+
+void AnimationController::PlayAfterEndAnimation(int animationIndex)
+{
+
+	//再生時間をリセット
+	m_motionCounter = 0;
+	m_motionFrame = 0;
+
+	//再生中に設定
+	m_isPlaying = true;
+
+	//アニメーションデータの設定
+	m_currentData = m_animDataList[animationIndex];
 
 }
