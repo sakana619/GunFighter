@@ -40,7 +40,7 @@ public:
 	/// アクションの実行
 	/// </summary>
 	/// <param name="action"></param>
-	void PlayAction(Animation::PlayerAction action);
+	void PlayAction(Action::PlayerAction action);
 
 	void UpdateInputMove(float deltaTime);
 

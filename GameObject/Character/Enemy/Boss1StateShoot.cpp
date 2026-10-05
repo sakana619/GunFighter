@@ -30,9 +30,14 @@ void Boss1StateShoot::Update(float deltaTime)
 	const Vector3& playerPos = m_owner.GetPlayer()->GetPosition();
 	const Vector3& ownerPos = m_owner.GetPosition();
 	//プレイヤーの方向を計算
-	float toPlayer = atan2f(playerPos.y - ownerPos.y, playerPos.x - ownerPos.x);
+	float toPlayerAngle = atan2f(playerPos.y - ownerPos.y, playerPos.x - ownerPos.x);
 
-	m_owner.GetBulletManager()->Shoot(&m_owner, toPlayer);
+	m_owner.GetBulletManager()->Shoot(&m_owner, ownerPos, toPlayerAngle);
+
+	float setPosX = ownerPos.x + cosf(toPlayerAngle) * 200 * deltaTime;
+	float setPosY = ownerPos.y + sinf(toPlayerAngle) * 200 * deltaTime;
+
+	m_owner.SetPosition(Vector3(setPosX, setPosY, 0.0f));
 
 }
 

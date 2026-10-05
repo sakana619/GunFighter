@@ -38,8 +38,8 @@ void PlayerShoot::Update(float deltaTime, Player* pPlayer)
 	if (m_shootTimerSec > SHOOT_INTERVAL_SEC) {
 		if ((GetMouseInput() & MOUSE_INPUT_LEFT) != 0) {
 			m_shootTimerSec = 0;
-			m_pBulletManager->Shoot(pPlayer, toTargetAngleRad);
-			pPlayer->PlayAction(Animation::PlayerAction::Shoot);
+			m_pBulletManager->Shoot(pPlayer, playerPos, toTargetAngleRad);
+			pPlayer->PlayAction(Action::PlayerAction::Shoot);
 		}
 	}
 

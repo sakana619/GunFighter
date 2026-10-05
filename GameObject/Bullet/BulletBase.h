@@ -16,14 +16,6 @@ class BulletBase :public GameObject
 
 public:
 
-	enum class State {
-		Normal,
-		Hit,
-		Max
-	};
-
-public:
-
 	BulletBase();
 	virtual ~BulletBase()override = default;
 
@@ -43,11 +35,17 @@ public:
 	/// </summary>
 	/// <param name="ownerCharacter"></param>
 	/// <param name="moveAngleRad"></param>
-	virtual void Shoot(const CharacterBase* ownerCharacter, float moveAngleRad);
+	virtual void Shoot(const CharacterBase* ownerCharacter, const Vector3& spawnPos, float moveAngleRad);
 
 private:
 
-	State m_state;
+	/// <summary>
+	/// ヒットアニメーションの再生中か判定
+	/// </summary>
+	/// <returns></returns>
+	bool IsPlayingHitAnim()const;
+
+private:
 
 	/// <summary>
 	/// 所有者
@@ -71,7 +69,7 @@ private:
 	/// <summary>
 	/// アニメーションのデータ
 	/// </summary>
-	std::vector<Animation::Data>m_animData;
+	std::vector<Action::Data>m_animData;
 
 	/// <summary>
 	/// 経過時間

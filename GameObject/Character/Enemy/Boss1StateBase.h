@@ -31,7 +31,7 @@ public:
 	/// ステートの取得
 	/// </summary>
 	/// <returns></returns>
-	virtual Animation::Boss1Action GetState() = 0;
+	virtual Action::Boss1Action GetState() = 0;
 
 protected:
 

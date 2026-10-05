@@ -6,7 +6,7 @@
 
 namespace {
 
-	constexpr int MAX_BULLET_COUNT = 100;
+	constexpr int MAX_BULLET_COUNT = 1;
 
 }
 
@@ -39,18 +39,20 @@ void BulletManager::End()
 	BulletResourceManager::GetInstance().DeleteGraphHandle();
 }
 
-void BulletManager::Shoot(const CharacterBase* ownerCharacter, float moveAngleRad)
+BulletBase* BulletManager::Shoot(const CharacterBase* ownerCharacter, const Vector3& spawnPos, float moveAngleRad)
 {
 
 	for (auto& bullet : m_pBullts) {
 		//既にアクティブ状態なら処理しない
 		if (bullet->IsActive())continue;
 		//弾の発射
-		bullet->Shoot(ownerCharacter, moveAngleRad);
+		bullet->Shoot(ownerCharacter, spawnPos, moveAngleRad);
 		//一つ作ったら処理を終了
-		return;
+		return bullet;
 
 	}
+
+	return nullptr;
 
 }
 

@@ -25,7 +25,7 @@ public:
 	/// ステートの取得
 	/// </summary>
 	/// <returns></returns>
-	Animation::Boss1Action GetState()override { return Animation::Boss1Action::Shoot; }
+	Action::Boss1Action GetState()override { return Action::Boss1Action::Shoot; }
 
 private:
 

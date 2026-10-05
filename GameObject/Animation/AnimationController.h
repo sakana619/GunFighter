@@ -9,7 +9,7 @@ class AnimationController
 
 public:
 
-	AnimationController(std::vector<std::vector<int>> modelHandle, std::vector<Animation::Data>animDataList, Vector3* position);
+	AnimationController(std::vector<std::vector<int>> modelHandle, std::vector<Action::Data>animDataList, Vector3* position);
 	~AnimationController() = default;
 
 	/// <summary>
@@ -32,6 +32,8 @@ public:
 	/// </summary>
 	/// <returns></returns>
 	bool GetIsForcePlay()const { return m_currentData.isForcePlay; }
+
+	int GetPlayingAnimIndex()const { return m_currentData.index; }
 
 	/// <summary>
 	/// 再生中のフレームを取得
@@ -68,12 +70,12 @@ private:
 	/// <summary>
 	/// アニメーションデータ
 	/// </summary>
-	std::vector<Animation::Data> m_animDataList;
+	std::vector<Action::Data> m_animDataList;
 
 	/// <summary>
 	/// 現在のアニメーションデータ
 	/// </summary>
-	Animation::Data m_currentData;
+	Action::Data m_currentData;
 
 	/// <summary>
 	/// フレームを切り替えるまでのタイマー

@@ -15,6 +15,8 @@ namespace {
 	const char* const RUN_ANIMATION_PATH = ".\\Resource\\Player\\player-run\\player-run";
 	//射撃アニメーションのファイルパス
 	const char* const SHOOT_ANIMATION_PATH = ".\\Resource\\Player\\Player-shoot\\player-shoot";
+	//ジャンプアニメーションのファイルパス
+	const char* const JUMP_ANIMATION_PATH = ".\\Resource\\Player\\Player-jump\\player-jump";
 	//死亡アニメーションのファイルパス
 	const char* const DEAD_ANIMATION_PATH = ".\\Resource\\Player\\Player-dead\\player-dead";
 	//移動速度
@@ -98,7 +100,7 @@ void Player::ResolveCollision(GameObject* other, const Collision::Result result,
 	//衝突していないなら即時リターン
 	if (!result.isHit)return;
 
-	other->OnHitPlayer(this, myData);
+	other->OnHitPlayer(this, myData, otherData);
 
 	//押し戻し量
 	Vector3 push = result.normal * result.penetration;
@@ -107,6 +109,7 @@ void Player::ResolveCollision(GameObject* other, const Collision::Result result,
 	if (result.normal.y < 0 && myData.type == CollisionType::Body && other->GetCollisionTag() == CollisionTag::Map) {
 		m_fallSpeed = 0;
 		m_transform.position.y += push.y;
+		PlayAction(Action::PlayerAction::Idle);
 	}
 	else if (other->GetCollisionTag() != CollisionTag::Bullet) {
 		m_transform.position += push;
@@ -131,7 +134,7 @@ void Player::Damage(int damage)
 
 	if (m_hp < 0) {
 		m_hp = 0;
-		PlayAction(Animation::PlayerAction::Dead);
+		PlayAction(Action::PlayerAction::Dead);
 	}
 	
 }
@@ -141,7 +144,7 @@ bool Player::GetIsDownwradInput() const
 	return Input::IsDown(PAD_INPUT_5);
 }
 
-void Player::PlayAction(Animation::PlayerAction action)
+void Player::PlayAction(Action::PlayerAction action)
 {
 
 	//アニメーションの再生
@@ -169,7 +172,7 @@ void Player::UpdateInputMove(float deltaTime)
 	if (Input::IsPressed(PAD_INPUT_10) && m_fallSpeed == 0) {
 		//ジャンプの処理
 		m_fallSpeed += JUMP_POWER;
-
+		PlayAction(Action::PlayerAction::Jump);
 	}
 
 }
@@ -177,13 +180,13 @@ void Player::UpdateInputMove(float deltaTime)
 void Player::InitAnimation()
 {
 
-	int animCount = static_cast<int>(Animation::PlayerAction::Max);
+	int animCount = static_cast<int>(Action::PlayerAction::Max);
 
 	//アニメーションの数にサイズの変更
 	m_graphHandle.resize(animCount);
 
 	//待機アニメーションの番号
-	int idleAnimID = static_cast<int>(Animation::PlayerAction::Idle);
+	int idleAnimID = static_cast<int>(Action::PlayerAction::Idle);
 	//待機アニメーションの総フレーム数
 	int idleAnimFrameCount = 6;
 	//要素の確保
@@ -202,7 +205,7 @@ void Player::InitAnimation()
 	}
 
 	//走りアニメーションの番号
-	int runAnimID = static_cast<int>(Animation::PlayerAction::Run);
+	int runAnimID = static_cast<int>(Action::PlayerAction::Run);
 	//走りアニメーションの総フレーム数
 	int runAnimFrameCount = 6;
 	//要素の確保
@@ -221,7 +224,7 @@ void Player::InitAnimation()
 	}
 
 	//射撃アニメーションの番号
-	int shootAnimID = static_cast<int>(Animation::PlayerAction::Shoot);
+	int shootAnimID = static_cast<int>(Action::PlayerAction::Shoot);
 	//射撃アニメーションの総フレーム数
 	int shootAnimFrameCount = 3;
 	//要素の確保
@@ -240,7 +243,26 @@ void Player::InitAnimation()
 	}
 
 	//死亡アニメーションの番号
-	int deadAnimID = static_cast<int>(Animation::PlayerAction::Dead);
+	int jumpAnimID = static_cast<int>(Action::PlayerAction::Jump);
+	//死亡アニメーションの総フレーム数
+	int jumpAnimFrameCount = 1;
+	//要素の確保
+	m_graphHandle[jumpAnimID].reserve(jumpAnimFrameCount);
+
+	for (int i = 0; i < jumpAnimFrameCount; i++) {
+		//ファイルパスの作成
+		std::string filePath = JUMP_ANIMATION_PATH + std::to_string(i + 1) + ".png";
+		//画像の読み込み
+		int graph = LoadGraph(filePath.c_str());
+		//失敗していたら警告
+		assert(graph != -1 && "プレイヤーのジャンプアニメーション読み込み失敗");
+		//画像の追加
+		m_graphHandle[jumpAnimID].push_back(graph);
+
+	}
+
+	//死亡アニメーションの番号
+	int deadAnimID = static_cast<int>(Action::PlayerAction::Dead);
 	//死亡アニメーションの総フレーム数
 	int deadAnimFrameCount = 5;
 	//要素の確保
@@ -269,6 +291,9 @@ void Player::InitAnimation()
 		m_animData[i].isForcePlay = i == idleAnimID ? false : true;
 
 	}
+
+	m_animData[jumpAnimID].isForcePlay = false;
+	m_animData[jumpAnimID].afterEndPlayAnimIndex = jumpAnimID;
 
 	m_animController = std::make_unique<AnimationController>(m_graphHandle, m_animData, &m_transform.position);
 	m_animController->PlayAnimation(idleAnimID);

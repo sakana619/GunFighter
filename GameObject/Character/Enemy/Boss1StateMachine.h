@@ -23,7 +23,7 @@ public:
 	/// ステートの変更
 	/// </summary>
 	/// <param name="nextState"></param>
-	void ChangeState(Animation::Boss1Action nextState);
+	void ChangeState(Action::Boss1Action nextState);
 
 private:
 
@@ -35,7 +35,7 @@ private:
 	/// <summary>
 	/// ステートを管理する配列
 	/// </summary>
-	std::array<std::unique_ptr<Boss1StateBase>, static_cast<int>(Animation::Boss1Action::Max)>m_stateList;
+	std::array<std::unique_ptr<Boss1StateBase>, static_cast<int>(Action::Boss1Action::Max)>m_stateList;
 
 	/// <summary>
 	/// 現在のステート

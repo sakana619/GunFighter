@@ -10,7 +10,7 @@ namespace {
 
 }
 
-AnimationController::AnimationController(std::vector<std::vector<int>> modelHandle, std::vector<Animation::Data>animDataList, Vector3* position) :
+AnimationController::AnimationController(std::vector<std::vector<int>> modelHandle, std::vector<Action::Data>animDataList, Vector3* position) :
 	m_modelHandle(modelHandle),
 	m_pCharacterPos(position),
 	m_animDataList(animDataList),
@@ -61,6 +61,12 @@ void AnimationController::Update(float deltaTime)
 
 	//次のアニメーションがなければ
 	if (m_motionFrame >= m_modelHandle[m_currentData.index].size() || m_modelHandle[m_currentData.index][m_motionFrame] == -1) {
+
+		if (m_currentData.afterEndPlayAnimIndex == -1) {
+			m_isPlaying = false;
+			return;
+		}
+
 		//再生終了後に再生するアニメーション番号と再生中のアニメーション番号が一致していればtrue
 		bool isLoop = m_currentData.index == m_currentData.afterEndPlayAnimIndex;
 
@@ -78,6 +84,8 @@ void AnimationController::Update(float deltaTime)
 
 void AnimationController::Draw(float scale, bool isReverseX)
 {
+
+	if (!m_isPlaying)return;
 
 	DrawRotaGraph(m_pCharacterPos->x, m_pCharacterPos->y, scale, 0.0f, m_modelHandle[m_currentData.index][m_motionFrame], TRUE, isReverseX);
 

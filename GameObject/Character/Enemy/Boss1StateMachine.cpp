@@ -21,9 +21,9 @@ Boss1StateMachine::~Boss1StateMachine()
 void Boss1StateMachine::Init()
 {
 
-	m_stateList[static_cast<int>(Animation::Boss1Action::Shoot)] = std::make_unique<Boss1StateShoot>(m_owner, *this);
+	m_stateList[static_cast<int>(Action::Boss1Action::Shoot)] = std::make_unique<Boss1StateShoot>(m_owner, *this);
 
-	m_currentState = m_stateList[static_cast<int>(Animation::Boss1Action::Shoot)].get();
+	m_currentState = m_stateList[static_cast<int>(Action::Boss1Action::Shoot)].get();
 
 }
 
@@ -37,7 +37,7 @@ void Boss1StateMachine::End()
 
 }
 
-void Boss1StateMachine::ChangeState(Animation::Boss1Action nextState)
+void Boss1StateMachine::ChangeState(Action::Boss1Action nextState)
 {
 	//指定されたステートと現在のステートが同じなら処理しない
 	if (m_currentState->GetState() == nextState)return;

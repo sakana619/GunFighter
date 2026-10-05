@@ -92,7 +92,7 @@ public:
 		const CollisionData& myData,
 		const CollisionData& otherData) = 0;
 
-	virtual void OnHitPlayer(Player* pPlayer,const CollisionData& hitCollisionData) {};
+	virtual void OnHitPlayer(Player* pPlayer, const CollisionData& playerCollisionData, const CollisionData& myData) {};
 
 	virtual void Damage(int damage) {};
 

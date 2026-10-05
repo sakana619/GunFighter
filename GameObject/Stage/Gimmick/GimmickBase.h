@@ -26,7 +26,7 @@ public:
 		const CollisionData& myData,
 		const CollisionData& otherData)override = 0;
 
-	virtual void OnHitPlayer(Player* pPlayer,const CollisionData& hitCollisionData)override = 0;
+	virtual void OnHitPlayer(Player* pPlayer, const CollisionData& playerCollisionData, const CollisionData& myData)override = 0;
 
 protected:
 

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace Animation {
+namespace Action {
 
 	/// <summary>
 	/// プレイヤーのアニメーション状態

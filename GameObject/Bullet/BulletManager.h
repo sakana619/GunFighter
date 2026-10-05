@@ -18,7 +18,7 @@ public:
 	void Init(GameObjectManager* pGameObjectManager);
 	void End();
 
-	void Shoot(const CharacterBase* ownerCharacter, float moveAngleRad);
+	BulletBase* Shoot(const CharacterBase* ownerCharacter, const Vector3& spawnPos, float moveAngleRad);
 
 	int GetActiveCount();
 

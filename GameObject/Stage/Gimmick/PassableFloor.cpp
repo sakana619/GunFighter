@@ -44,7 +44,7 @@ void PassableFloor::ResolveCollision(GameObject* other, const Collision::Result 
 
 }
 
-void PassableFloor::OnHitPlayer(Player* pPlayer, const CollisionData& hitCollisionData)
+void PassableFloor::OnHitPlayer(Player* pPlayer, const CollisionData& playerCollisionData, const CollisionData& myData)
 {
 
 	HitToCharacter(pPlayer);

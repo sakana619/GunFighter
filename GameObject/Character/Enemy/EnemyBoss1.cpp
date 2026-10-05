@@ -20,7 +20,7 @@ void EnemyBoss1::Init()
 	//初期化
 	m_stateMachine->Init();
 	//ステートの設定
-	m_stateMachine->ChangeState(Animation::Boss1Action::Shoot);
+	m_stateMachine->ChangeState(Action::Boss1Action::Shoot);
 
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(100, 100, 0)), CollisionType::Body);
 

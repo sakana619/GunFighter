@@ -23,7 +23,7 @@ public:
 		const CollisionData& myData,
 		const CollisionData& otherData)override;
 
-	void OnHitPlayer(Player* pPlayer, const CollisionData& hitCollisionData)override;
+	void OnHitPlayer(Player* pPlayer, const CollisionData& playerCollisionData, const CollisionData& myData)override;
 
 private:
 
