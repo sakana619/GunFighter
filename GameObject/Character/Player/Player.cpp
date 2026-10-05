@@ -273,6 +273,9 @@ void Player::InitAnimation()
 
 	}
 
+	m_animData[shootAnimID].isLoop = false;
+	m_animData[shootAnimID].isForcePlay = true;
+
 	m_animController->PlayAnimation(m_animData[idleAnimID]);
 
 }

@@ -23,7 +23,6 @@ void Boss1StateMachine::Init()
 
 	m_stateList[static_cast<int>(Animation::Boss1Action::Shoot)] = std::make_unique<Boss1StateShoot>(m_owner, *this);
 
-
 	m_currentState = m_stateList[static_cast<int>(Animation::Boss1Action::Shoot)].get();
 
 }

@@ -30,6 +30,10 @@ public:
 
 	void Damage(int damage);
 
+	Player* GetPlayer() { return m_pPlayer; }
+
+	BulletManager* GetBulletManager() { return m_pBulletMgr; }
+
 private:
 
 	std::unique_ptr<Boss1StateMachine>m_stateMachine;

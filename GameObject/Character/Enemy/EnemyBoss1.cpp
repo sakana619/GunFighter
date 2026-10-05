@@ -28,14 +28,7 @@ void EnemyBoss1::Init()
 
 void EnemyBoss1::Update(float deltaTime)
 {
-
-	const Vector3& playerPos = m_pPlayer->GetPosition();
-
-	float toPlayer = atan2f(playerPos.y - m_transform.position.y, playerPos.x - m_transform.position.x);
-
-	m_pBulletMgr->Shoot(this, toPlayer);
-
-
+	m_stateMachine->Update(deltaTime);
 }
 
 void EnemyBoss1::Draw()

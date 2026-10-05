@@ -27,5 +27,8 @@ public:
 	/// <returns></returns>
 	Animation::Boss1Action GetState()override { return Animation::Boss1Action::Shoot; }
 
+private:
+
+	float m_IntervalTimerSec;
 
 };
