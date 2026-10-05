@@ -103,7 +103,7 @@ Vector3& Vector3::operator/=(float scale)
 
 bool Vector3::operator==(const Vector3& vec) const
 {
-	return x == vec.x && y == vec.y && z == vec.z;
+	return MyMath::Abs(x - vec.x) < MyMath::Epsilon && MyMath::Abs(y - vec.y) < MyMath::Epsilon && MyMath::Abs(z - vec.z) < MyMath::Epsilon;
 }
 
 bool Vector3::operator!=(const Vector3& vec) const

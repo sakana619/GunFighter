@@ -81,7 +81,7 @@ void Player::Update(float deltaTime)
 void Player::Draw()
 {
 
-	m_animController->Draw(1, m_direction);
+	m_animController->Draw(1, 0.0f, m_direction);
 
 	m_pShoot->Draw(this);
 
@@ -102,11 +102,14 @@ void Player::ResolveCollision(GameObject* other, const Collision::Result result,
 
 	other->OnHitPlayer(this, myData, otherData);
 
+	//上の処理でコリジョンが無効になっている可能性があるのでチェック
+	if (!otherData.shape->GetActive())return;
+
 	//押し戻し量
 	Vector3 push = result.normal * result.penetration;
 
 	//下方向に当たっていれば
-	if (result.normal.y < 0 && myData.type == CollisionType::Body && other->GetCollisionTag() == CollisionTag::Map) {
+	if (MyMath::Abs(result.normal.y) > 0 && myData.type == CollisionType::Body && other->GetCollisionTag() == CollisionTag::Map) {
 		m_fallSpeed = 0;
 		m_transform.position.y += push.y;
 		PlayAction(Action::PlayerAction::Idle);

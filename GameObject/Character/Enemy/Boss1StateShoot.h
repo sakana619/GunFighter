@@ -29,6 +29,14 @@ public:
 
 private:
 
+	/// <summary>
+	/// 射撃間隔のタイマー
+	/// </summary>
 	float m_IntervalTimerSec;
+
+	/// <summary>
+	/// 次に移動する地点
+	/// </summary>
+	int m_nextMovePointIndex;
 
 };

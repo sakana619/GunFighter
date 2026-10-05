@@ -6,7 +6,7 @@
 
 namespace {
 
-	constexpr int MAX_BULLET_COUNT = 1;
+	constexpr int MAX_BULLET_COUNT = 100;
 
 }
 

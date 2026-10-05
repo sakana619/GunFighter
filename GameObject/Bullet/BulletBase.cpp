@@ -78,10 +78,7 @@ void BulletBase::Update(float deltaTime)
 void BulletBase::Draw()
 {
 
-	//’e‚ÌisŠp“x‚É‚æ‚Á‚Ä”½“]‚·‚é‚©Ý’è
-	bool isReverseX = MyMath::Abs(m_moveAngleRad) > DX_PI_F / 2 ? true : false;
-
-	m_animController->Draw(10.0f, isReverseX);
+	m_animController->Draw(10.0f, m_moveAngleRad);
 
 	for (const auto& collision : m_collisions) {
 		collision.shape->DrawCollisionShape();

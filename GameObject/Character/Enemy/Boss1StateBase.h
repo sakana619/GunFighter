@@ -40,6 +40,14 @@ protected:
 	/// </summary>
 	EnemyBoss1& m_owner;
 
+	/// <summary>
+	/// 
+	/// </summary>
 	Boss1StateMachine& m_stateMachine;
+
+	/// <summary>
+	/// Œo‰ßŽžŠÔ
+	/// </summary>
+	float m_elapsedTimeSec;
 
 };

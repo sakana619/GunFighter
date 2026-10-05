@@ -19,7 +19,7 @@ public:
 	void PlayAnimation(int animationIndex);
 
 	void Update(float deltaTime);
-	void Draw(float scale, bool isReverseX);
+	void Draw(float scale, float angleRad, bool isReverseX = false);
 
 	/// <summary>
 	/// アニメーションの再生をしているか取得
@@ -53,7 +53,7 @@ private:
 	/// 再生後のアニメーションの再生
 	/// </summary>
 	/// <param name="animationIndex"></param>
-	void PlayAfterEndAnimation(int animationIndex);
+	void PlayAfterEndPlayAnimation(int animationIndex);
 
 private:
 

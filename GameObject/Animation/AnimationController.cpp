@@ -62,6 +62,7 @@ void AnimationController::Update(float deltaTime)
 	//次のアニメーションがなければ
 	if (m_motionFrame >= m_modelHandle[m_currentData.index].size() || m_modelHandle[m_currentData.index][m_motionFrame] == -1) {
 
+		//次のアニメーションがなければアニメーションの終了
 		if (m_currentData.afterEndPlayAnimIndex == -1) {
 			m_isPlaying = false;
 			return;
@@ -75,23 +76,23 @@ void AnimationController::Update(float deltaTime)
 			m_motionFrame = 0;
 		}
 		else {
-			PlayAfterEndAnimation(m_animDataList[m_currentData.afterEndPlayAnimIndex].index);
+			PlayAfterEndPlayAnimation(m_animDataList[m_currentData.afterEndPlayAnimIndex].index);
 		}
 
 	}
 
 }
 
-void AnimationController::Draw(float scale, bool isReverseX)
+void AnimationController::Draw(float scale, float angleRad, bool isReverseX)
 {
 
 	if (!m_isPlaying)return;
 
-	DrawRotaGraph(m_pCharacterPos->x, m_pCharacterPos->y, scale, 0.0f, m_modelHandle[m_currentData.index][m_motionFrame], TRUE, isReverseX);
+	DrawRotaGraph(m_pCharacterPos->x, m_pCharacterPos->y, scale, angleRad, m_modelHandle[m_currentData.index][m_motionFrame], TRUE, isReverseX);
 
 }
 
-void AnimationController::PlayAfterEndAnimation(int animationIndex)
+void AnimationController::PlayAfterEndPlayAnimation(int animationIndex)
 {
 
 	//再生時間をリセット
