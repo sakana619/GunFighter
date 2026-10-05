@@ -23,11 +23,15 @@ namespace {
 	constexpr float GRAVITY = 13.0f;
 	//ジャンプ力
 	constexpr float JUMP_POWER = -20.0f;
+	//無敵時間
+	constexpr float INVINCIBLE_TIME_SEC = 1.0f;
+
 }
 
-Player::Player(BulletManager* pBullletManager):
+Player::Player(BulletManager* pBullletManager) :
 	m_state(Animation::PlayerAction::Idle),
-	m_pShoot(std::make_unique<PlayerShoot>(pBullletManager))
+	m_pShoot(std::make_unique<PlayerShoot>(pBullletManager)),
+	m_remainingInvincibleSec(0.0f)
 {
 }
 
@@ -60,6 +64,11 @@ void Player::Update(float deltaTime)
 	m_transform.position.y += m_fallSpeed;
 	//射撃処理の更新
 	m_pShoot->Update(deltaTime, this);
+
+	//無敵時間中か判定
+	if (m_remainingInvincibleSec > 0) {
+		m_remainingInvincibleSec -= deltaTime;
+	}
 
 	//コリジョンの更新
 	for (auto& collision : m_collisions) {
@@ -113,6 +122,11 @@ void Player::ResolveCollision(GameObject* other, const Collision::Result result,
 
 void Player::Damage(int damage)
 {
+	//無敵時間中なら処理しない
+	if (m_remainingInvincibleSec > 0)return;
+	//無敵時間を適応
+	m_remainingInvincibleSec = INVINCIBLE_TIME_SEC;
+
 	//HPを減らす
 	m_hp -= damage;
 
@@ -154,7 +168,7 @@ void Player::UpdateInputMove(float deltaTime)
 		m_transform.position.x -= moveSpeed;
 	}
 
-	if (Input::IsPressed(PAD_INPUT_10)) {
+	if (Input::IsPressed(PAD_INPUT_10) && m_fallSpeed == 0) {
 		//ジャンプの処理
 		m_fallSpeed += JUMP_POWER;
 

@@ -30,9 +30,6 @@ public:
 
 private:
 
-	/// <summary>
-	/// Œ»İ‚ÌƒAƒNƒVƒ‡ƒ“ó‘Ô
-	/// </summary>
-	Animation::Boss1Action m_action;
+
 
 };

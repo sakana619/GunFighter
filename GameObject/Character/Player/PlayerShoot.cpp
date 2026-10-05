@@ -47,8 +47,4 @@ void PlayerShoot::Draw(Player* pPlayer)
 
 	DrawCircle(m_targetPoint.x, m_targetPoint.y, 10, 0xff0000, TRUE);
 
-	printfDx("x %f\n", pPlayer->GetPosition().x);
-	printfDx("y %f\n", pPlayer->GetPosition().y);
-	printfDx("z %f\n", pPlayer->GetPosition().z);
-
 }
