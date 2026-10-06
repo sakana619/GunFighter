@@ -13,6 +13,12 @@ public:
 
 	void Update(float deltaTime)override;
 
+	void ResolveCollision(
+		GameObject* other,
+		const Collision::Result result,
+		const GameObject::CollisionData& myData,
+		const GameObject::CollisionData& otherData)override;
+
 	/// <summary>
 	/// ŠJn‚Ìˆ—
 	/// </summary>

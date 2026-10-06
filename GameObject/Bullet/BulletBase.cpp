@@ -17,12 +17,11 @@ namespace {
 }
 
 BulletBase::BulletBase() :
-	m_owner(Character::Type::Invalid),
+	m_data(),
 	m_graphHandle(),
 	m_animController(nullptr),
 	m_animData(),
 	m_elapsedTimeSec(0.0f),
-	m_moveSpeed(100.0f),
 	m_moveAngleRad(0.0f)
 {
 }
@@ -57,7 +56,7 @@ void BulletBase::Update(float deltaTime)
 
 	m_animController->Update(deltaTime);
 
-	float speed = m_moveSpeed * deltaTime;
+	float speed = m_data.speed * deltaTime;
 
 	m_transform.position.x += cosf(m_moveAngleRad) * speed;
 	m_transform.position.y += sinf(m_moveAngleRad) * speed;
@@ -95,27 +94,25 @@ void BulletBase::ResolveCollision(GameObject* other, const Collision::Result res
 
 	auto otherCharacterType = other->GetCharacterType();
 	//自身と異なるキャラクタータグならtrue
-	bool isDifferent = otherCharacterType != m_owner && otherCharacterType != Character::Type::Invalid;
+	bool isDifferent = otherCharacterType != m_data.owner && otherCharacterType != Character::Type::Invalid;
 
 	//自身と違うタイプ、ヒット状態か判定
 	if (isDifferent && !IsPlayingHitAnim()) {
-		other->Damage(m_attackPower);
+		other->Damage(m_data.damage);
 		m_animController->PlayAnimation(HIT_ANIMATION_ID);
 	}
 
 }
 
-void BulletBase::Shoot(const CharacterBase* ownerCharacter, const Vector3& spawnPos, float moveAngleRad)
+void BulletBase::Shoot(const BulletData& bulletData, const Vector3& spawnPos, float moveAngleRad)
 {
 
-	Character::Type ownerType = ownerCharacter->GetCharacterType();
-
 	//設定
-	m_owner = ownerType;
-	m_transform.position = ownerCharacter->GetPosition();
+	m_data = bulletData;
+	m_transform.position = spawnPos;
 	m_moveAngleRad = moveAngleRad;
 	//画像の読み込み
-	m_graphHandle = BulletResourceManager::GetInstance().GetGraphHandle(ownerType);
+	m_graphHandle = BulletResourceManager::GetInstance().GetGraphHandle(m_data.owner);
 	m_animController->SetModelHandle(m_graphHandle);
 	m_animController->PlayAnimation(static_cast<int>(Action::BulletAnimation::Normal));
 	//アクティブに変更

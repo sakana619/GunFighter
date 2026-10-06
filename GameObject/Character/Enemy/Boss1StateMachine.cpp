@@ -34,6 +34,16 @@ void Boss1StateMachine::Update(float deltaTime)
 	m_currentState->Update(deltaTime);
 }
 
+void Boss1StateMachine::Draw()
+{
+	m_currentState->OnDraw();
+}
+
+void Boss1StateMachine::ResolveCollision(GameObject* other, const Collision::Result result, const GameObject::CollisionData& myData, const GameObject::CollisionData& otherData)
+{
+	m_currentState->ResolveCollision(other, result, myData, otherData);
+}
+
 void Boss1StateMachine::End()
 {
 

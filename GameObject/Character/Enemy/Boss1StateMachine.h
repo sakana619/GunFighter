@@ -3,6 +3,7 @@
 
 #include<array>
 #include<memory>
+#include"../GameObject/GameObject.h"
 
 class EnemyBoss1;
 class Boss1StateBase;
@@ -17,6 +18,14 @@ public:
 
 	void Init();
 	void Update(float deltaTime);
+	void Draw();
+
+	void ResolveCollision(
+		GameObject* other, 
+		const Collision::Result result, 
+		const GameObject::CollisionData& myData, 
+		const GameObject::CollisionData& otherData);
+
 	void End();
 
 	/// <summary>

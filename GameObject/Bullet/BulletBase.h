@@ -1,6 +1,6 @@
 #pragma once
 #include"../GameObject/GameObject.h"
-#include"../GameObject/Character/Character.h"
+#include"../GameObject/Bullet/BulletData.h"
 #include"../GameObject/Animation/Animation.h"
 #include"../GameObject/Animation/AnimationController.h"
 
@@ -33,9 +33,10 @@ public:
 	/// <summary>
 	/// 弾の発射
 	/// </summary>
-	/// <param name="ownerCharacter"></param>
+	/// <param name="bulletData"></param>
+	/// <param name="spawnPos"></param>
 	/// <param name="moveAngleRad"></param>
-	virtual void Shoot(const CharacterBase* ownerCharacter, const Vector3& spawnPos, float moveAngleRad);
+	virtual void Shoot(const BulletData& bulletData, const Vector3& spawnPos, float moveAngleRad);
 
 private:
 
@@ -48,14 +49,9 @@ private:
 private:
 
 	/// <summary>
-	/// 所有者
+	/// 弾のデータ
 	/// </summary>
-	Character::Type m_owner;
-
-	/// <summary>
-	/// 攻撃力
-	/// </summary>
-	int m_attackPower;
+	BulletData m_data;
 
 	/// <summary>
 	/// 弾の画像
@@ -75,11 +71,6 @@ private:
 	/// 経過時間
 	/// </summary>
 	float m_elapsedTimeSec;
-
-	/// <summary>
-	/// 移動速度
-	/// </summary>
-	float m_moveSpeed;
 
 	/// <summary>
 	/// 進行角度 (ラジアン角)

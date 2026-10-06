@@ -2,10 +2,18 @@
 #include"../GameObject/Character/Player/Player.h"
 #include"../GameObject/Bullet/BulletManager.h"
 
+#include"../GameObject/Bullet/BulletData.h"
+
 namespace {
 
 	//射撃間隔
 	constexpr float SHOOT_INTERVAL_SEC = 1.0f;
+	//弾のデータ
+	constexpr BulletData BULLET_DATA{
+		100,	//ダメージ
+		200,	//速度
+		Character::Type::Player	//使用者
+	};
 
 }
 
@@ -38,7 +46,7 @@ void PlayerShoot::Update(float deltaTime, Player* pPlayer)
 	if (m_shootTimerSec > SHOOT_INTERVAL_SEC) {
 		if ((GetMouseInput() & MOUSE_INPUT_LEFT) != 0) {
 			m_shootTimerSec = 0;
-			m_pBulletManager->Shoot(pPlayer, playerPos, toTargetAngleRad);
+			m_pBulletManager->Shoot(BULLET_DATA, playerPos, toTargetAngleRad);
 			pPlayer->PlayAction(Action::PlayerAction::Shoot);
 		}
 	}

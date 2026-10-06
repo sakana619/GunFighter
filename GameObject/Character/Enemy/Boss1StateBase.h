@@ -1,8 +1,13 @@
 #pragma once
 #include"../GameObject/Animation/Animation.h"
+#include"../GameObject/GameObject.h"
 
 class EnemyBoss1;
 class Boss1StateMachine;
+
+namespace Collision {
+	struct Result;
+}
 
 /// <summary>
 /// ボス1のステートの基底クラス
@@ -16,6 +21,20 @@ public:
 	virtual ~Boss1StateBase() = default;
 
 	virtual void Update(float deltaTime) = 0;
+	virtual void OnDraw() {};
+
+	/// <summary>
+	/// 衝突判定の解消を行う
+	/// </summary>
+	/// <param name="other"></param>
+	/// <param name="result"></param>
+	/// <param name="myData"></param>
+	/// <param name="otherData"></param>
+	virtual void ResolveCollision(
+		GameObject* other,
+		const Collision::Result result,
+		const GameObject::CollisionData& myData,
+		const GameObject::CollisionData& otherData) = 0;
 
 	/// <summary>
 	/// 開始時の処理

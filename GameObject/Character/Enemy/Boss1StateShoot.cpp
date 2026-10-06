@@ -4,8 +4,10 @@
 
 #include<DxLib.h>
 #include<math.h>
-#include"../GameObject/Character/Player/Player.h"
+#include"../GameObject/Bullet/BulletData.h"
 #include"../GameObject/Bullet/BulletManager.h"
+#include"../GameObject/Character/Player/Player.h"
+#include"../Utility/MyMath.h"
 #include"../Utility/Vector3.h"
 
 namespace {
@@ -13,6 +15,13 @@ namespace {
 	constexpr float CHANGE_NEXTSTATE_TIME = 15.0f;
 	//射撃間隔
 	constexpr float SHOOT_INTERVAL_SEC = 1.0f;
+
+	//弾のデータ
+	constexpr BulletData BULLET_DATA{
+		10,		//ダメージ
+		200,	//速度
+		Character::Type::Enemy	//使用者
+	};
 
 	//移動速度
 	constexpr float  MOVE_SPEED = 100.0f;
@@ -54,6 +63,10 @@ void Boss1StateShoot::Update(float deltaTime)
 	UpdateMove(deltaTime, ownerPos);
 	UpdateShoot(deltaTime, ownerPos);
 
+}
+
+void Boss1StateShoot::ResolveCollision(GameObject* other, const Collision::Result result, const GameObject::CollisionData& myData, const GameObject::CollisionData& otherData)
+{
 }
 
 void Boss1StateShoot::Setup()
@@ -114,9 +127,9 @@ void Boss1StateShoot::UpdateShoot(float deltaTime, const Vector3& ownerPos)
 	//座標を取得
 	const Vector3& playerPos = m_owner.GetPlayer()->GetPosition();
 	//プレイヤーの方向を計算
-	float toPlayerAngle = atan2f(playerPos.y - ownerPos.y, playerPos.x - ownerPos.x);
+	float toPlayerAngle = MyMath::ToTargetAngleRad(ownerPos, playerPos);
 	//射撃
-	m_owner.GetBulletManager()->Shoot(&m_owner, ownerPos, toPlayerAngle);
+	m_owner.GetBulletManager()->Shoot(BULLET_DATA, ownerPos, toPlayerAngle);
 
 }
 

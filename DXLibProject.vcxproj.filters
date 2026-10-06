@@ -289,5 +289,8 @@
     <ClInclude Include="GameObject\Character\Enemy\Boss1StateJump.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
+    <ClInclude Include="GameObject\Bullet\BulletData.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

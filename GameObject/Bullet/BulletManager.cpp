@@ -39,14 +39,14 @@ void BulletManager::End()
 	BulletResourceManager::GetInstance().DeleteGraphHandle();
 }
 
-BulletBase* BulletManager::Shoot(const CharacterBase* ownerCharacter, const Vector3& spawnPos, float moveAngleRad)
+BulletBase* BulletManager::Shoot(const BulletData& bulletData, const Vector3& spawnPos, float moveAngleRad)
 {
 
 	for (auto& bullet : m_pBullts) {
 		//既にアクティブ状態なら処理しない
 		if (bullet->IsActive())continue;
 		//弾の発射
-		bullet->Shoot(ownerCharacter, spawnPos, moveAngleRad);
+		bullet->Shoot(bulletData, spawnPos, moveAngleRad);
 		//一つ作ったら処理を終了
 		return bullet;
 

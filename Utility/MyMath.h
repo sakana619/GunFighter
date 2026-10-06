@@ -1,6 +1,7 @@
 #pragma once
 
-#include <DxLib.h>
+#include<math.h>
+#include"../Utility/Vector3.h"
 
 namespace MyMath {
 
@@ -135,6 +136,16 @@ namespace MyMath {
 		a = b;
 		b = buf;
 
+	}
+
+	/// <summary>
+	/// ターゲット座標への角度を求める
+	/// </summary>
+	/// <param name="sourcePos"></param>
+	/// <param name="targetPos"></param>
+	/// <returns></returns>
+	inline float ToTargetAngleRad(const Vector3& sourcePos, const Vector3& targetPos) {
+		return atan2f(targetPos.y - sourcePos.y, targetPos.x - sourcePos.x);
 	}
 
 }

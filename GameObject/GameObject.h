@@ -33,7 +33,7 @@ public:
 		Body,
 		Foot,
 	};
-
+public:
 	/// <summary>
 	/// 当たり判定に必要なコリジョン情報
 	/// </summary>

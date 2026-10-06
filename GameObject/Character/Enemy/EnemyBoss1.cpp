@@ -42,6 +42,7 @@ void EnemyBoss1::Draw()
 
 void EnemyBoss1::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
 {
+	m_stateMachine->ResolveCollision(other, result, myData, otherData);
 }
 
 void EnemyBoss1::Damage(int damage) 
