@@ -34,7 +34,7 @@ public:
 
 	BulletManager* GetBulletManager() { return m_pBulletMgr; }
 
-	void SetDirection(Direction dir) { m_direction = dir; }
+	void SetDirectionFromAngle(float angleRad);
 
 private:
 

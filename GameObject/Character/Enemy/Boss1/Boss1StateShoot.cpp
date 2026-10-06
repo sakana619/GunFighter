@@ -93,6 +93,8 @@ void Boss1StateShoot::UpdateMove(float deltaTime, const Vector3& ownerPos)
 	//À•W‚ğİ’è
 	m_owner.SetPosition(Vector3(setPosX, setPosY, 0.0f));
 
+	m_owner.SetDirectionFromAngle(toNextWayAngle);
+
 	//Ÿ‚Ì’n“_‚É‚Â‚¢‚Ä‚¢‚½‚ç
 	if (!IsArrivedNextPoint(ownerPos))return;
 

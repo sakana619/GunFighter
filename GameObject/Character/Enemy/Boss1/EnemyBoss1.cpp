@@ -30,7 +30,7 @@ void EnemyBoss1::Init()
 	//初期化
 	m_stateMachine->Init();
 	//ステートの設定
-	m_stateMachine->ChangeState(Boss1State::Jump);
+	m_stateMachine->ChangeState(Boss1State::Shoot);
 
 	//AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(100, 100, 0)), CollisionType::Body);
 
@@ -61,6 +61,11 @@ void EnemyBoss1::ResolveCollision(GameObject* other, const Collision::Result res
 void EnemyBoss1::Damage(int damage) 
 {
 	m_hp -= damage;
+}
+
+void EnemyBoss1::SetDirectionFromAngle(float angleRad)
+{
+	m_direction = MyMath::Abs(angleRad) > DX_PI_F / 2 ? Direction::Left : Direction::Right;
 }
 
 void EnemyBoss1::InitAnimation()
