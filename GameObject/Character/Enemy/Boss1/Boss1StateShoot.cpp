@@ -1,6 +1,6 @@
 #include "Boss1StateShoot.h"
-#include"../GameObject/Character/Enemy/EnemyBoss1.h"
-#include"../GameObject/Character/Enemy/Boss1StateMachine.h"
+#include"../GameObject/Character/Enemy/Boss1/EnemyBoss1.h"
+#include"../GameObject/Character/Enemy/Boss1/Boss1StateMachine.h"
 
 #include<DxLib.h>
 #include<math.h>

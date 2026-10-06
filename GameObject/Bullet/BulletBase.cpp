@@ -12,7 +12,7 @@ namespace {
 	//最大のアクティブ時間
 	constexpr float MAX_ACTIVE_DURATION = 5.0f;
 	//ヒットアニメーションのID
-	constexpr int HIT_ANIMATION_ID = static_cast<int>(Action::BulletAnimation::Hit);
+	constexpr int HIT_ANIMATION_ID = static_cast<int>(Animation::BulletAnimation::Hit);
 
 }
 
@@ -29,10 +29,10 @@ BulletBase::BulletBase() :
 void BulletBase::Init()
 {
 
-	m_animData.resize(static_cast<int>(Action::BulletAnimation::Max));
+	m_animData.resize(static_cast<int>(Animation::BulletAnimation::Max));
 
 	//アニメーションの設定
-	int noramlAnimID = static_cast<int>(Action::BulletAnimation::Normal);
+	int noramlAnimID = static_cast<int>(Animation::BulletAnimation::Normal);
 	m_animData[noramlAnimID].index = noramlAnimID;
 	m_animData[noramlAnimID].isForcePlay = false;
 	m_animData[noramlAnimID].afterEndPlayAnimIndex = noramlAnimID;
@@ -69,7 +69,7 @@ void BulletBase::Update(float deltaTime)
 	m_elapsedTimeSec += deltaTime;
 	//アクティブの最大時間を超えていたら
 	if (m_elapsedTimeSec > MAX_ACTIVE_DURATION && !IsPlayingHitAnim()) {
-		m_animController->PlayAnimation(static_cast<int>(Action::BulletAnimation::Hit));
+		m_animController->PlayAnimation(static_cast<int>(Animation::BulletAnimation::Hit));
 	}
 
 }
@@ -114,7 +114,7 @@ void BulletBase::Shoot(const BulletData& bulletData, const Vector3& spawnPos, fl
 	//画像の読み込み
 	m_graphHandle = BulletResourceManager::GetInstance().GetGraphHandle(m_data.owner);
 	m_animController->SetModelHandle(m_graphHandle);
-	m_animController->PlayAnimation(static_cast<int>(Action::BulletAnimation::Normal));
+	m_animController->PlayAnimation(static_cast<int>(Animation::BulletAnimation::Normal));
 	//アクティブに変更
 	m_isActive = true;
 	//タイマーのリセット

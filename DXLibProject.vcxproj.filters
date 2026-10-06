@@ -90,7 +90,7 @@
     <ClCompile Include="Utility\Loader\LoadData.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="GameObject\Character\Enemy\EnemyBoss1.cpp">
+    <ClCompile Include="GameObject\Character\Enemy\Boss1\EnemyBoss1.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="GameObject\Stage\Map\Map.cpp">
@@ -120,16 +120,16 @@
     <ClCompile Include="GameObject\Character\Player\PlayerShoot.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="GameObject\Character\Enemy\Boss1StateMachine.cpp">
+    <ClCompile Include="GameObject\Character\Enemy\Boss1\Boss1StateMachine.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="GameObject\Character\Enemy\Boss1StateBase.cpp">
+    <ClCompile Include="GameObject\Character\Enemy\Boss1\Boss1StateBase.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="GameObject\Character\Enemy\Boss1StateShoot.cpp">
+    <ClCompile Include="GameObject\Character\Enemy\Boss1\Boss1StateShoot.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="GameObject\Character\Enemy\Boss1StateJump.cpp">
+    <ClCompile Include="GameObject\Character\Enemy\Boss1\Boss1StateJump.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>
@@ -241,7 +241,7 @@
     <ClInclude Include="Utility\Loader\DataLoader.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject\Character\Enemy\EnemyBoss1.h">
+    <ClInclude Include="GameObject\Character\Enemy\Boss1\EnemyBoss1.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="GameObject\Stage\Map\Map.h">
@@ -277,19 +277,22 @@
     <ClInclude Include="GameObject\Character\Player\PlayerShoot.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject\Character\Enemy\Boss1StateMachine.h">
+    <ClInclude Include="GameObject\Character\Enemy\Boss1\Boss1StateMachine.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject\Character\Enemy\Boss1StateBase.h">
+    <ClInclude Include="GameObject\Character\Enemy\Boss1\Boss1StateBase.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject\Character\Enemy\Boss1StateShoot.h">
+    <ClInclude Include="GameObject\Character\Enemy\Boss1\Boss1StateShoot.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject\Character\Enemy\Boss1StateJump.h">
+    <ClInclude Include="GameObject\Character\Enemy\Boss1\Boss1StateJump.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="GameObject\Bullet\BulletData.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject\Character\Enemy\Boss1\Boss1State.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
   </ItemGroup>

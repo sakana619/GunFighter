@@ -1,0 +1,142 @@
+#include "EnemyBoss1.h"
+
+#include"../GameObject/Character/Player/Player.h"
+#include"../GameObject/Bullet/BulletManager.h"
+#include"../GameObject/Character/Enemy/Boss1/Boss1StateMachine.h"
+
+namespace {
+
+	//アニメーションのファイルパス
+	const char* const ATTACK_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Attack.png";
+	const char* const DEATH_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Death.png";
+	const char* const IDLE_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Idle.png";
+	const char* const MOVE_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Move.png";
+	const char* const TAKEHIT_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\TakeHit.png";
+
+}
+
+EnemyBoss1::EnemyBoss1(Player* pPlayer, BulletManager* pBulletMgr) :
+	EnemyBase(pPlayer, pBulletMgr),
+	m_stateMachine(nullptr)
+{
+}
+
+void EnemyBoss1::Init()
+{
+
+	InitAnimation();
+
+	m_stateMachine = std::make_unique<Boss1StateMachine>(*this);
+	//初期化
+	m_stateMachine->Init();
+	//ステートの設定
+	m_stateMachine->ChangeState(Boss1State::Jump);
+
+	//AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(100, 100, 0)), CollisionType::Body);
+
+}
+
+void EnemyBoss1::Update(float deltaTime)
+{
+	m_stateMachine->Update(deltaTime);
+	m_animController->Update(deltaTime);
+}
+
+void EnemyBoss1::Draw()
+{
+
+	for (auto& collision : m_collisions) {
+		collision.shape->DrawCollisionShape();
+	}
+
+	m_animController->Draw(2.0f, 0.0f, m_direction);
+
+}
+
+void EnemyBoss1::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
+{
+	m_stateMachine->ResolveCollision(other, result, myData, otherData);
+}
+
+void EnemyBoss1::Damage(int damage) 
+{
+	m_hp -= damage;
+}
+
+void EnemyBoss1::InitAnimation()
+{
+	int animCount = static_cast<int>(Animation::Boss1Animation::Max);
+
+	//要素の確保
+	m_graphHandle.resize(animCount);
+
+	//切り分けるサイズ
+	int divideSize = 150;
+
+	//攻撃アニメーションのID
+	int shootID = static_cast<int>(Animation::Boss1Animation::Shoot);
+	//攻撃アニメーションのフレーム数
+	int shootFrameCount = 8;
+	//要素の確保
+	m_graphHandle[shootID].resize(shootFrameCount);
+	//攻撃アニメーションの読み込み
+	LoadDivGraph(ATTACK_ANIMATION_FILE_PATH,
+		shootFrameCount, 8, 1,
+		divideSize, divideSize,
+		m_graphHandle[shootID].data());
+
+
+	//死亡アニメーションのID
+	int deathID = static_cast<int>(Animation::Boss1Animation::Death);
+	//死亡アニメーションのフレーム数
+	int deathFrameCount = 5;
+	//要素の確保
+	m_graphHandle[deathID].resize(deathFrameCount);
+	//死亡アニメーションの読み込み
+	LoadDivGraph(DEATH_ANIMATION_FILE_PATH,
+		deathFrameCount, 5, 1,
+		divideSize, divideSize,
+		m_graphHandle[deathID].data());
+
+
+	//待機アニメーションのID
+	int idleID = static_cast<int>(Animation::Boss1Animation::Idle);
+	//待機アニメーションのフレーム数
+	int idleFrameCount = 8;
+	//要素の確保
+	m_graphHandle[idleID].resize(idleFrameCount);
+	//待機アニメーションの読み込み
+	LoadDivGraph(IDLE_ANIMATION_FILE_PATH,
+		idleFrameCount, 8, 1,
+		divideSize, divideSize,
+		m_graphHandle[idleID].data());
+
+	//移動アニメーションのID
+	int moveID = static_cast<int>(Animation::Boss1Animation::Move);
+	//移動アニメーションのフレーム数
+	int moveFrameCount = 8;
+	//要素の確保
+	m_graphHandle[moveID].resize(moveFrameCount);
+	//移動アニメーションの読み込み
+	LoadDivGraph(MOVE_ANIMATION_FILE_PATH,
+		moveFrameCount, 8, 1,
+		divideSize, divideSize,
+		m_graphHandle[moveID].data());
+
+
+	m_animData.resize(animCount);
+
+	for (int i = 0; i < animCount; i++) {
+		m_animData[i].index = i;
+		//ループ回数と死亡アニメーションのIDが同じならtrue
+		bool isDeathIndex = i == deathID;
+
+		m_animData[i].afterEndPlayAnimIndex = isDeathIndex ? -1 : i;
+		m_animData[i].isForcePlay = isDeathIndex ? true : false;
+	}
+
+	m_animController = std::make_unique<AnimationController>(m_graphHandle, m_animData, &m_transform.position);
+
+	m_animController->PlayAnimation(idleID);
+
+}

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace Action {
+namespace Animation {
 
 	/// <summary>
 	/// プレイヤーのアニメーション状態
@@ -23,9 +23,11 @@ namespace Action {
 		Max
 	};
 
-	enum class Boss1Action {
+	enum class Boss1Animation {
 		Shoot,
-		Jump,
+		Death,
+		Move,
+		Idle,
 
 		Max,
 	};

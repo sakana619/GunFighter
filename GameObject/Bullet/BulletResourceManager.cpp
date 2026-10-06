@@ -33,8 +33,8 @@ std::vector<std::vector<int>> BulletResourceManager::GetGraphHandle(Character::T
 void BulletResourceManager::LoadGraphHandle()
 {
 	//状態のID
-	int stateNormalID = static_cast<int>(Action::BulletAnimation::Normal);
-	int stateHitID = static_cast<int>(Action::BulletAnimation::Hit);
+	int stateNormalID = static_cast<int>(Animation::BulletAnimation::Normal);
+	int stateHitID = static_cast<int>(Animation::BulletAnimation::Hit);
 
 	//--------------------------------------------------------------
 	// プレイヤーの弾の読み込み
@@ -47,7 +47,7 @@ void BulletResourceManager::LoadGraphHandle()
 	BulletGraph playerGraphList;
 
 	//サイズの変更
-	playerGraphList.resize(static_cast<int>(Action::BulletAnimation::Max));
+	playerGraphList.resize(static_cast<int>(Animation::BulletAnimation::Max));
 	playerGraphList[stateNormalID].reserve(PLAYER_BULLET_ANIM_COUNT);
 
 	for (int i = 0; i < PLAYER_BULLET_ANIM_COUNT; i++) {

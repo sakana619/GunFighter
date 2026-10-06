@@ -1,6 +1,7 @@
 #pragma once
 #include"../GameObject/Animation/Animation.h"
 #include"../GameObject/GameObject.h"
+#include"../GameObject/Character/Enemy/Boss1/Boss1State.h"
 
 class EnemyBoss1;
 class Boss1StateMachine;
@@ -50,7 +51,7 @@ public:
 	/// ステートの取得
 	/// </summary>
 	/// <returns></returns>
-	virtual Action::Boss1Action GetState() = 0;
+	virtual Boss1State GetState() = 0;
 
 protected:
 

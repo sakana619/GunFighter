@@ -60,7 +60,7 @@ protected:
 	/// <summary>
 	/// アニメーションのデータ
 	/// </summary>
-	std::vector<Action::Data>m_animData;
+	std::vector<Animation::Data>m_animData;
 
 	enum Direction {
 

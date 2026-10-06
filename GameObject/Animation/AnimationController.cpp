@@ -10,7 +10,7 @@ namespace {
 
 }
 
-AnimationController::AnimationController(std::vector<std::vector<int>> modelHandle, std::vector<Action::Data>animDataList, Vector3* position) :
+AnimationController::AnimationController(std::vector<std::vector<int>> modelHandle, std::vector<Animation::Data>animDataList, Vector3* position) :
 	m_modelHandle(modelHandle),
 	m_pCharacterPos(position),
 	m_animDataList(animDataList),

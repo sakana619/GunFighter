@@ -9,7 +9,7 @@ class AnimationController
 
 public:
 
-	AnimationController(std::vector<std::vector<int>> modelHandle, std::vector<Action::Data>animDataList, Vector3* position);
+	AnimationController(std::vector<std::vector<int>> modelHandle, std::vector<Animation::Data>animDataList, Vector3* position);
 	~AnimationController() = default;
 
 	/// <summary>
@@ -70,12 +70,12 @@ private:
 	/// <summary>
 	/// アニメーションデータ
 	/// </summary>
-	std::vector<Action::Data> m_animDataList;
+	std::vector<Animation::Data> m_animDataList;
 
 	/// <summary>
 	/// 現在のアニメーションデータ
 	/// </summary>
-	Action::Data m_currentData;
+	Animation::Data m_currentData;
 
 	/// <summary>
 	/// フレームを切り替えるまでのタイマー

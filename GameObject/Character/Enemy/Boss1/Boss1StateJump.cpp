@@ -1,14 +1,30 @@
 #include "Boss1StateJump.h"
-#include"../GameObject/Character/Enemy/EnemyBoss1.h"
-#include"../GameObject/Character/Enemy/Boss1StateBase.h"
-#include"../GameObject/Character/Enemy/Boss1StateMachine.h"
+#include"../GameObject/Character/Enemy/Boss1/EnemyBoss1.h"
+#include"../GameObject/Character/Enemy/Boss1/Boss1StateBase.h"
+#include"../GameObject/Character/Enemy/Boss1/Boss1StateMachine.h"
 
+#include"../GameObject/Bullet/BulletManager.h"
 #include"../GameObject/Character/Player/Player.h"
 #include"../GameObject/GameObject.h"
 
+namespace {
+
+	//弾のデータ
+	constexpr BulletData BULLET_DATA{
+		10,		//ダメージ
+		200,	//速度
+		Character::Type::Enemy	//使用者
+	};
+
+	constexpr float ATTACK_WAIT_TIME = 0.3f;
+
+}
+
+
 Boss1StateJump::Boss1StateJump(EnemyBoss1& owner, Boss1StateMachine& stateMachine) :
 	Boss1StateBase(owner, stateMachine),
-	m_state(State::AimForPlayer)
+	m_state(State::AimForPlayer),
+	m_attackWaitTimer(0.0f)
 {
 }
 
@@ -37,18 +53,6 @@ void Boss1StateJump::Update(float deltaTime)
 
 void Boss1StateJump::ResolveCollision(GameObject* other, const Collision::Result result, const GameObject::CollisionData& myData, const GameObject::CollisionData& otherData)
 {
-	auto otherTag = other->GetCollisionTag();
-
-	//プレイヤーに当たっていたら
-	if (otherTag == GameObject::CollisionTag::Player) {
-		//other->Damage();
-	}
-
-	//マップに当たっていたら
-	if (otherTag == GameObject::CollisionTag::Map) {
-
-	}
-
 }
 
 void Boss1StateJump::Setup()
@@ -89,13 +93,16 @@ void Boss1StateJump::UpdateAimForPlayer(float deltaTime, const Vector3& ownerPos
 void Boss1StateJump::UpdateAttack(float deltaTime, const Vector3& ownerPos, const Vector3& playerPos)
 {
 
+	m_attackWaitTimer += deltaTime;
+
+	if (m_attackWaitTimer < ATTACK_WAIT_TIME)return;
+
 	float toPlayerAngle = MyMath::ToTargetAngleRad(ownerPos, playerPos);
 
-	float moveSpeed = 200 * deltaTime;
+	m_owner.GetBulletManager()->Shoot(BULLET_DATA, ownerPos, toPlayerAngle);
 
-	float setX = ownerPos.x + cosf(toPlayerAngle) * moveSpeed;
-	float setY = ownerPos.y + sinf(toPlayerAngle) * moveSpeed;
+	m_attackWaitTimer = 0;
 
-	m_owner.SetPosition(Vector3(setX, setY, 0.0f));
+	m_state = State::AimForPlayer;
 
 }

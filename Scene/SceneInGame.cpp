@@ -7,7 +7,7 @@
 #include"../Camera/Camera.h"
 
 #include"../GameObject/Stage/Gimmick/PassableFloor.h"
-#include"../GameObject/Character/Enemy/EnemyBoss1.h"
+#include"../GameObject/Character/Enemy/Boss1/EnemyBoss1.h"
 #include"../GameObject/Stage/Stage.h"
 #include"../UI/Menu/PlayerUIMenu.h"
 

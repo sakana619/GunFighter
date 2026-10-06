@@ -1,5 +1,5 @@
 #pragma once
-#include"../GameObject/Character/Enemy/Boss1StateBase.h"
+#include"../GameObject/Character/Enemy/Boss1/Boss1StateBase.h"
 
 struct Vector3;
 
@@ -33,7 +33,7 @@ public:
 	/// ステートの取得
 	/// </summary>
 	/// <returns></returns>
-	Action::Boss1Action GetState()override { return Action::Boss1Action::Shoot; }
+	Boss1State GetState()override { return Boss1State::Shoot; }
 
 private:
 

@@ -4,6 +4,7 @@
 #include<array>
 #include<memory>
 #include"../GameObject/GameObject.h"
+#include"../GameObject/Character/Enemy/Boss1/Boss1State.h"
 
 class EnemyBoss1;
 class Boss1StateBase;
@@ -32,7 +33,7 @@ public:
 	/// ステートの変更
 	/// </summary>
 	/// <param name="nextState"></param>
-	void ChangeState(Action::Boss1Action nextState);
+	void ChangeState(Boss1State nextState);
 
 private:
 
@@ -44,7 +45,7 @@ private:
 	/// <summary>
 	/// ステートを管理する配列
 	/// </summary>
-	std::array<std::unique_ptr<Boss1StateBase>, static_cast<int>(Action::Boss1Action::Max)>m_stateList;
+	std::array<std::unique_ptr<Boss1StateBase>, static_cast<int>(Animation::Boss1Animation::Max)>m_stateList;
 
 	/// <summary>
 	/// 現在のステート

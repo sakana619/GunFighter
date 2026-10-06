@@ -34,6 +34,12 @@ public:
 
 	BulletManager* GetBulletManager() { return m_pBulletMgr; }
 
+	void SetDirection(Direction dir) { m_direction = dir; }
+
+private:
+
+	void InitAnimation();
+
 private:
 
 	std::unique_ptr<Boss1StateMachine>m_stateMachine;

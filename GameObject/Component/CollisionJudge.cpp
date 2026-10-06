@@ -126,6 +126,8 @@ Result CheckToSphereByAABB(const Collision::Shape& AABB, const Collision::Shape&
 	closest.x = MyMath::Max(minPos.x, MyMath::Min(spherePos.x, maxPos.x));
 	closest.y = MyMath::Max(minPos.y, MyMath::Min(spherePos.y, maxPos.y));
 
+	DrawCircle(closest.x, closest.y, 10, 0xff0000, true);
+
 	//最近接点との距離の2乗
 	float distanceSq = (closest - spherePos).GetSqLength();
 	//球の半径を取得

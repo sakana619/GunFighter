@@ -19,6 +19,9 @@ namespace {
 	const char* const JUMP_ANIMATION_PATH = ".\\Resource\\Player\\Player-jump\\player-jump";
 	//死亡アニメーションのファイルパス
 	const char* const DEAD_ANIMATION_PATH = ".\\Resource\\Player\\Player-dead\\player-dead";
+	//最大体力
+	constexpr int MAX_HP = 15;
+
 	//移動速度
 	constexpr float MOVE_SPEED = 100.0f;
 	//重力
@@ -42,12 +45,14 @@ Player::~Player()
 
 void Player::Init()
 {
-
+	//コリジョンの追加
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(100, 100, 0)), CollisionType::Body);
-
+	//アニメーションの読み込み
 	InitAnimation();
-
+	//タグの設定
 	m_collisionTag = CollisionTag::Player;
+	//HPの設定
+	m_hp = MAX_HP;
 
 	m_transform.position = Vector3(200, 200, 0);
 
@@ -108,13 +113,15 @@ void Player::ResolveCollision(GameObject* other, const Collision::Result result,
 	//押し戻し量
 	Vector3 push = result.normal * result.penetration;
 
+	CollisionTag otherTag = other->GetCollisionTag();
+
 	//下方向に当たっていれば
-	if (MyMath::Abs(result.normal.y) > 0 && myData.type == CollisionType::Body && other->GetCollisionTag() == CollisionTag::Map) {
+	if (MyMath::Abs(result.normal.y) > 0 && myData.type == CollisionType::Body && otherTag == CollisionTag::Map) {
 		m_fallSpeed = 0;
 		m_transform.position.y += push.y;
-		PlayAction(Action::PlayerAction::Idle);
+		PlayAction(Animation::PlayerAction::Idle);
 	}
-	else if (other->GetCollisionTag() != CollisionTag::Bullet) {
+	else if (otherTag == CollisionTag::Map) {
 		m_transform.position += push;
 	}
 
@@ -137,7 +144,8 @@ void Player::Damage(int damage)
 
 	if (m_hp < 0) {
 		m_hp = 0;
-		PlayAction(Action::PlayerAction::Dead);
+		PlayAction(Animation::PlayerAction::Dead);
+		m_isDead = true;
 	}
 	
 }
@@ -147,8 +155,10 @@ bool Player::GetIsDownwradInput() const
 	return Input::IsDown(PAD_INPUT_5);
 }
 
-void Player::PlayAction(Action::PlayerAction action)
+void Player::PlayAction(Animation::PlayerAction action)
 {
+
+	if (m_isDead)return;
 
 	//アニメーションの再生
 	m_animController->PlayAnimation(static_cast<int>(action));
@@ -175,7 +185,7 @@ void Player::UpdateInputMove(float deltaTime)
 	if (Input::IsPressed(PAD_INPUT_10) && m_fallSpeed == 0) {
 		//ジャンプの処理
 		m_fallSpeed += JUMP_POWER;
-		PlayAction(Action::PlayerAction::Jump);
+		PlayAction(Animation::PlayerAction::Jump);
 	}
 
 }
@@ -183,13 +193,13 @@ void Player::UpdateInputMove(float deltaTime)
 void Player::InitAnimation()
 {
 
-	int animCount = static_cast<int>(Action::PlayerAction::Max);
+	int animCount = static_cast<int>(Animation::PlayerAction::Max);
 
 	//アニメーションの数にサイズの変更
 	m_graphHandle.resize(animCount);
 
 	//待機アニメーションの番号
-	int idleAnimID = static_cast<int>(Action::PlayerAction::Idle);
+	int idleAnimID = static_cast<int>(Animation::PlayerAction::Idle);
 	//待機アニメーションの総フレーム数
 	int idleAnimFrameCount = 6;
 	//要素の確保
@@ -208,7 +218,7 @@ void Player::InitAnimation()
 	}
 
 	//走りアニメーションの番号
-	int runAnimID = static_cast<int>(Action::PlayerAction::Run);
+	int runAnimID = static_cast<int>(Animation::PlayerAction::Run);
 	//走りアニメーションの総フレーム数
 	int runAnimFrameCount = 6;
 	//要素の確保
@@ -227,7 +237,7 @@ void Player::InitAnimation()
 	}
 
 	//射撃アニメーションの番号
-	int shootAnimID = static_cast<int>(Action::PlayerAction::Shoot);
+	int shootAnimID = static_cast<int>(Animation::PlayerAction::Shoot);
 	//射撃アニメーションの総フレーム数
 	int shootAnimFrameCount = 3;
 	//要素の確保
@@ -246,7 +256,7 @@ void Player::InitAnimation()
 	}
 
 	//死亡アニメーションの番号
-	int jumpAnimID = static_cast<int>(Action::PlayerAction::Jump);
+	int jumpAnimID = static_cast<int>(Animation::PlayerAction::Jump);
 	//死亡アニメーションの総フレーム数
 	int jumpAnimFrameCount = 1;
 	//要素の確保
@@ -265,7 +275,7 @@ void Player::InitAnimation()
 	}
 
 	//死亡アニメーションの番号
-	int deadAnimID = static_cast<int>(Action::PlayerAction::Dead);
+	int deadAnimID = static_cast<int>(Animation::PlayerAction::Dead);
 	//死亡アニメーションの総フレーム数
 	int deadAnimFrameCount = 5;
 	//要素の確保
@@ -294,9 +304,12 @@ void Player::InitAnimation()
 		m_animData[i].isForcePlay = i == idleAnimID ? false : true;
 
 	}
-
+	//ジャンプアニメーションの設定
 	m_animData[jumpAnimID].isForcePlay = false;
 	m_animData[jumpAnimID].afterEndPlayAnimIndex = jumpAnimID;
+
+	//死亡アニメーションの設定
+	m_animData[deadAnimID].afterEndPlayAnimIndex = -1;
 
 	m_animController = std::make_unique<AnimationController>(m_graphHandle, m_animData, &m_transform.position);
 	m_animController->PlayAnimation(idleAnimID);
