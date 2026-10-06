@@ -3,18 +3,12 @@
 #include"../GameObject/Character/Enemy/Boss1/Boss1StateBase.h"
 #include"../GameObject/Character/Enemy/Boss1/Boss1StateMachine.h"
 
+#include<DxLib.h>
 #include"../GameObject/Bullet/BulletManager.h"
 #include"../GameObject/Character/Player/Player.h"
 #include"../GameObject/GameObject.h"
 
 namespace {
-
-	//弾のデータ
-	constexpr BulletData BULLET_DATA{
-		10,		//ダメージ
-		200,	//速度
-		Character::Type::Enemy	//使用者
-	};
 
 	//狙い状態の移動速度
 	constexpr float AIM_MOVE_SPEED = 150.0f;
@@ -28,13 +22,17 @@ namespace {
 	//攻撃の移動速度
 	constexpr float ATTACK_MOVE_SPEED = 500.0f;
 
+	//ワープの画像のファイルパス
+	const char* const WARP_EFFECT_FILE_PATH = ".\\Resource\\Enemy\\Effect\\Free RPG Icons Pack_Debuff_9.png";
+
 }
 
 
 Boss1StateJump::Boss1StateJump(EnemyBoss1& owner, Boss1StateMachine& stateMachine) :
 	Boss1StateBase(owner, stateMachine),
 	m_state(State::Aim),
-	m_attackWaitTimer(0.0f)
+	m_attackWaitTimer(0.0f),
+	m_warpEffectHandle(LoadGraph(WARP_EFFECT_FILE_PATH))
 {
 }
 
@@ -74,6 +72,11 @@ void Boss1StateJump::ResolveCollision(GameObject* other, const Collision::Result
 
 void Boss1StateJump::Setup()
 {
+	//狙い状態に変更
+	ChangeStateAim();
+	//アニメーションの再生
+	m_owner.PlayAnimation(Animation::Boss1Animation::Move);
+
 }
 
 void Boss1StateJump::Teardown()
@@ -89,7 +92,7 @@ void Boss1StateJump::UpdateAimForPlayer(float deltaTime, const Vector3& ownerPos
 	//Y座標を考慮しない
 	distance.y = 0;
 	//距離の差がほぼなければ
-	if (distance.GetSqLength() < 100) {
+	if (distance.GetSqLength() < MyMath::DISTANCE_NEARY_ZERO_SQ) {
 		m_state = State::Attack;
 		return;
 	}

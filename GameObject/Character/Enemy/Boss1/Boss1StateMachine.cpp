@@ -46,6 +46,10 @@ void Boss1StateMachine::ResolveCollision(GameObject* other, const Collision::Res
 
 void Boss1StateMachine::End()
 {
+	
+	for (auto& state : m_stateList) {
+		state->End();
+	}
 
 }
 

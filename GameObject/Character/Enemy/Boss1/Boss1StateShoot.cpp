@@ -38,8 +38,6 @@ namespace {
 		Vector3(300,500,0),
 		Vector3(400,200,0)
 	};
-	//‹——£‚ª‚Ù‚Úƒ[ƒ‚Ì2æ
-	constexpr float DISTANCE_NEARY_ZERO_SQ = 100.0f;
 
 }
 
@@ -155,5 +153,5 @@ void Boss1StateShoot::UpdateShoot(float deltaTime, const Vector3& ownerPos)
 bool Boss1StateShoot::IsArrivedNextPoint(const Vector3& ownerPos)
 {
 	//Œü‚©‚¤’n“_‚Æ‚Ì‹——£·‚ª‚Ù‚Ú‚È‚¯‚ê‚Îtrue
-	return (ownerPos - MOVEMENT_POINTS[m_nextMovePointIndex]).GetSqLength() < DISTANCE_NEARY_ZERO_SQ;
+	return (ownerPos - MOVEMENT_POINTS[m_nextMovePointIndex]).GetSqLength() < MyMath::DISTANCE_NEARY_ZERO_SQ;
 }

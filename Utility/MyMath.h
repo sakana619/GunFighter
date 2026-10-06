@@ -7,6 +7,9 @@ namespace MyMath {
 
 	constexpr float Epsilon = 0.00001f;
 
+	//‹——£‚ª‚Ù‚Úƒ[ƒ‚Ì2æ
+	constexpr float DISTANCE_NEARY_ZERO_SQ = 100.0f;
+
 	constexpr float ToRadian = DX_PI_F / 180.0f;
 
 	/// <summary>

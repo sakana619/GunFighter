@@ -23,6 +23,7 @@ public:
 
 	virtual void Update(float deltaTime) = 0;
 	virtual void OnDraw() {};
+	virtual void End() {};
 
 	/// <summary>
 	/// Õ“Ë”»’è‚Ì‰ğÁ‚ğs‚¤

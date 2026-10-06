@@ -81,4 +81,9 @@ private:
 	/// </summary>
 	float m_attackWaitTimer;
 
+	/// <summary>
+	/// ワープエフェクト
+	/// </summary>
+	int m_warpEffectHandle;
+
 };
