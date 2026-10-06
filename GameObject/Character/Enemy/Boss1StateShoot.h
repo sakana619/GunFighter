@@ -1,6 +1,8 @@
 #pragma once
 #include"../GameObject/Character/Enemy/Boss1StateBase.h"
 
+struct Vector3;
+
 class Boss1StateShoot :public Boss1StateBase
 {
 
@@ -26,6 +28,29 @@ public:
 	/// </summary>
 	/// <returns></returns>
 	Action::Boss1Action GetState()override { return Action::Boss1Action::Shoot; }
+
+private:
+
+	/// <summary>
+	/// 移動更新処理
+	/// </summary>
+	/// <param name="deltaTime"></param>
+	/// <param name="ownerPos"></param>
+	void UpdateMove(float deltaTime, const Vector3& ownerPos);
+
+	/// <summary>
+	/// 射撃更新処理
+	/// </summary>
+	/// <param name="deltaTime"></param>
+	/// <param name="ownerPos"></param>
+	void UpdateShoot(float deltaTime, const Vector3& ownerPos);
+
+	/// <summary>
+	/// 次に向かう地点に着いているか取得
+	/// </summary>
+	/// <param name="ownerPos"></param>
+	/// <returns></returns>
+	bool IsArrivedNextPoint(const Vector3& ownerPos);
 
 private:
 
