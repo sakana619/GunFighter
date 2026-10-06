@@ -28,11 +28,15 @@ public:
 		const CollisionData& myData,
 		const CollisionData& otherData)override;
 
-	void Damage(int damage);
+	void Damage(int damage)override;
 
-	Player* GetPlayer() { return m_pPlayer; }
+	void PlayAnimation(Animation::Boss1Animation playAnim);
 
-	BulletManager* GetBulletManager() { return m_pBulletMgr; }
+	const Player* GetPlayer()const { return m_pPlayer; }
+
+	BulletManager* GetBulletManager()const { return m_pBulletMgr; }
+
+	const AnimationController* GetAnimController()const { return m_animController.get(); }
 
 	void SetDirectionFromAngle(float angleRad);
 

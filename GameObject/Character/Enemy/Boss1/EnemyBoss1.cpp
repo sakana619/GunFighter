@@ -30,9 +30,10 @@ void EnemyBoss1::Init()
 	//初期化
 	m_stateMachine->Init();
 	//ステートの設定
-	m_stateMachine->ChangeState(Boss1State::Shoot);
+	m_stateMachine->ChangeState(Boss1State::Jump);
 
-	//AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(100, 100, 0)), CollisionType::Body);
+	//コリジョンの追加
+	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(100, 100, 0)), CollisionType::Body);
 
 }
 
@@ -61,6 +62,11 @@ void EnemyBoss1::ResolveCollision(GameObject* other, const Collision::Result res
 void EnemyBoss1::Damage(int damage) 
 {
 	m_hp -= damage;
+}
+
+void EnemyBoss1::PlayAnimation(Animation::Boss1Animation playAnim)
+{
+	m_animController->PlayAnimation(static_cast<int>(playAnim));
 }
 
 void EnemyBoss1::SetDirectionFromAngle(float angleRad)
@@ -139,6 +145,8 @@ void EnemyBoss1::InitAnimation()
 		m_animData[i].afterEndPlayAnimIndex = isDeathIndex ? -1 : i;
 		m_animData[i].isForcePlay = isDeathIndex ? true : false;
 	}
+
+	m_animData[shootID].afterEndPlayAnimIndex = moveID;
 
 	m_animController = std::make_unique<AnimationController>(m_graphHandle, m_animData, &m_transform.position);
 

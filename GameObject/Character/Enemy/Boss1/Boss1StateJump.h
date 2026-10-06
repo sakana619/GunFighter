@@ -40,20 +40,45 @@ public:
 
 private:
 
+	/// <summary>
+	/// プレイヤー狙い状態の更新処理
+	/// </summary>
+	/// <param name="deltaTime"></param>
+	/// <param name="ownerPos"></param>
+	/// <param name="playerPos"></param>
 	void UpdateAimForPlayer(float deltaTime, const Vector3& ownerPos, const Vector3& playerPos);
 
+	/// <summary>
+	/// 攻撃状態の更新処理
+	/// </summary>
+	/// <param name="deltaTime"></param>
+	/// <param name="ownerPos"></param>
+	/// <param name="playerPos"></param>
 	void UpdateAttack(float deltaTime, const Vector3& ownerPos, const Vector3& playerPos);
 
+	/// <summary>
+	/// 狙い状態に変更
+	/// </summary>
+	void ChangeStateAim();
 
 private:
 
+	/// <summary>
+	/// 行動の状態
+	/// </summary>
 	enum class State {
-		AimForPlayer,
-		Attack,
+		Aim,	//狙い
+		Attack,	//攻撃
 	};
 
+	/// <summary>
+	/// 現在の行動
+	/// </summary>
 	State m_state;
 
+	/// <summary>
+	/// 攻撃待機時間のタイマー
+	/// </summary>
 	float m_attackWaitTimer;
 
 };

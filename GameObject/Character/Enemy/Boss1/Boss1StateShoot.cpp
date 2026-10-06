@@ -14,7 +14,7 @@ namespace {
 	//次の行動までの時間
 	constexpr float CHANGE_NEXTSTATE_TIME = 15.0f;
 	//射撃間隔
-	constexpr float SHOOT_INTERVAL_SEC = 1.0f;
+	constexpr float SHOOT_INTERVAL_SEC = 1.4f;
 
 	//弾のデータ
 	constexpr BulletData BULLET_DATA{
@@ -63,6 +63,22 @@ void Boss1StateShoot::Update(float deltaTime)
 	UpdateMove(deltaTime, ownerPos);
 	UpdateShoot(deltaTime, ownerPos);
 
+	//攻撃アニメーションの再生中か判定
+	bool isPlayShootAnim = m_owner.GetAnimController()->GetPlayingAnimIndex() == static_cast<int>(Animation::Boss1Animation::Shoot);
+
+	float targetAngle = 0.0f;
+
+	if (isPlayShootAnim) {
+		//プレイヤーの座標に合わせる
+		targetAngle = MyMath::ToTargetAngleRad(ownerPos, m_owner.GetPlayer()->GetPosition());
+	}
+	else {
+		//次の地点の座標に合わせる
+		targetAngle = MyMath::ToTargetAngleRad(ownerPos, MOVEMENT_POINTS[m_nextMovePointIndex]);
+	}
+	//方向の指定
+	m_owner.SetDirectionFromAngle(targetAngle);
+
 }
 
 void Boss1StateShoot::ResolveCollision(GameObject* other, const Collision::Result result, const GameObject::CollisionData& myData, const GameObject::CollisionData& otherData)
@@ -84,7 +100,8 @@ void Boss1StateShoot::Teardown()
 void Boss1StateShoot::UpdateMove(float deltaTime, const Vector3& ownerPos)
 {
 	//次の地点への角度
-	float toNextWayAngle = atan2f(MOVEMENT_POINTS[m_nextMovePointIndex].y - ownerPos.y, MOVEMENT_POINTS[m_nextMovePointIndex].x - ownerPos.x);
+	float toNextWayAngle = MyMath::ToTargetAngleRad(ownerPos, MOVEMENT_POINTS[m_nextMovePointIndex]);
+
 	//移動速度を計算
 	float moveSpeed = MOVE_SPEED * deltaTime;
 	//移動先の座標を計算
@@ -92,8 +109,6 @@ void Boss1StateShoot::UpdateMove(float deltaTime, const Vector3& ownerPos)
 	float setPosY = ownerPos.y + sinf(toNextWayAngle) * moveSpeed;
 	//座標を設定
 	m_owner.SetPosition(Vector3(setPosX, setPosY, 0.0f));
-
-	m_owner.SetDirectionFromAngle(toNextWayAngle);
 
 	//次の地点についていたら
 	if (!IsArrivedNextPoint(ownerPos))return;
@@ -132,6 +147,8 @@ void Boss1StateShoot::UpdateShoot(float deltaTime, const Vector3& ownerPos)
 	float toPlayerAngle = MyMath::ToTargetAngleRad(ownerPos, playerPos);
 	//射撃
 	m_owner.GetBulletManager()->Shoot(BULLET_DATA, ownerPos, toPlayerAngle);
+	//アニメーションの再生
+	m_owner.PlayAnimation(Animation::Boss1Animation::Shoot);
 
 }
 
