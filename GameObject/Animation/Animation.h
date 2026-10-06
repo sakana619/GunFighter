@@ -25,6 +25,7 @@ namespace Action {
 
 	enum class Boss1Action {
 		Shoot,
+		Jump,
 
 		Max,
 	};

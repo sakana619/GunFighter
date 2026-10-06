@@ -16,12 +16,12 @@ public:
 	/// <summary>
 	/// 開始時の処理
 	/// </summary>
-	void Load()override;
+	void Setup()override;
 
 	/// <summary>
 	/// 終了時の処理
 	/// </summary>
-	void Clear()override;
+	void Teardown()override;
 
 	/// <summary>
 	/// ステートの取得

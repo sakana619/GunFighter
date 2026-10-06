@@ -2,6 +2,8 @@
 #include"../GameObject/Character/Enemy/EnemyBoss1.h"
 #include"../GameObject/Character/Enemy/Boss1StateMachine.h"
 
+#include<DxLib.h>
+#include<math.h>
 #include"../GameObject/Character/Player/Player.h"
 #include"../GameObject/Bullet/BulletManager.h"
 #include"../Utility/Vector3.h"
@@ -54,14 +56,16 @@ void Boss1StateShoot::Update(float deltaTime)
 
 }
 
-void Boss1StateShoot::Load()
+void Boss1StateShoot::Setup()
 {
 	//リセット
 	m_nextMovePointIndex = GetRand(MOVEMENT_POINT_COUNT - 1);
 }
 
-void Boss1StateShoot::Clear()
+void Boss1StateShoot::Teardown()
 {
+	//タイマーの初期化
+	m_elapsedTimeSec = 0.0f;
 }
 
 void Boss1StateShoot::UpdateMove(float deltaTime, const Vector3& ownerPos)
@@ -77,7 +81,7 @@ void Boss1StateShoot::UpdateMove(float deltaTime, const Vector3& ownerPos)
 	m_owner.SetPosition(Vector3(setPosX, setPosY, 0.0f));
 
 	//次の地点についていたら
-	if (IsArrivedNextPoint(ownerPos))return;
+	if (!IsArrivedNextPoint(ownerPos))return;
 
 	while (true) {
 		//新しく地点をランダムに決定
@@ -88,7 +92,7 @@ void Boss1StateShoot::UpdateMove(float deltaTime, const Vector3& ownerPos)
 		m_nextMovePointIndex = nextPoint;
 
 		//ステート変更の時間になっているかチェック
-		if (m_elapsedTimeSec < CHANGE_NEXTSTATE_TIME) {
+		if (m_elapsedTimeSec > CHANGE_NEXTSTATE_TIME) {
 			//ステートを変更
 			//m_stateMachine.ChangeState();
 

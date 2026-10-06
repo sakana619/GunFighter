@@ -20,12 +20,12 @@ public:
 	/// <summary>
 	/// 開始時の処理
 	/// </summary>
-	virtual void Load() = 0;
+	virtual void Setup() = 0;
 
 	/// <summary>
 	/// 終了時の処理
 	/// </summary>
-	virtual void Clear() = 0;
+	virtual void Teardown() = 0;
 
 	/// <summary>
 	/// ステートの取得
