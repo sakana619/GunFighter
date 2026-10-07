@@ -8,7 +8,7 @@ class MapObject:public GameObject
 
 public:
 
-	MapObject(MapTile tile);
+	MapObject(MapTile tile, int graphHandle);
 	~MapObject()override = default;
 
 	void Init()override;

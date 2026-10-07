@@ -1,6 +1,7 @@
 #include "Map.h"
 #include"../GameObject/Stage/Map/MapObject.h"
 
+#include<DxLib.h>
 #include"../GameObject/Stage/Map/MapData.h"
 #include"../GameObject/GameObjectManager.h"
 #include"../Utility/Loader/LoadData.h"
@@ -12,7 +13,9 @@ namespace {
 
 }
 
-Map::Map()
+Map::Map() :
+	m_pObjects(),
+	m_graphHandles()
 {
 }
 
@@ -64,8 +67,17 @@ void Map::CheckCollision(GameObjectManager* pGameObjectMgr)
 
 }
 
+void Map::LoadMapGraph()
+{
+
+	m_graphHandles[static_cast<int>(MapTile::Block)] = LoadGraph(".\\Resource\\Map\\Block.png");
+
+}
+
 void Map::BuildMap(int id)
 {
+	LoadMapGraph();
+
 	//ファイルパスの作成
 	std::string filePath = MAP_DATA_FILE_PATH + std::to_string(id) + ".csv";
 	//データの読み込み
@@ -78,7 +90,7 @@ void Map::BuildMap(int id)
 	for (int y = 0; y < mapSizeY; y++) {
 		for (int x = 0; x < mapCsv[y].size(); x++) {
 			//オブジェクトの生成
-			auto createObject = std::make_unique<MapObject>(Data::Convert<MapTile>(mapCsv[y][x]));
+			auto createObject = std::make_unique<MapObject>(Data::Convert<MapTile>(mapCsv[y][x]), m_graphHandles[static_cast<int>(std::stoi(mapCsv[y][x]))]);
 
 			float mapHarfSize = MapData::MAP_OBJECT_SIZE * 0.5f;
 

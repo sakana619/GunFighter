@@ -3,9 +3,15 @@
 #include<DxLib.h>
 #include"../GameObject/Stage/Map/MapData.h"
 
-MapObject::MapObject(MapTile tile) :
+namespace {
+
+	constexpr float HALF_SIZE = MapData::MAP_OBJECT_SIZE / 2;
+
+}
+
+MapObject::MapObject(MapTile tile, int graphHandle):
 	m_tile(tile),
-	m_graphHandle(-1)
+	m_graphHandle(graphHandle)
 {
 }
 
@@ -25,7 +31,7 @@ void MapObject::Init()
 void MapObject::Draw()
 {
 
-	//DrawExtendGraph();
+	DrawExtendGraph(m_transform.position.x - HALF_SIZE, m_transform.position.y - HALF_SIZE, m_transform.position.x + HALF_SIZE, m_transform.position.y + HALF_SIZE, m_graphHandle, TRUE);
 
 	for (auto& collision : m_collisions) {
 		collision.shape->DrawCollisionShape();

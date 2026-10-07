@@ -1,7 +1,9 @@
 #pragma once
 #include"../GameObject/Character/Enemy/Boss1/Boss1StateBase.h"
 
-
+/// <summary>
+/// 瞬間移動の攻撃
+/// </summary>
 class Boss1StateTeleportAttack :public Boss1StateBase
 {
 
@@ -33,10 +35,23 @@ public:
 	/// ステートの取得
 	/// </summary>
 	/// <returns></returns>
-	Boss1State GetState()override { return Boss1State::Jump; }
+	Boss1State GetState()override { return Boss1State::TeleportAttack; }
 
 private:
 
+	enum class State {
+		Charge,
+		Attack,
+	};
 
+	State m_state;
+
+	/// <summary>
+	/// 移動先の座標
+	/// </summary>
+	Vector3 m_teleportPos;
+
+
+	float m_chargeElapsedSec;
 
 };
