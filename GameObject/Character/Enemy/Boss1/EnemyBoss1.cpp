@@ -31,7 +31,7 @@ void EnemyBoss1::Init()
 	//初期化
 	m_stateMachine->Init();
 	//ステートの設定
-	m_stateMachine->ChangeState(Boss1State::Jump);
+	m_stateMachine->ChangeState(Boss1State::TeleportAttack);
 
 	//コリジョンの追加
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(100, 100, 0)), CollisionType::Body);

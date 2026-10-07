@@ -39,6 +39,10 @@ public:
 
 private:
 
+	void ChangeStateCharge();
+
+private:
+
 	enum class State {
 		Charge,
 		Attack,

@@ -4,11 +4,12 @@
 #include"../GameObject/Character/Enemy/Boss1/Boss1StateMachine.h"
 
 #include<DxLib.h>
+#include"../GameObject/Character/Player/Player.h"
 #include"../Utility/Vector3.h"
 
 namespace {
-
-
+	//チャージにかかる時間
+	constexpr float CHARGE_COMPLETE_TIME = 1.0f;
 
 }
 
@@ -23,16 +24,24 @@ Boss1StateTeleportAttack::Boss1StateTeleportAttack(EnemyBoss1& owner, Boss1State
 void Boss1StateTeleportAttack::Update(float deltaTime)
 {
 
-	Vector3 ownerPos = m_owner.GetPosition();
-
 	switch (m_state)
 	{
 	case Boss1StateTeleportAttack::State::Charge:
-
-
+		//経過時間を加算
+		m_chargeElapsedSec += deltaTime;
+		//行き先
+		DrawCircle(m_teleportPos.x, m_teleportPos.y, 5, 0x0000ff, TRUE);
+		//行動時間になっていなければ処理しない
+		if (m_chargeElapsedSec < CHARGE_COMPLETE_TIME)return;
+		//行動の変更
+		m_state = State::Attack;
 
 		break;
 	case Boss1StateTeleportAttack::State::Attack:
+		//瞬間移動
+		m_owner.SetPosition(m_teleportPos);
+		//行動の変更
+		ChangeStateCharge();
 
 		break;
 	}
@@ -49,10 +58,24 @@ void Boss1StateTeleportAttack::ResolveCollision(GameObject* other, const Collisi
 
 void Boss1StateTeleportAttack::Setup()
 {
+	ChangeStateCharge();
 }
 
 void Boss1StateTeleportAttack::Teardown()
 {
 	//経過時間をリセット
 	m_elapsedTimeSec = 0;
+}
+
+void Boss1StateTeleportAttack::ChangeStateCharge()
+{
+	//行動の変更
+	m_state = State::Charge;
+	//瞬間移動の先の座標を設定
+	m_teleportPos = m_owner.GetPlayer()->GetPosition();
+	//方向の指定
+	m_owner.SetDirectionFromAngle(MyMath::ToTargetAngleRad(m_owner.GetPosition(), m_teleportPos));
+	//タイマーのリセット
+	m_chargeElapsedSec = 0;
+
 }

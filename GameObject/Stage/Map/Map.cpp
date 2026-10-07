@@ -2,6 +2,7 @@
 #include"../GameObject/Stage/Map/MapObject.h"
 
 #include<DxLib.h>
+#include<string>
 #include"../GameObject/Stage/Map/MapData.h"
 #include"../GameObject/GameObjectManager.h"
 #include"../Utility/Loader/LoadData.h"
@@ -17,6 +18,8 @@ Map::Map() :
 	m_pObjects(),
 	m_graphHandles()
 {
+	//画像の読み込み
+	LoadMapGraph();
 }
 
 Map::~Map() = default;
@@ -69,15 +72,13 @@ void Map::CheckCollision(GameObjectManager* pGameObjectMgr)
 
 void Map::LoadMapGraph()
 {
-
+	//画像の読み込み
 	m_graphHandles[static_cast<int>(MapTile::Block)] = LoadGraph(".\\Resource\\Map\\Block.png");
 
 }
 
 void Map::BuildMap(int id)
 {
-	LoadMapGraph();
-
 	//ファイルパスの作成
 	std::string filePath = MAP_DATA_FILE_PATH + std::to_string(id) + ".csv";
 	//データの読み込み
