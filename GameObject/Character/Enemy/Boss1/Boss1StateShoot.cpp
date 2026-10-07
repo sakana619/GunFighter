@@ -62,7 +62,7 @@ void Boss1StateShoot::Update(float deltaTime)
 	UpdateShoot(deltaTime, ownerPos);
 
 	//攻撃アニメーションの再生中か判定
-	bool isPlayShootAnim = m_owner.GetAnimController()->GetPlayingAnimIndex() == static_cast<int>(Animation::Boss1Animation::Shoot);
+	bool isPlayShootAnim = m_owner.GetPlayAnimIndex() == static_cast<int>(Animation::Boss1Animation::Shoot);
 
 	float targetAngle = 0.0f;
 
@@ -144,7 +144,7 @@ void Boss1StateShoot::UpdateShoot(float deltaTime, const Vector3& ownerPos)
 	//プレイヤーの方向を計算
 	float toPlayerAngle = MyMath::ToTargetAngleRad(ownerPos, playerPos);
 	//射撃
-	m_owner.GetBulletManager()->Shoot(BULLET_DATA, ownerPos, toPlayerAngle);
+	m_owner.Shoot(BULLET_DATA, ownerPos, toPlayerAngle);
 	//アニメーションの再生
 	m_owner.PlayAnimation(Animation::Boss1Animation::Shoot);
 

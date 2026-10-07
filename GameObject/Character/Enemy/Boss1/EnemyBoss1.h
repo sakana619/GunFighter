@@ -2,6 +2,7 @@
 #include"../GameObject/Character/Enemy/EnemyBase.h"
 
 class Boss1StateMachine;
+struct BulletData;
 
 class EnemyBoss1 :public EnemyBase
 {
@@ -34,9 +35,9 @@ public:
 
 	const Player* GetPlayer()const { return m_pPlayer; }
 
-	BulletManager* GetBulletManager()const { return m_pBulletMgr; }
+	void Shoot(const BulletData& bulletData, const Vector3& spawnPos, float moveAngleRad);
 
-	const AnimationController* GetAnimController()const { return m_animController.get(); }
+	int GetPlayAnimIndex()const { return m_animController->GetPlayingAnimIndex(); }
 
 	void SetDirectionFromAngle(float angleRad);
 

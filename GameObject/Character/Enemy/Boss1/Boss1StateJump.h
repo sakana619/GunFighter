@@ -1,8 +1,6 @@
 #pragma once
 #include"../GameObject/Character/Enemy/Boss1/Boss1StateBase.h"
 
-struct Vector3;
-
 /// <summary>
 /// 1番目の敵のジャンプ攻撃
 /// </summary>
@@ -15,6 +13,7 @@ public:
 	~Boss1StateJump()override = default;
 
 	void Update(float deltaTime)override;
+	void OnDraw()override;
 
 	void ResolveCollision(
 		GameObject* other, 
@@ -85,5 +84,20 @@ private:
 	/// ワープエフェクト
 	/// </summary>
 	int m_warpEffectHandle;
+
+	/// <summary>
+	/// ワープに入る座標
+	/// </summary>
+	Vector3 m_enterWarpPos;
+
+	/// <summary>
+	/// ワープから出る座標
+	/// </summary>
+	Vector3 m_exitWarpPos;
+
+	/// <summary>
+	/// ワープの描画残り時間
+	/// </summary>
+	float m_warpDrawRemainSec;
 
 };

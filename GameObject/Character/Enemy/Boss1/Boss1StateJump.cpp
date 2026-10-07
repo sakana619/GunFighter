@@ -24,6 +24,10 @@ namespace {
 
 	//ワープの画像のファイルパス
 	const char* const WARP_EFFECT_FILE_PATH = ".\\Resource\\Enemy\\Effect\\Free RPG Icons Pack_Debuff_9.png";
+	//ワープの描画時間
+	constexpr float WARP_EFFECT_DRAW_TIME = 0.15f;
+	//ワープの画像表示サイズ
+	constexpr float WARP_EFFECT_SCALE = 0.05f;
 
 }
 
@@ -32,7 +36,10 @@ Boss1StateJump::Boss1StateJump(EnemyBoss1& owner, Boss1StateMachine& stateMachin
 	Boss1StateBase(owner, stateMachine),
 	m_state(State::Aim),
 	m_attackWaitTimer(0.0f),
-	m_warpEffectHandle(LoadGraph(WARP_EFFECT_FILE_PATH))
+	m_warpEffectHandle(LoadGraph(WARP_EFFECT_FILE_PATH)),
+	m_enterWarpPos(Vector3::Zero),
+	m_exitWarpPos(Vector3::Zero),
+	m_warpDrawRemainSec(0.0f)
 {
 }
 
@@ -40,6 +47,8 @@ void Boss1StateJump::Update(float deltaTime)
 {
 	//経過時間を加算
 	m_elapsedTimeSec += deltaTime;
+	//残り時間を減少
+	m_warpDrawRemainSec -= deltaTime;
 
 	//座標を取得
 	const Vector3 playerPos = m_owner.GetPlayer()->GetPosition();
@@ -59,13 +68,22 @@ void Boss1StateJump::Update(float deltaTime)
 
 }
 
+void Boss1StateJump::OnDraw()
+{
+	//描画時間がなかったら処理しない
+	if (m_warpDrawRemainSec < 0)return;
+
+	DrawRotaGraph(m_enterWarpPos.x, m_enterWarpPos.y, WARP_EFFECT_SCALE, 0.0f, m_warpEffectHandle, TRUE);
+	DrawRotaGraph(m_exitWarpPos.x, m_exitWarpPos.y, WARP_EFFECT_SCALE, 0.0f, m_warpEffectHandle, TRUE);
+
+}
+
 void Boss1StateJump::ResolveCollision(GameObject* other, const Collision::Result result, const GameObject::CollisionData& myData, const GameObject::CollisionData& otherData)
 {
 
 	if (m_state == State::Attack && result.normal.y < 0 && other->GetCollisionTag() == GameObject::CollisionTag::Map) {
 		//狙い状態にする
 		ChangeStateAim();
-
 	}
 
 }
@@ -124,9 +142,20 @@ void Boss1StateJump::UpdateAttack(float deltaTime, const Vector3& ownerPos, cons
 
 void Boss1StateJump::ChangeStateAim()
 {
+	//使用者の座標
+	const Vector3& ownerPos = m_owner.GetPosition();
+	//ワープ先の座標
+	Vector3 warpPos{ ownerPos.x, ATTACK_START_HEIGHT, 0.0f };
+
+	//ワープの座標を設定
+	m_enterWarpPos = ownerPos;
+	m_exitWarpPos = warpPos;
+
 	//攻撃開始の座標に移動
-	m_owner.SetPosition(Vector3(m_owner.GetPosition().x, ATTACK_START_HEIGHT, 0));
+	m_owner.SetPosition(warpPos);
 	//状態の変化
 	m_state = State::Aim;
+	//リセット
+	m_warpDrawRemainSec = WARP_EFFECT_DRAW_TIME;
 
 }

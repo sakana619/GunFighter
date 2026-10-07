@@ -2,6 +2,7 @@
 
 #include"../GameObject/Character/Player/Player.h"
 #include"../GameObject/Bullet/BulletManager.h"
+#include"../GameObject/Bullet/BulletData.h"
 #include"../GameObject/Character/Enemy/Boss1/Boss1StateMachine.h"
 
 namespace {
@@ -52,6 +53,8 @@ void EnemyBoss1::Draw()
 
 	m_animController->Draw(2.0f, 0.0f, m_direction);
 
+	m_stateMachine->Draw();
+
 }
 
 void EnemyBoss1::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
@@ -67,6 +70,11 @@ void EnemyBoss1::Damage(int damage)
 void EnemyBoss1::PlayAnimation(Animation::Boss1Animation playAnim)
 {
 	m_animController->PlayAnimation(static_cast<int>(playAnim));
+}
+
+void EnemyBoss1::Shoot(const BulletData& bulletData, const Vector3& spawnPos, float moveAngleRad)
+{
+	m_pBulletMgr->Shoot(bulletData, spawnPos, moveAngleRad);
 }
 
 void EnemyBoss1::SetDirectionFromAngle(float angleRad)
