@@ -8,6 +8,7 @@ class Player;
 class BulletManager;
 class Camera;
 class Stage;
+class PlayerUIMenu;
 
 class SceneInGame :public SceneBase
 {
@@ -32,6 +33,6 @@ private:
 
 	std::unique_ptr<Stage>m_pStage;
 
-	std::unique_ptr<Camera>m_pCamera;
+	std::unique_ptr<PlayerUIMenu>m_pPlayerMenu;
 
 };

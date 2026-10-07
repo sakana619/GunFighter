@@ -85,4 +85,5 @@ void Boss1StateDeath::Setup()
 
 void Boss1StateDeath::Teardown()
 {
+	m_elapsedTimeSec = 0;
 }

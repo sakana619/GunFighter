@@ -28,7 +28,7 @@ void Boss1StateMachine::Init()
 	m_stateList[static_cast<int>(Boss1State::Jump)] = std::make_unique<Boss1StateJump>(m_owner, *this);
 	m_stateList[static_cast<int>(Boss1State::TeleportAttack)] = std::make_unique<Boss1StateTeleportAttack>(m_owner, *this);
 	m_stateList[static_cast<int>(Boss1State::Death)] = std::make_unique<Boss1StateDeath>(m_owner, *this);
-
+	
 	m_currentState = m_stateList[static_cast<int>(Boss1State::Shoot)].get();
 
 }

@@ -7,7 +7,7 @@ class UIGauge :public UIImage
 public:
 
 	UIGauge();
-	UIGauge(int graphHandle);
+	UIGauge(int gaugeGraphHandle,int bgGraphHandle);
 	~UIGauge()override = default;
 
 	virtual void Init();
@@ -40,6 +40,11 @@ public:
 	void SetScaleY(float scale);
 
 private:
+
+	/// <summary>
+	/// ƒQ[ƒW‚Ì”wŒi‰æ‘œ
+	/// </summary>
+	int m_bgGraphHandle;
 
 	/// <summary>
 	/// Å‘å—Ê

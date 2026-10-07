@@ -14,14 +14,14 @@
 //テスト用
 PassableFloor* passableFloor;
 EnemyBoss1* enemy;
-PlayerUIMenu* playerMenu;
+PlayerUIMenu* m_pPlayerMenu;
 
 SceneInGame::SceneInGame() :
 	m_pGameObjectMgr(nullptr),
 	m_pPlayer(nullptr),
 	m_pBulletMgr(nullptr),
 	m_pStage(nullptr),
-	m_pCamera(nullptr)
+	m_pPlayerMenu(nullptr)
 {
 }
 
@@ -31,7 +31,11 @@ void SceneInGame::Init()
 	m_pGameObjectMgr = std::make_unique<GameObjectManager>();
 	m_pBulletMgr = std::make_unique<BulletManager>();
 
-	m_pPlayer = m_pGameObjectMgr->CreateObject<Player>(m_pBulletMgr.get());
+	m_pPlayerMenu = std::make_unique<PlayerUIMenu>();
+
+	m_pPlayerMenu->Init();
+
+	m_pPlayer = m_pGameObjectMgr->CreateObject<Player>(m_pBulletMgr.get(), m_pPlayerMenu.get());
 
 	passableFloor = m_pGameObjectMgr->CreateObject<PassableFloor>();
 	passableFloor->SetPosition(Vector3(400, 300, 0));
@@ -41,11 +45,6 @@ void SceneInGame::Init()
 	m_pStage = std::make_unique<Stage>();
 
 	m_pStage->BuildStage(1, m_pGameObjectMgr.get());
-
-	playerMenu = new PlayerUIMenu();
-
-	playerMenu->Init();
-	playerMenu->Open();
 
 	m_pBulletMgr->Init(m_pGameObjectMgr.get());
 
@@ -66,10 +65,18 @@ void SceneInGame::Draw()
 {
 
 	m_pGameObjectMgr->Draw();
-	playerMenu->Draw();
 	m_pStage->Draw();
+
+	m_pPlayerMenu->Draw();
+
 }
 
 void SceneInGame::End()
 {
+
+	m_pGameObjectMgr->End();
+	m_pStage->End();
+
+	m_pPlayerMenu->End();
+
 }

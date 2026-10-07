@@ -1,6 +1,8 @@
 #pragma once
 #include"../GameObject/Character/Enemy/Boss1/Boss1StateBase.h"
 
+#include<vector>
+
 /// <summary>
 /// 瞬間移動の攻撃
 /// </summary>
@@ -55,7 +57,11 @@ private:
 	/// </summary>
 	Vector3 m_teleportPos;
 
-
+	/// <summary>
+	/// チャージの経過時間
+	/// </summary>
 	float m_chargeElapsedSec;
+
+	std::vector<int>m_moveEffect;
 
 };

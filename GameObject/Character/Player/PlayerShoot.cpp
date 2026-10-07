@@ -12,6 +12,7 @@ namespace {
 	constexpr BulletData BULLET_DATA{
 		100,	//ダメージ
 		200,	//速度
+		10,		//弾の半径
 		Character::Type::Player	//使用者
 	};
 

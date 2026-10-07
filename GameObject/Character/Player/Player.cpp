@@ -5,8 +5,9 @@
 #include<DxLib.h>
 #include<string>
 #include<cassert>
-#include"../Utility/Input.h"
 #include"../GameObject/Character/Player/PlayerShoot.h"
+#include"../UI/Menu/PlayerUIMenu.h"
+#include"../Utility/Input.h"
 
 namespace {
 	//待機アニメーションのファイルパス
@@ -31,11 +32,18 @@ namespace {
 	//無敵時間
 	constexpr float INVINCIBLE_TIME_SEC = 1.0f;
 
+	//通常時の表示サイズ
+	constexpr float DEFAULT_DRAW_SCALE = 1.5f;
+	//死亡時の表示サイズ
+	constexpr float DEATHANIM_DRAW_SCALE = 10.0f;
+
 }
 
-Player::Player(BulletManager* pBullletManager) :
+Player::Player(BulletManager* pBullletManager, PlayerUIMenu* pPlayerUIMenu) :
 	m_pShoot(std::make_unique<PlayerShoot>(pBullletManager)),
-	m_remainingInvincibleSec(0.0f)
+	m_remainingInvincibleSec(0.0f),
+	m_drawScale(DEFAULT_DRAW_SCALE),
+	m_pUIMenu(pPlayerUIMenu)
 {
 }
 
@@ -53,6 +61,11 @@ void Player::Init()
 	m_collisionTag = CollisionTag::Player;
 	//HPの設定
 	m_hp = MAX_HP;
+	//UIの表示
+	m_pUIMenu->Open();
+	//HPの設定
+	m_pUIMenu->SetMaxHP(MAX_HP);
+	m_pUIMenu->SetHP(m_hp);
 
 	m_transform.position = Vector3(200, 200, 0);
 
@@ -86,7 +99,7 @@ void Player::Update(float deltaTime)
 void Player::Draw()
 {
 
-	m_animController->Draw(1, 0.0f, m_direction);
+	m_animController->Draw(m_drawScale, 0.0f, m_direction);
 
 	m_pShoot->Draw(this);
 
@@ -141,12 +154,16 @@ void Player::Damage(int damage)
 
 	//HPを減らす
 	m_hp -= damage;
+	//UIの更新
+	m_pUIMenu->SetHP(m_hp);
 
 	if (m_hp < 0) {
 		m_hp = 0;
+		m_pUIMenu->SetHP(m_hp);
 		m_animController->StopAnimation();
 		PlayAction(Animation::PlayerAction::Dead);
 		m_isDead = true;
+		m_drawScale = DEATHANIM_DRAW_SCALE;
 	}
 	
 }

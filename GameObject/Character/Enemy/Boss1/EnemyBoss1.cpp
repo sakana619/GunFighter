@@ -14,6 +14,9 @@ namespace {
 	const char* const MOVE_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Move.png";
 	const char* const TAKEHIT_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\TakeHit.png";
 
+	//当たった時に与えるダメージ
+	constexpr int ON_HIT_DAMAGE = 10;
+
 }
 
 EnemyBoss1::EnemyBoss1(Player* pPlayer, BulletManager* pBulletMgr) :
@@ -31,7 +34,7 @@ void EnemyBoss1::Init()
 	//初期化
 	m_stateMachine->Init();
 	//ステートの設定
-	m_stateMachine->ChangeState(Boss1State::TeleportAttack);
+	m_stateMachine->ChangeState(Boss1State::Shoot);
 
 	//コリジョンの追加
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(100, 100, 0)), CollisionType::Body);
@@ -59,11 +62,12 @@ void EnemyBoss1::Draw()
 
 void EnemyBoss1::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
 {
-
-	if (other->GetCollisionTag() == CollisionTag::Player) {
-		other->Damage(10);
+	//相手がプレイヤーで、死亡状態でないなら
+	if (other->GetCollisionTag() == CollisionTag::Player && !m_isDead) {
+		//プレイヤーにダメージを与える
+		other->Damage(ON_HIT_DAMAGE);
 	}
-
+	//各ステート毎の衝突判定を処理
 	m_stateMachine->ResolveCollision(other, result, myData, otherData);
 
 }
@@ -73,8 +77,12 @@ void EnemyBoss1::Damage(int damage)
 	m_hp -= damage;
 
 	if (m_hp < 0) {
+		//アニメーションのストップ
 		m_animController->StopAnimation();
+		//死亡アニメーションの再生
 		m_stateMachine->ChangeState(Boss1State::Death);
+		//死亡フラグをtrue
+		m_isDead = true;
 	}
 
 }

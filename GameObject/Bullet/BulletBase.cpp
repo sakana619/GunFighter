@@ -17,6 +17,7 @@ namespace {
 }
 
 BulletBase::BulletBase() :
+	m_isHit(false),
 	m_data(),
 	m_graphHandle(),
 	m_animController(nullptr),
@@ -76,8 +77,10 @@ void BulletBase::Update(float deltaTime)
 
 void BulletBase::Draw()
 {
+	//ヒットの場合真っ直ぐ表示する、そうでないなら角度を合わせる
+	float angle = IsPlayingHitAnim() ? 0.0f : m_moveAngleRad;
 
-	m_animController->Draw(10.0f, m_moveAngleRad);
+	m_animController->Draw(3.0f, angle);
 
 	for (const auto& collision : m_collisions) {
 		collision.shape->DrawCollisionShape();
@@ -97,9 +100,13 @@ void BulletBase::ResolveCollision(GameObject* other, const Collision::Result res
 	bool isDifferent = otherCharacterType != m_data.owner && otherCharacterType != Character::Type::Invalid;
 
 	//自身と違うタイプ、ヒット状態か判定
-	if (isDifferent && !IsPlayingHitAnim()) {
+	if (isDifferent && !m_isHit) {
+		//相手にダメージを与える
 		other->Damage(m_data.damage);
+		//アニメーションの再生
 		m_animController->PlayAnimation(HIT_ANIMATION_ID);
+		//ヒット状態に設定
+		m_isHit = true;
 	}
 
 }
@@ -111,6 +118,7 @@ void BulletBase::Shoot(const BulletData& bulletData, const Vector3& spawnPos, fl
 	m_data = bulletData;
 	m_transform.position = spawnPos;
 	m_moveAngleRad = moveAngleRad;
+	SetCollisionSize();
 	//画像の読み込み
 	m_graphHandle = BulletResourceManager::GetInstance().GetGraphHandle(m_data.owner);
 	m_animController->SetModelHandle(m_graphHandle);
@@ -119,6 +127,17 @@ void BulletBase::Shoot(const BulletData& bulletData, const Vector3& spawnPos, fl
 	m_isActive = true;
 	//タイマーのリセット
 	m_elapsedTimeSec = 0.0f;
+	//ヒット状態をリセット
+	m_isHit = false;
+
+}
+
+void BulletBase::SetCollisionSize()
+{
+
+	for (auto& collision : m_collisions) {
+		collision.shape->SetSize(m_data.radius);
+	}
 
 }
 

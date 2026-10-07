@@ -40,6 +40,8 @@ public:
 
 private:
 
+	void SetCollisionSize();
+
 	/// <summary>
 	/// ヒットアニメーションの再生中か判定
 	/// </summary>
@@ -47,6 +49,11 @@ private:
 	bool IsPlayingHitAnim()const;
 
 private:
+
+	/// <summary>
+	/// 
+	/// </summary>
+	bool m_isHit;
 
 	/// <summary>
 	/// 弾のデータ

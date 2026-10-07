@@ -4,17 +4,9 @@
 #include<DxLib.h>
 #include"../Utility/MyMath.h"
 
-UIGauge::UIGauge():
-	m_maxValue(0.0f),
-	m_currentValue(0.0f),
-	m_rate(0.0f),
-	m_sizeX(0.0f),
-	m_sizeY(0.0f)
-{
-}
-
-UIGauge::UIGauge(int graphHandle):
-	UIImage(graphHandle),
+UIGauge::UIGauge(int gaugeGraphHandle, int bgGraphHandle):
+	UIImage(gaugeGraphHandle),
+	m_bgGraphHandle(bgGraphHandle),
 	m_maxValue(0.0f),
 	m_currentValue(0.0f),
 	m_rate(0.0f),
@@ -37,6 +29,8 @@ void UIGauge::Draw()
 	float gaugeLeftMost = m_position.x - m_sizeX;
 	//ÉQÅ[ÉWÇÃÉTÉCÉY
 	float gaugeWidth = m_sizeX * 2;
+	//îwåiÇÃï`âÊ
+	DrawExtendGraph(gaugeLeftMost, m_position.y - m_sizeY, m_position.x + m_sizeX, m_position.y + m_sizeY, m_bgGraphHandle, TRUE);
 	//ÉQÅ[ÉWÇÃï\é¶
 	DrawExtendGraph(gaugeLeftMost, m_position.y - m_sizeY, gaugeLeftMost + (gaugeWidth * m_rate), m_position.y + m_sizeY, m_handle, TRUE);
 }

@@ -3,13 +3,14 @@
 
 class BulletManager;
 class PlayerShoot;
+class PlayerUIMenu;
 
 class Player :public CharacterBase
 {
 
 public:
 
-	Player(BulletManager* pBullletManager);
+	Player(BulletManager* pBullletManager, PlayerUIMenu* pPlayerUIMenu);
 	~Player()override;
 
 	void Init()override;
@@ -46,13 +47,28 @@ public:
 
 private:
 
-
 	void InitAnimation();
 
 private:
 
+	/// <summary>
+	/// 射撃管理クラス
+	/// </summary>
 	std::unique_ptr<PlayerShoot>m_pShoot;
 
+	/// <summary>
+	/// 残り無敵時間
+	/// </summary>
 	float m_remainingInvincibleSec;
+
+	/// <summary>
+	/// 表示サイズ
+	/// </summary>
+	float m_drawScale;
+
+	/// <summary>
+	/// プレイヤーのメニュー
+	/// </summary>
+	PlayerUIMenu* m_pUIMenu;
 
 };

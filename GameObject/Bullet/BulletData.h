@@ -17,6 +17,11 @@ struct BulletData
 	float speed;
 
 	/// <summary>
+	/// ’e‚Ì”¼Œa
+	/// </summary>
+	float radius;
+
+	/// <summary>
 	/// Žg—pŽÒ
 	/// </summary>
 	Character::Type owner;

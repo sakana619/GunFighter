@@ -4,6 +4,7 @@
 #include"../GameObject/Character/Enemy/Boss1/Boss1StateMachine.h"
 
 #include<DxLib.h>
+#include"../GameObject/Bullet/BulletData.h"
 #include"../GameObject/Character/Player/Player.h"
 #include"../Utility/Vector3.h"
 

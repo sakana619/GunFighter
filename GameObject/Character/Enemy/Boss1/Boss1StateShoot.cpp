@@ -20,6 +20,7 @@ namespace {
 	constexpr BulletData BULLET_DATA{
 		10,		//ダメージ
 		200,	//速度
+		30,		//弾の半径
 		Character::Type::Enemy	//使用者
 	};
 
@@ -27,16 +28,14 @@ namespace {
 	constexpr float  MOVE_SPEED = 100.0f;
 
 	//移動地点の数
-	constexpr int MOVEMENT_POINT_COUNT = 7;
+	constexpr int MOVEMENT_POINT_COUNT = 5;
 	//移動地点の配列
 	constexpr Vector3 MOVEMENT_POINTS[MOVEMENT_POINT_COUNT]{
 		Vector3(100,100,0),
 		Vector3(800,600,0),
-		Vector3(300,200,0),
-		Vector3(700,500,0),
-		Vector3(500,200,0),
-		Vector3(300,500,0),
-		Vector3(400,200,0)
+		Vector3(400,300,0),
+		Vector3(800,100,0),
+		Vector3(100,500,0),
 	};
 
 }
