@@ -24,6 +24,8 @@ Boss1StateTeleportAttack::Boss1StateTeleportAttack(EnemyBoss1& owner, Boss1State
 void Boss1StateTeleportAttack::Update(float deltaTime)
 {
 
+	m_elapsedTimeSec += deltaTime;
+
 	switch (m_state)
 	{
 	case Boss1StateTeleportAttack::State::Charge:

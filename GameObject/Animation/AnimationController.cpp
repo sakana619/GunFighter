@@ -92,6 +92,22 @@ void AnimationController::Draw(float scale, float angleRad, bool isReverseX)
 
 }
 
+void AnimationController::StopAnimation()
+{
+	//再生時間をリセット
+	m_motionCounter = 0;
+	m_motionFrame = 0;
+	//再生を終了
+	m_isPlaying = false;
+
+}
+
+int AnimationController::GetPlayingAnimIndex() const
+{
+	//再生中なら再生中の番号、再生していなかったら不正値
+	return m_isPlaying ? m_currentData.index : -1;
+}
+
 void AnimationController::PlayAfterEndPlayAnimation(int animationIndex)
 {
 

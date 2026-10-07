@@ -22,6 +22,11 @@ public:
 	void Draw(float scale, float angleRad, bool isReverseX = false);
 
 	/// <summary>
+	/// アニメーションの再生を終了
+	/// </summary>
+	void StopAnimation();
+
+	/// <summary>
 	/// アニメーションの再生をしているか取得
 	/// </summary>
 	/// <returns></returns>
@@ -33,7 +38,11 @@ public:
 	/// <returns></returns>
 	bool GetIsForcePlay()const { return m_currentData.isForcePlay; }
 
-	int GetPlayingAnimIndex()const { return m_currentData.index; }
+	/// <summary>
+	/// 再生中のアニメーション番号取得
+	/// </summary>
+	/// <returns></returns>
+	int GetPlayingAnimIndex()const;
 
 	/// <summary>
 	/// 再生中のフレームを取得
@@ -46,6 +55,12 @@ public:
 	/// </summary>
 	/// <param name="modelHandle"></param>
 	void SetModelHandle(std::vector<std::vector<int>>modelHandle) { m_modelHandle = modelHandle; }
+
+	/// <summary>
+	/// アニメーションのフレームを設定
+	/// </summary>
+	/// <param name="motionFrame"></param>
+	void SetMotionFrame(int motionFrame) { m_motionFrame = motionFrame; }
 
 private:
 

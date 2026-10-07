@@ -59,12 +59,24 @@ void EnemyBoss1::Draw()
 
 void EnemyBoss1::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
 {
+
+	if (other->GetCollisionTag() == CollisionTag::Player) {
+		other->Damage(10);
+	}
+
 	m_stateMachine->ResolveCollision(other, result, myData, otherData);
+
 }
 
 void EnemyBoss1::Damage(int damage) 
 {
 	m_hp -= damage;
+
+	if (m_hp < 0) {
+		m_animController->StopAnimation();
+		m_stateMachine->ChangeState(Boss1State::Death);
+	}
+
 }
 
 void EnemyBoss1::PlayAnimation(Animation::Boss1Animation playAnim)

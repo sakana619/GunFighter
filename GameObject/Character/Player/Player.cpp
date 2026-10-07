@@ -46,7 +46,7 @@ Player::~Player()
 void Player::Init()
 {
 	//コリジョンの追加
-	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(100, 100, 0)), CollisionType::Body);
+	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(50, 50, 0)), CollisionType::Body);
 	//アニメーションの読み込み
 	InitAnimation();
 	//タグの設定
@@ -144,6 +144,7 @@ void Player::Damage(int damage)
 
 	if (m_hp < 0) {
 		m_hp = 0;
+		m_animController->StopAnimation();
 		PlayAction(Animation::PlayerAction::Dead);
 		m_isDead = true;
 	}
