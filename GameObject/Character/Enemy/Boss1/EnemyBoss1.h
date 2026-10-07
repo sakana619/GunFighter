@@ -63,12 +63,6 @@ public:
 	/// <returns></returns>
 	int GetPlayAnimIndex()const { return m_animController->GetPlayingAnimIndex(); }
 
-	/// <summary>
-	/// Šp“xw’è‚Å•ûŒü‚ğİ’è
-	/// </summary>
-	/// <param name="angleRad"></param>
-	void SetDirectionFromAngle(float angleRad);
-
 private:
 
 	void InitAnimation();

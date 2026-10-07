@@ -34,7 +34,7 @@ void EnemyBoss1::Init()
 	//初期化
 	m_stateMachine->Init();
 	//ステートの設定
-	m_stateMachine->ChangeState(Boss1State::Shoot);
+	m_stateMachine->ChangeState(Boss1State::TeleportAttack);
 
 	//コリジョンの追加
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(100, 100, 0)), CollisionType::Body);
@@ -95,11 +95,6 @@ void EnemyBoss1::PlayAnimation(Animation::Boss1Animation playAnim)
 void EnemyBoss1::Shoot(const BulletData& bulletData, const Vector3& spawnPos, float moveAngleRad)
 {
 	m_pBulletMgr->Shoot(bulletData, spawnPos, moveAngleRad);
-}
-
-void EnemyBoss1::SetDirectionFromAngle(float angleRad)
-{
-	m_direction = MyMath::Abs(angleRad) > DX_PI_F / 2 ? Direction::Left : Direction::Right;
 }
 
 void EnemyBoss1::InitAnimation()

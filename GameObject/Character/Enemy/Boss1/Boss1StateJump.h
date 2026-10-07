@@ -81,6 +81,11 @@ private:
 	float m_attackWaitTimer;
 
 	/// <summary>
+	/// 攻撃した回数
+	/// </summary>
+	int m_attackedCount;
+
+	/// <summary>
 	/// ワープエフェクト
 	/// </summary>
 	int m_warpEffectHandle;

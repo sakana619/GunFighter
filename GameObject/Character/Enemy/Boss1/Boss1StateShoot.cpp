@@ -12,7 +12,7 @@
 
 namespace {
 	//次の行動までの時間
-	constexpr float CHANGE_NEXTSTATE_TIME = 15.0f;
+	constexpr float CHANGE_NEXTSTATE_TIME = 10.0f;
 	//射撃間隔
 	constexpr float SHOOT_INTERVAL_SEC = 1.4f;
 
@@ -32,9 +32,9 @@ namespace {
 	//移動地点の配列
 	constexpr Vector3 MOVEMENT_POINTS[MOVEMENT_POINT_COUNT]{
 		Vector3(100,100,0),
-		Vector3(800,600,0),
+		Vector3(700,500,0),
 		Vector3(400,300,0),
-		Vector3(800,100,0),
+		Vector3(700,100,0),
 		Vector3(100,500,0),
 	};
 
@@ -60,19 +60,8 @@ void Boss1StateShoot::Update(float deltaTime)
 	UpdateMove(deltaTime, ownerPos);
 	UpdateShoot(deltaTime, ownerPos);
 
-	//攻撃アニメーションの再生中か判定
-	bool isPlayShootAnim = m_owner.GetPlayAnimIndex() == static_cast<int>(Animation::Boss1Animation::Shoot);
-
-	float targetAngle = 0.0f;
-
-	if (isPlayShootAnim) {
-		//プレイヤーの座標に合わせる
-		targetAngle = MyMath::ToTargetAngleRad(ownerPos, m_owner.GetPlayer()->GetPosition());
-	}
-	else {
-		//次の地点の座標に合わせる
-		targetAngle = MyMath::ToTargetAngleRad(ownerPos, MOVEMENT_POINTS[m_nextMovePointIndex]);
-	}
+	//角度の計算
+	float targetAngle = MyMath::ToTargetAngleRad(ownerPos, m_owner.GetPlayer()->GetPosition());
 	//方向の指定
 	m_owner.SetDirectionFromAngle(targetAngle);
 
@@ -121,7 +110,7 @@ void Boss1StateShoot::UpdateMove(float deltaTime, const Vector3& ownerPos)
 		//ステート変更の時間になっているかチェック
 		if (m_elapsedTimeSec > CHANGE_NEXTSTATE_TIME) {
 			//ステートを変更
-			//m_stateMachine.ChangeState();
+			m_stateMachine.ChangeRandomAttackState();
 
 		}
 

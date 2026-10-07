@@ -10,7 +10,9 @@
 
 namespace {
 	//チャージにかかる時間
-	constexpr float CHARGE_COMPLETE_TIME = 1.0f;
+	constexpr float CHARGE_COMPLETE_TIME = 1.2f;
+	//行動変更までの時間
+	constexpr float CHANGE_NEXTSTATE_TIME = 15.0f;
 
 }
 
@@ -18,7 +20,8 @@ Boss1StateTeleportAttack::Boss1StateTeleportAttack(EnemyBoss1& owner, Boss1State
 	Boss1StateBase(owner, stateMachine),
 	m_state(State::Charge),
 	m_teleportPos(Vector3::Zero),
-	m_chargeElapsedSec(0.0f)
+	m_chargeElapsedSec(0.0f),
+	m_moveEffect()
 {
 }
 
@@ -32,8 +35,6 @@ void Boss1StateTeleportAttack::Update(float deltaTime)
 	case Boss1StateTeleportAttack::State::Charge:
 		//経過時間を加算
 		m_chargeElapsedSec += deltaTime;
-		//行き先
-		DrawCircle(m_teleportPos.x, m_teleportPos.y, 5, 0x0000ff, TRUE);
 		//行動時間になっていなければ処理しない
 		if (m_chargeElapsedSec < CHARGE_COMPLETE_TIME)return;
 		//行動の変更
@@ -43,6 +44,13 @@ void Boss1StateTeleportAttack::Update(float deltaTime)
 	case Boss1StateTeleportAttack::State::Attack:
 		//瞬間移動
 		m_owner.SetPosition(m_teleportPos);
+
+		//ステート変更時間のチェック
+		if (m_elapsedTimeSec > CHANGE_NEXTSTATE_TIME) {
+			//ランダムのステートに変更
+			m_stateMachine.ChangeRandomAttackState();
+		}
+
 		//行動の変更
 		ChangeStateCharge();
 
@@ -53,6 +61,8 @@ void Boss1StateTeleportAttack::Update(float deltaTime)
 
 void Boss1StateTeleportAttack::OnDraw()
 {
+	//行き先
+	DrawCircle(m_teleportPos.x, m_teleportPos.y, 5, 0x0000ff, TRUE);
 }
 
 void Boss1StateTeleportAttack::ResolveCollision(GameObject* other, const Collision::Result result, const GameObject::CollisionData& myData, const GameObject::CollisionData& otherData)

@@ -35,6 +35,11 @@ public:
 	/// <param name="nextState"></param>
 	void ChangeState(Boss1State nextState);
 
+	/// <summary>
+	/// 
+	/// </summary>
+	void ChangeRandomAttackState();
+
 private:
 
 	/// <summary>

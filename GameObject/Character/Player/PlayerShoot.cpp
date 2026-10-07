@@ -27,9 +27,6 @@ PlayerShoot::PlayerShoot(BulletManager* pBulletMgr) :
 
 void PlayerShoot::Update(float deltaTime, Player* pPlayer)
 {
-
-
-
 	int mouseX, mouseY;
 	//マウスの座標を取得
 	GetMousePoint(&mouseX, &mouseY);
@@ -49,6 +46,7 @@ void PlayerShoot::Update(float deltaTime, Player* pPlayer)
 			m_shootTimerSec = 0;
 			m_pBulletManager->Shoot(BULLET_DATA, playerPos, toTargetAngleRad);
 			pPlayer->PlayAction(Animation::PlayerAction::Shoot);
+			pPlayer->SetDirectionFromAngle(toTargetAngleRad);
 		}
 	}
 

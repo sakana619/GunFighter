@@ -26,7 +26,7 @@ namespace {
 	//移動速度
 	constexpr float MOVE_SPEED = 100.0f;
 	//重力
-	constexpr float GRAVITY = 13.0f;
+	constexpr float GRAVITY = 45.0f;
 	//ジャンプ力
 	constexpr float JUMP_POWER = -20.0f;
 	//無敵時間
@@ -151,7 +151,7 @@ void Player::Damage(int damage)
 	if (m_remainingInvincibleSec > 0)return;
 	//無敵時間を適応
 	m_remainingInvincibleSec = INVINCIBLE_TIME_SEC;
-
+	return;
 	//HPを減らす
 	m_hp -= damage;
 	//UIの更新

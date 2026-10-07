@@ -3,6 +3,7 @@
 #include<array>
 #include<memory>
 
+#include<DxLib.h>
 #include"../GameObject/Character/Enemy/Boss1/EnemyBoss1.h"
 #include"../GameObject/Character/Enemy/Boss1/Boss1StateBase.h"
 #include"../GameObject/Character/Enemy/Boss1/Boss1StateShoot.h"
@@ -67,5 +68,29 @@ void Boss1StateMachine::ChangeState(Boss1State nextState)
 	m_currentState = m_stateList[static_cast<int>(nextState)].get();
 	//開始時の処理を実行
 	m_currentState->Setup();
+
+}
+
+void Boss1StateMachine::ChangeRandomAttackState()
+{
+	//現在のステートID
+	int currentStateIndex = static_cast<int>(m_currentState->GetState());
+
+	while (true) {
+		//新しいステートを取得
+		int newStateIndex = GetRand(static_cast<int>(Boss1State::Max) - 1);
+		//同じステートなら処理しない
+		if (newStateIndex == currentStateIndex)continue;
+		//Boss1Stateにキャスト
+		Boss1State newState = static_cast<Boss1State>(newStateIndex);
+		//攻撃のステートならtrue
+		bool isAttackState = newState != Boss1State::Death && newState != Boss1State::Max;
+		//攻撃ステートでなければ処理しない
+		if (!isAttackState)continue;
+		//ステートの変更
+		ChangeState(newState);
+		//処理を終了
+		break;
+	}
 
 }

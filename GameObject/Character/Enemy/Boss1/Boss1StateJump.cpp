@@ -21,6 +21,8 @@ namespace {
 	constexpr Vector3 ATTACK_MOVE_DIRECTION{ 0.0f,1.0f,0.0f };
 	//攻撃の移動速度
 	constexpr float ATTACK_MOVE_SPEED = 500.0f;
+	//攻撃回数
+	constexpr int ATTACK_COUNT = 4;
 
 	//ワープの画像のファイルパス
 	const char* const WARP_EFFECT_FILE_PATH = ".\\Resource\\Enemy\\Effect\\Free RPG Icons Pack_Debuff_9.png";
@@ -36,6 +38,7 @@ Boss1StateJump::Boss1StateJump(EnemyBoss1& owner, Boss1StateMachine& stateMachin
 	Boss1StateBase(owner, stateMachine),
 	m_state(State::Aim),
 	m_attackWaitTimer(0.0f),
+	m_attackedCount(0),
 	m_warpEffectHandle(LoadGraph(WARP_EFFECT_FILE_PATH)),
 	m_enterWarpPos(Vector3::Zero),
 	m_exitWarpPos(Vector3::Zero),
@@ -111,7 +114,10 @@ void Boss1StateJump::UpdateAimForPlayer(float deltaTime, const Vector3& ownerPos
 	distance.y = 0;
 	//距離の差がほぼなければ
 	if (distance.GetSqLength() < MyMath::DISTANCE_NEARY_ZERO_SQ) {
+		//状態の変化
 		m_state = State::Attack;
+		//攻撃回数を加算
+		m_attackedCount++;
 		return;
 	}
 	//目的の座標
@@ -142,6 +148,11 @@ void Boss1StateJump::UpdateAttack(float deltaTime, const Vector3& ownerPos, cons
 
 void Boss1StateJump::ChangeStateAim()
 {
+	//攻撃した回数が攻撃回数より多くなったら
+	if (m_attackedCount > ATTACK_COUNT) {
+		m_stateMachine.ChangeRandomAttackState();
+	}
+
 	//使用者の座標
 	const Vector3& ownerPos = m_owner.GetPosition();
 	//ワープ先の座標

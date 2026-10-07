@@ -45,6 +45,12 @@ public:
 
 	bool IsDead()const { return m_isDead; }
 
+	/// <summary>
+	/// Šp“xw’è‚Å•ûŒü‚ğİ’è
+	/// </summary>
+	/// <param name="angleRad"></param>
+	void SetDirectionFromAngle(float angleRad);
+
 protected:
 
 	/// <summary>

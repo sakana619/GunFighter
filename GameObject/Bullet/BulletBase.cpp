@@ -57,6 +57,8 @@ void BulletBase::Update(float deltaTime)
 
 	m_animController->Update(deltaTime);
 
+	if (m_isHit)return;
+
 	float speed = m_data.speed * deltaTime;
 
 	m_transform.position.x += cosf(m_moveAngleRad) * speed;

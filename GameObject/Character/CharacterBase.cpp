@@ -16,3 +16,8 @@ CharacterBase::CharacterBase() :
 void CharacterBase::End()
 {
 }
+
+void CharacterBase::SetDirectionFromAngle(float angleRad)
+{
+	m_direction = MyMath::Abs(angleRad) > DX_PI_F / 2 ? Direction::Left : Direction::Right;
+}
