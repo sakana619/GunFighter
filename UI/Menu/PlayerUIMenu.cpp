@@ -13,10 +13,14 @@ namespace {
 	//背景の画像のファイルパス
 	const char* const BG_GAUGE_FILE_PATH = ".\\Resource\\UI\\buttonLong_grey_pressed.png";
 
+	//カーソルの画像のファイルパス
+	const char* const CURSOR_FILE_PATH = ".\\Resource\\UI\\crosshair.png";
+
 }
 
 PlayerUIMenu::PlayerUIMenu():
-	m_pHPGauge(nullptr)
+	m_pHPGauge(nullptr),
+	m_pTargetCursor(nullptr)
 {
 }
 
@@ -24,11 +28,14 @@ void PlayerUIMenu::Init()
 {
 	//HPゲージを追加
 	m_pHPGauge = AddUI<UIGauge>(LoadGraph(HP_GAUGE_FILE_PATH), LoadGraph(BG_GAUGE_FILE_PATH));
-
+	//HPゲージのサイズ調整
 	m_pHPGauge->SetScaleX(HP_GAUGE_SCALE_X);
 	m_pHPGauge->SetScaleY(HP_GAUGE_SCALE_Y);
-
+	//HPゲージの座標を設定
 	m_pHPGauge->SetPosition(HP_GAUGE_POS);
+
+	//
+	m_pTargetCursor = AddUI<UIImage>(LoadGraph(CURSOR_FILE_PATH));
 
 }
 
@@ -40,4 +47,9 @@ void PlayerUIMenu::SetHP(int hp)
 void PlayerUIMenu::SetMaxHP(int maxHp)
 {
 	m_pHPGauge->SetMaxValue(maxHp);
+}
+
+void PlayerUIMenu::SetCursorPos(const Vector3& posistion)
+{
+	m_pTargetCursor->SetPosition(posistion);
 }

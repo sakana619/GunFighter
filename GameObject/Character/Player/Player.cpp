@@ -40,7 +40,7 @@ namespace {
 }
 
 Player::Player(BulletManager* pBullletManager, PlayerUIMenu* pPlayerUIMenu) :
-	m_pShoot(std::make_unique<PlayerShoot>(pBullletManager)),
+	m_pShoot(std::make_unique<PlayerShoot>(pBullletManager,pPlayerUIMenu)),
 	m_remainingInvincibleSec(0.0f),
 	m_drawScale(DEFAULT_DRAW_SCALE),
 	m_pUIMenu(pPlayerUIMenu)
@@ -100,8 +100,6 @@ void Player::Draw()
 {
 
 	m_animController->Draw(m_drawScale, 0.0f, m_direction);
-
-	m_pShoot->Draw(this);
 
 	for (auto& collision : m_collisions) {
 		collision.shape->DrawCollisionShape();

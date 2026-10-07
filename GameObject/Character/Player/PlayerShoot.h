@@ -4,6 +4,7 @@
 
 class Player;
 class BulletManager;
+class PlayerUIMenu;
 
 /// <summary>
 /// プレイヤーの射撃を管理するクラス
@@ -13,7 +14,7 @@ class PlayerShoot
 
 public:
 
-	PlayerShoot(BulletManager* pBulletMgr);
+	PlayerShoot(BulletManager* pBullletManager, PlayerUIMenu* pPlayerUIMenu);
 	~PlayerShoot() = default;
 
 	/// <summary>
@@ -23,12 +24,6 @@ public:
 	/// <param name="pPlayer"></param>
 	void Update(float deltaTime, Player* pPlayer);
 
-	/// <summary>
-	/// 描画を行う
-	/// </summary>
-	/// <param name="pPlayer"></param>
-	void Draw(Player* pPlayer);
-
 private:
 
 	/// <summary>
@@ -37,13 +32,13 @@ private:
 	BulletManager* m_pBulletManager;
 
 	/// <summary>
+	/// カーソルの表示で使用する
+	/// </summary>
+	PlayerUIMenu* m_pUIMenu;
+
+	/// <summary>
 	/// 射撃間隔
 	/// </summary>
 	float m_shootTimerSec;
-
-	/// <summary>
-	/// 射撃の目標の座標
-	/// </summary>
-	Vector3 m_targetPoint;
 
 };

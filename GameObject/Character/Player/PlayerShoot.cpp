@@ -3,6 +3,7 @@
 #include"../GameObject/Bullet/BulletManager.h"
 
 #include"../GameObject/Bullet/BulletData.h"
+#include"../UI/Menu/PlayerUIMenu.h"
 
 namespace {
 
@@ -18,10 +19,10 @@ namespace {
 
 }
 
-PlayerShoot::PlayerShoot(BulletManager* pBulletMgr) :
+PlayerShoot::PlayerShoot(BulletManager* pBulletMgr, PlayerUIMenu* pPlayerUIMenu) :
 	m_pBulletManager(pBulletMgr),
-	m_shootTimerSec(0.0f),
-	m_targetPoint(Vector3::Zero)
+	m_pUIMenu(pPlayerUIMenu),
+	m_shootTimerSec(0.0f)
 {
 }
 
@@ -31,8 +32,7 @@ void PlayerShoot::Update(float deltaTime, Player* pPlayer)
 	//マウスの座標を取得
 	GetMousePoint(&mouseX, &mouseY);
 
-	m_targetPoint.x = mouseX;
-	m_targetPoint.y = mouseY;
+	m_pUIMenu->SetCursorPos(Vector3(mouseX, mouseY, 0.0f));
 
 	const Vector3& playerPos = pPlayer->GetPosition();
 
@@ -49,12 +49,5 @@ void PlayerShoot::Update(float deltaTime, Player* pPlayer)
 			pPlayer->SetDirectionFromAngle(toTargetAngleRad);
 		}
 	}
-
-}
-
-void PlayerShoot::Draw(Player* pPlayer)
-{
-
-	DrawCircle(m_targetPoint.x, m_targetPoint.y, 10, 0xff0000, TRUE);
 
 }

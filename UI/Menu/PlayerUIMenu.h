@@ -1,7 +1,10 @@
 #pragma once
 #include"../UI/Menu/UIMenu.h"
 
+class UIImage;
 class UIGauge;
+
+struct Vector3;
 
 /// <summary>
 /// プレイヤーのUIメニュー
@@ -28,11 +31,22 @@ public:
 	/// <param name="maxHp"></param>
 	void SetMaxHP(int maxHp);
 
+	/// <summary>
+	/// カーソルの位置を設定
+	/// </summary>
+	/// <param name="posistion"></param>
+	void SetCursorPos(const Vector3& posistion);
+
 private:
 
 	/// <summary>
 	/// プレイヤーのHPゲージ
 	/// </summary>
 	UIGauge* m_pHPGauge;
+
+	/// <summary>
+	/// プレイヤーのカーソル
+	/// </summary>
+	UIImage* m_pTargetCursor;
 
 };
