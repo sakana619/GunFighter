@@ -54,6 +54,8 @@ public:
 	/// <returns></returns>
 	virtual Boss1State GetState() = 0;
 
+	void ResetElapsedTime() { m_elapsedTimeSec = 0.0f; }
+
 protected:
 
 	/// <summary>

@@ -11,7 +11,7 @@ namespace {
 	constexpr float SHOOT_INTERVAL_SEC = 1.0f;
 	//弾のデータ
 	constexpr BulletData BULLET_DATA{
-		100,	//ダメージ
+		10,		//ダメージ
 		200,	//速度
 		10,		//弾の半径
 		Character::Type::Player	//使用者

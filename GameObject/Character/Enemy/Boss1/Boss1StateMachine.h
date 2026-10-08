@@ -36,7 +36,7 @@ public:
 	void ChangeState(Boss1State nextState);
 
 	/// <summary>
-	/// 
+	/// ランダムで攻撃ステートに変更 (現在のステートは含まれない)
 	/// </summary>
 	void ChangeRandomAttackState();
 

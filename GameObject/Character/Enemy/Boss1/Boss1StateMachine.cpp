@@ -64,6 +64,8 @@ void Boss1StateMachine::ChangeState(Boss1State nextState)
 	if (m_currentState->GetState() == nextState)return;
 	//終了時の処理を実行
 	m_currentState->Teardown();
+	//タイマーのリセット
+	m_currentState->ResetElapsedTime();
 	//ステートの変更
 	m_currentState = m_stateList[static_cast<int>(nextState)].get();
 	//開始時の処理を実行

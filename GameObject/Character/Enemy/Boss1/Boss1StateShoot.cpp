@@ -79,8 +79,6 @@ void Boss1StateShoot::Setup()
 
 void Boss1StateShoot::Teardown()
 {
-	//タイマーの初期化
-	m_elapsedTimeSec = 0.0f;
 }
 
 void Boss1StateShoot::UpdateMove(float deltaTime, const Vector3& ownerPos)

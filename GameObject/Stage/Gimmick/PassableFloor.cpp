@@ -55,15 +55,15 @@ void PassableFloor::HitToCharacter(CharacterBase* pHitCharacter, const Collision
 {
 
 	if (!pHitCharacter)return;
-
+	//キャラクターのコリジョンの一番高い位置
 	float characterHighestPoint = characterCollisionData.shape->GetCenterPos().y - characterCollisionData.shape->GetHalfSize().y;
-
-	float myCenterHeight = myData.shape->GetCenterPos().y + myData.shape->GetHalfSize().y;
-
+	//自分のコリジョンの中心の高さ
+	float myCenterHeight = myData.shape->GetCenterPos().y;
+	//法線が下方向か判定
 	bool isDownNormal = characterHighestPoint >= myCenterHeight;
 
 	//下方向への入力がなければ処理しない
-	if (!pHitCharacter->GetIsDownwardInput() && isDownNormal)return;
+	if (!pHitCharacter->GetIsDownwardInput() && !isDownNormal)return;
 
 	//自身のコリジョンを無効化
 	for (auto& collision : m_collisions) {

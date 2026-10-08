@@ -2,6 +2,9 @@
 #include"../GameObject/Character/Enemy/Boss1/Boss1StateBase.h"
 
 #include<vector>
+#include<memory>
+
+class AnimationController;
 
 /// <summary>
 /// èuä‘à⁄ìÆÇÃçUåÇ
@@ -41,6 +44,12 @@ public:
 
 private:
 
+	void UpdateCharge(float deltaTime);
+
+	void UpdateAttack(float deltaTime);
+
+	void UpdateAnimation(float deltaTime);
+
 	void ChangeStateCharge();
 
 private:
@@ -63,5 +72,9 @@ private:
 	float m_chargeElapsedSec;
 
 	std::vector<int>m_moveEffect;
+
+	float m_effectMotionCounter;
+
+	int m_effectMotionFrame;
 
 };

@@ -14,6 +14,8 @@ namespace {
 	const char* const MOVE_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Move.png";
 	const char* const TAKEHIT_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\TakeHit.png";
 
+	constexpr int MAX_HP = 200;
+
 	//当たった時に与えるダメージ
 	constexpr int ON_HIT_DAMAGE = 10;
 
@@ -35,6 +37,8 @@ void EnemyBoss1::Init()
 	m_stateMachine->Init();
 	//ステートの設定
 	m_stateMachine->ChangeState(Boss1State::TeleportAttack);
+
+	m_hp = MAX_HP;
 
 	//コリジョンの追加
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(80, 100, 0)), CollisionType::Body);
@@ -76,7 +80,7 @@ void EnemyBoss1::Damage(int damage)
 {
 	m_hp -= damage;
 
-	if (m_hp < 0) {
+	if (m_hp <= 0) {
 		//アニメーションのストップ
 		m_animController->StopAnimation();
 		//死亡アニメーションの再生

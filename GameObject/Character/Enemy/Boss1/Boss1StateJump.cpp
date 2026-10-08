@@ -102,8 +102,6 @@ void Boss1StateJump::Setup()
 
 void Boss1StateJump::Teardown()
 {
-	//タイマーのリセット
-	m_elapsedTimeSec = 0.0f;
 }
 
 void Boss1StateJump::UpdateAimForPlayer(float deltaTime, const Vector3& ownerPos, const Vector3& playerPos)

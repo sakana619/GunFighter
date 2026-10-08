@@ -21,7 +21,7 @@ namespace {
 	//死亡アニメーションのファイルパス
 	const char* const DEAD_ANIMATION_PATH = ".\\Resource\\Player\\Player-dead\\player-dead";
 	//最大体力
-	constexpr int MAX_HP = 15;
+	constexpr int MAX_HP = 100;
 
 	//移動速度
 	constexpr float MOVE_SPEED = 100.0f;
@@ -164,13 +164,13 @@ void Player::Damage(int damage)
 	if (m_remainingInvincibleSec > 0)return;
 	//無敵時間を適応
 	m_remainingInvincibleSec = INVINCIBLE_TIME_SEC;
-	return;
+
 	//HPを減らす
 	m_hp -= damage;
 	//UIの更新
 	m_pUIMenu->SetHP(m_hp);
 
-	if (m_hp < 0) {
+	if (m_hp <= 0) {
 		m_hp = 0;
 		m_pUIMenu->SetHP(m_hp);
 		m_animController->StopAnimation();

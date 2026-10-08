@@ -34,7 +34,7 @@ void PlayerUIMenu::Init()
 	//HPゲージの座標を設定
 	m_pHPGauge->SetPosition(HP_GAUGE_POS);
 
-	//
+	//ターゲットカーソル追加
 	m_pTargetCursor = AddUI<UIImage>(LoadGraph(CURSOR_FILE_PATH));
 
 }
