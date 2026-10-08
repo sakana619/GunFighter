@@ -27,7 +27,7 @@ public:
 
 private:
 
-	void HitToCharacter(CharacterBase* pHitCharacter)override;
+	void HitToCharacter(CharacterBase* pHitCharacter, const CollisionData& characterCollisionData, const CollisionData& myData)override;
 
 	/// <summary>
 	/// 無効コリジョンリストと自身のコリジョンのが当たっているかチェック

@@ -10,7 +10,7 @@ class Player :public CharacterBase
 
 public:
 
-	Player(BulletManager* pBullletManager, PlayerUIMenu* pPlayerUIMenu);
+	Player(BulletManager* pBulletManager, PlayerUIMenu* pPlayerUIMenu);
 	~Player()override;
 
 	void Init()override;
@@ -35,7 +35,7 @@ public:
 
 	Character::Type GetCharacterType()const override { return Character::Type::Player; }
 
-	bool GetIsDownwradInput()const override;
+	bool GetIsDownwardInput()const override;
 
 	/// <summary>
 	/// アクションの実行
@@ -47,6 +47,10 @@ public:
 
 private:
 
+	/// <summary>
+	/// ジャンプ中か取得
+	/// </summary>
+	/// <returns></returns>
 	bool IsJumping();
 
 	void InitAnimation();

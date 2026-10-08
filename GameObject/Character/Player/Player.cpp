@@ -39,8 +39,8 @@ namespace {
 
 }
 
-Player::Player(BulletManager* pBullletManager, PlayerUIMenu* pPlayerUIMenu) :
-	m_pShoot(std::make_unique<PlayerShoot>(pBullletManager,pPlayerUIMenu)),
+Player::Player(BulletManager* pBulletManager, PlayerUIMenu* pPlayerUIMenu) :
+	m_pShoot(std::make_unique<PlayerShoot>(pBulletManager,pPlayerUIMenu)),
 	m_remainingInvincibleSec(0.0f),
 	m_drawScale(DEFAULT_DRAW_SCALE),
 	m_pUIMenu(pPlayerUIMenu)
@@ -109,6 +109,15 @@ void Player::Draw()
 
 void Player::End()
 {
+
+	for (int i = 0; i < m_graphHandle.size(); i++) {
+		for (int j = 0; j < m_graphHandle[i].size(); j++) {
+
+			DeleteGraph(m_graphHandle[i][j]);
+
+		}
+	}
+
 }
 
 void Player::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
@@ -172,7 +181,7 @@ void Player::Damage(int damage)
 	
 }
 
-bool Player::GetIsDownwradInput() const
+bool Player::GetIsDownwardInput() const
 {
 	return Input::IsDown(PAD_INPUT_5);
 }
@@ -222,6 +231,7 @@ void Player::UpdateInputMove(float deltaTime)
 
 bool Player::IsJumping()
 {
+	//ジャンプアニメーション中ならtrue
 	return m_animController->GetPlayingAnimIndex() == static_cast<int>(Animation::PlayerAction::Jump);
 }
 

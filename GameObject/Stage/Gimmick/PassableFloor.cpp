@@ -39,7 +39,7 @@ void PassableFloor::ResolveCollision(GameObject* other, const Collision::Result 
 
 	if (other->GetCollisionTag() == GameObject::CollisionTag::Player) {
 		CharacterBase* pHitCharacter = dynamic_cast<CharacterBase*>(other);
-		HitToCharacter(pHitCharacter);
+		HitToCharacter(pHitCharacter, otherData, myData);
 	}
 
 }
@@ -47,17 +47,23 @@ void PassableFloor::ResolveCollision(GameObject* other, const Collision::Result 
 void PassableFloor::OnHitPlayer(Player* pPlayer, const CollisionData& playerCollisionData, const CollisionData& myData)
 {
 
-	HitToCharacter(pPlayer);
+	HitToCharacter(pPlayer, playerCollisionData, myData);
 
 }
 
-void PassableFloor::HitToCharacter(CharacterBase* pHitCharacter)
+void PassableFloor::HitToCharacter(CharacterBase* pHitCharacter, const CollisionData& characterCollisionData, const CollisionData& myData)
 {
 
 	if (!pHitCharacter)return;
 
+	float characterHighestPoint = characterCollisionData.shape->GetCenterPos().y - characterCollisionData.shape->GetHalfSize().y;
+
+	float myCenterHeight = myData.shape->GetCenterPos().y + myData.shape->GetHalfSize().y;
+
+	bool isDownNormal = characterHighestPoint >= myCenterHeight;
+
 	//‰º•ûŒü‚Ö‚Ì“ü—Í‚ª‚È‚¯‚ê‚Îˆ—‚µ‚È‚¢
-	if (!pHitCharacter->GetIsDownwradInput())return;
+	if (!pHitCharacter->GetIsDownwardInput() && isDownNormal)return;
 
 	//©g‚ÌƒRƒŠƒWƒ‡ƒ“‚ğ–³Œø‰»
 	for (auto& collision : m_collisions) {

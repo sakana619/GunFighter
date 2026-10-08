@@ -39,7 +39,7 @@ public:
 
 	virtual Character::Type GetCharacterType()const override = 0;
 
-	virtual bool GetIsDownwradInput()const { return false; }
+	virtual bool GetIsDownwardInput()const { return false; }
 
 	int GetHP()const { return m_hp; }
 
