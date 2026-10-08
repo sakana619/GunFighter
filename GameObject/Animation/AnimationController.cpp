@@ -102,10 +102,6 @@ void AnimationController::UpdateAnimation(float deltaTime)
 
 	}
 
-
-	printfDx(" aaa %d\n", m_motionFrame);
-	printfDx(" iii %f\n", m_motionCounter);
-
 	//次のアニメーションがあればtrue
 	bool isExistAnimation = m_motionFrame < m_modelHandle[m_currentData.index].size() - 1 && m_modelHandle[m_currentData.index][m_motionFrame] != -1;
 	//次のアニメーションがあれば処理しない

@@ -60,6 +60,8 @@ void Boss1StateShoot::Update(float deltaTime)
 	UpdateMove(deltaTime, ownerPos);
 	UpdateShoot(deltaTime, ownerPos);
 
+	DrawCircle(MOVEMENT_POINTS[m_nextMovePointIndex].x, MOVEMENT_POINTS[m_nextMovePointIndex].y, 5, 0xffffff, TRUE);
+
 	//Šp“x‚ÌŒvZ
 	float targetAngle = MyMath::ToTargetAngleRad(ownerPos, m_owner.GetPlayer()->GetPosition());
 	//•ûŒü‚Ìw’è

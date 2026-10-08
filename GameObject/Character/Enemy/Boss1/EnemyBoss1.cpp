@@ -36,7 +36,7 @@ void EnemyBoss1::Init()
 	//初期化
 	m_stateMachine->Init();
 	//ステートの設定
-	m_stateMachine->ChangeState(Boss1State::TeleportAttack);
+	m_stateMachine->ChangeState(Boss1State::Shoot);
 
 	m_hp = MAX_HP;
 
@@ -69,14 +69,14 @@ void EnemyBoss1::ResolveCollision(GameObject* other, const Collision::Result res
 	//相手がプレイヤーで、死亡状態でないなら
 	if (other->GetCollisionTag() == CollisionTag::Player && !m_isDead) {
 		//プレイヤーにダメージを与える
-		other->Damage(ON_HIT_DAMAGE);
+		other->Damage(ON_HIT_DAMAGE, -result.normal);
 	}
 	//各ステート毎の衝突判定を処理
 	m_stateMachine->ResolveCollision(other, result, myData, otherData);
 
 }
 
-void EnemyBoss1::Damage(int damage) 
+void EnemyBoss1::Damage(int damage, Vector3 knockDirection)
 {
 	m_hp -= damage;
 

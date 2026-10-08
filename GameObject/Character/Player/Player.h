@@ -31,7 +31,7 @@ public:
 		const CollisionData& myData,
 		const CollisionData& otherData)override;
 
-	void Damage(int damage)override;
+	void Damage(int damage, Vector3 knockDirection = Vector3::Zero)override;
 
 	Character::Type GetCharacterType()const override { return Character::Type::Player; }
 
@@ -43,9 +43,18 @@ public:
 	/// <param name="action"></param>
 	void PlayAction(Animation::PlayerAction action);
 
-	void UpdateInputMove(float deltaTime);
+	/// <summary>
+	/// 死亡処理が終了したか取得
+	/// シーン遷移で使う
+	/// </summary>
+	/// <returns></returns>
+	bool IsFinishedDeathAction();
 
 private:
+
+	void UpdateResolveKnockback(float deltaTime);
+
+	void UpdateInputMove(float deltaTime);
 
 	/// <summary>
 	/// ジャンプ中か取得
@@ -58,7 +67,7 @@ private:
 	/// </summary>
 	void InitAnimation();
 
-	void PlayDeathEffect();
+	void PlayDeathAction();
 
 private:
 
@@ -76,6 +85,16 @@ private:
 	/// 表示サイズ
 	/// </summary>
 	float m_drawScale;
+
+	/// <summary>
+	/// ノックバック方向
+	/// </summary>
+	Vector3 m_knockbackDirection;
+
+	/// <summary>
+	/// ノックバック力
+	/// </summary>
+	float m_knockBackForce;
 
 	/// <summary>
 	/// プレイヤーのメニュー

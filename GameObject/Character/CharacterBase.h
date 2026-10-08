@@ -35,7 +35,7 @@ public:
 		const CollisionData& myData,
 		const CollisionData& otherData)override = 0;
 
-	virtual void Damage(int damage) = 0;
+	virtual void Damage(int damage, Vector3 knockDirection = Vector3::Zero)override = 0;
 
 	virtual Character::Type GetCharacterType()const override = 0;
 

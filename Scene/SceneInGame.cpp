@@ -4,7 +4,6 @@
 #include"../GameObject/GameObjectManager.h"
 #include"../GameObject/Bullet/BulletManager.h"
 #include"../GameObject/Character/Player/Player.h"
-#include"../Camera/Camera.h"
 
 #include"../GameObject/Stage/Gimmick/PassableFloor.h"
 #include"../GameObject/Character/Enemy/Boss1/EnemyBoss1.h"
@@ -54,6 +53,10 @@ SceneBase* SceneInGame::Update(float deltaTime)
 {
 
 	m_pGameObjectMgr->Update(deltaTime);
+
+	if (m_pPlayer->IsFinishedDeathAction()) {
+		return new SceneInGame();
+	}
 
 	m_pGameObjectMgr->CheckCollision();
 	m_pStage->CheckCollision(m_pGameObjectMgr.get());

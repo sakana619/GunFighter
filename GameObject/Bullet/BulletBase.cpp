@@ -104,7 +104,7 @@ void BulletBase::ResolveCollision(GameObject* other, const Collision::Result res
 	//自身と違うタイプ、ヒット状態か判定
 	if (isDifferent && !m_isHit) {
 		//相手にダメージを与える
-		other->Damage(m_data.damage);
+		other->Damage(m_data.damage, -result.normal);
 		//アニメーションの再生
 		m_animController->PlayAnimation(HIT_ANIMATION_ID);
 		//ヒット状態に設定

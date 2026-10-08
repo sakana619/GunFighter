@@ -19,17 +19,19 @@ namespace {
 	const char* const SHOOT_ANIMATION_PATH = ".\\Resource\\Player\\Player-shoot\\player-shoot";
 	//ジャンプアニメーションのファイルパス
 	const char* const JUMP_ANIMATION_PATH = ".\\Resource\\Player\\Player-jump\\player-jump";
+	//ジャンプアニメーションのファイルパス
+	const char* const KNOCKBACK_ANIMATION_PATH = ".\\Resource\\Player\\Player-Hurt\\player-hurt";
 	//死亡アニメーションのファイルパス
 	const char* const DEAD_ANIMATION_PATH = ".\\Resource\\Player\\Player-dead\\player-dead";
 	//最大体力
-	constexpr int MAX_HP = 100;
+	constexpr int MAX_HP = 70;
 
 	//移動速度
 	constexpr float MOVE_SPEED = 100.0f;
 	//重力
 	constexpr float GRAVITY = 45.0f;
 	//ジャンプ力
-	constexpr float JUMP_POWER = -20.0f;
+	constexpr float JUMP_POWER = -1200.0f;
 	//無敵時間
 	constexpr float INVINCIBLE_TIME_SEC = 1.0f;
 
@@ -38,12 +40,19 @@ namespace {
 	//死亡時の表示サイズ
 	constexpr float DEATHANIM_DRAW_SCALE = 10.0f;
 
+	//ノックバック力
+	constexpr float KNOCKBACK_FORCE = 100.0f;
+	//ノックバック減少値
+	constexpr float KNOCKBACK_DECREASE = 100.0f;
+
 }
 
 Player::Player(BulletManager* pBulletManager, PlayerUIMenu* pPlayerUIMenu) :
 	m_pShoot(std::make_unique<PlayerShoot>(pBulletManager,pPlayerUIMenu)),
 	m_remainingInvincibleSec(0.0f),
 	m_drawScale(DEFAULT_DRAW_SCALE),
+	m_knockbackDirection(Vector3::Zero),
+	m_knockBackForce(0.0f),
 	m_pUIMenu(pPlayerUIMenu)
 {
 }
@@ -80,6 +89,8 @@ void Player::Update(float deltaTime)
 
 	if (m_isDead)return;
 
+	UpdateResolveKnockback(deltaTime);
+
 	//移動の更新
 	UpdateInputMove(deltaTime);
 	//重力の加算
@@ -104,6 +115,8 @@ void Player::Draw()
 {
 
 	m_animController->Draw(m_drawScale, 0.0f, m_direction);
+
+	printfDx(" akgfjepgbjoeaw %d\n", m_animController->GetPlayingAnimIndex());
 
 	for (auto& collision : m_collisions) {
 		collision.shape->DrawCollisionShape();
@@ -162,13 +175,13 @@ void Player::ResolveCollision(GameObject* other, const Collision::Result result,
 
 }
 
-void Player::Damage(int damage)
+void Player::Damage(int damage, Vector3 knockDirection)
 {
 	//無敵時間中なら処理しない
 	if (m_remainingInvincibleSec > 0)return;
 	//無敵時間を適応
 	m_remainingInvincibleSec = INVINCIBLE_TIME_SEC;
-
+	//点滅の処理開始
 	m_animController->StartBlink(INVINCIBLE_TIME_SEC);
 
 	//HPを減らす
@@ -176,8 +189,19 @@ void Player::Damage(int damage)
 	//UIの更新
 	m_pUIMenu->SetHP(m_hp);
 
+	//ノックバック方向があるか判定
+	if (knockDirection.GetSqLength() > 0) {
+		//ノックバックの適応
+		m_knockbackDirection = knockDirection;
+		m_knockBackForce = KNOCKBACK_FORCE;
+		//アニメーション再生の実行
+		m_animController->StopAnimation();
+		PlayAction(Animation::PlayerAction::Knockback);
+	}
+
+
 	if (m_hp <= 0) {
-		PlayDeathEffect();
+		PlayDeathAction();
 	}
 	
 }
@@ -194,6 +218,27 @@ void Player::PlayAction(Animation::PlayerAction action)
 
 	//アニメーションの再生
 	m_animController->PlayAnimation(static_cast<int>(action));
+
+}
+
+bool Player::IsFinishedDeathAction()
+{
+	return !m_animController->GetIsPlaying() && m_isDead;
+}
+
+void Player::UpdateResolveKnockback(float deltaTime)
+{
+	//ノックバック量がなければ処理しない
+	if (m_knockBackForce <= 0)return;
+	//ノックバック
+	m_transform.position += m_knockbackDirection * m_knockBackForce * deltaTime;
+	//ノックバック量の減少
+	m_knockBackForce -= KNOCKBACK_DECREASE * deltaTime;
+	//ノックバック量があるなら処理しない
+	if (m_knockBackForce > 0)return;
+	//アニメーションの適応
+	m_animController->StopAnimation();
+	PlayAction(Animation::PlayerAction::Idle);
 
 }
 
@@ -220,8 +265,8 @@ void Player::UpdateInputMove(float deltaTime)
 
 	if (Input::IsPressed(PAD_INPUT_10) && m_fallSpeed == 0) {
 		//ジャンプの処理
-		m_fallSpeed += JUMP_POWER;
-		PlayAction(Animation::PlayerAction::Jump);
+		m_fallSpeed += JUMP_POWER * deltaTime;
+		PlayAction(Animation::PlayerAction::Jump); 
 	}
 
 	if (IsJumping())nextAnim = Animation::PlayerAction::Jump;
@@ -301,9 +346,9 @@ void Player::InitAnimation()
 
 	}
 
-	//死亡アニメーションの番号
+	//ジャンプアニメーションの番号
 	int jumpAnimID = static_cast<int>(Animation::PlayerAction::Jump);
-	//死亡アニメーションの総フレーム数
+	//ジャンプアニメーションの総フレーム数
 	int jumpAnimFrameCount = 1;
 	//要素の確保
 	m_graphHandle[jumpAnimID].reserve(jumpAnimFrameCount);
@@ -317,6 +362,25 @@ void Player::InitAnimation()
 		assert(graph != -1 && "プレイヤーのジャンプアニメーション読み込み失敗");
 		//画像の追加
 		m_graphHandle[jumpAnimID].push_back(graph);
+
+	}
+
+	//ノックバックアニメーションの番号
+	int knockbackAnimID = static_cast<int>(Animation::PlayerAction::Knockback);
+	//ノックバックアニメーションの総フレーム数
+	int knockbackAnimFrameCount = 2;
+	//要素の確保
+	m_graphHandle[knockbackAnimID].reserve(knockbackAnimFrameCount);
+
+	for (int i = 0; i < knockbackAnimFrameCount; i++) {
+		//ファイルパスの作成
+		std::string filePath = KNOCKBACK_ANIMATION_PATH + std::to_string(i + 1) + ".png";
+		//画像の読み込み
+		int graph = LoadGraph(filePath.c_str());
+		//失敗していたら警告
+		assert(graph != -1 && "プレイヤーのノックバックアニメーション読み込み失敗");
+		//画像の追加
+		m_graphHandle[knockbackAnimID].push_back(graph);
 
 	}
 
@@ -356,15 +420,18 @@ void Player::InitAnimation()
 
 	//死亡アニメーションの設定
 	m_animData[deadAnimID].afterEndPlayAnimIndex = -1;
-
+	//ジャンプアニメーション設定
 	m_animData[runAnimID].isForcePlay = false;
+
+	//ノックバックアニメーションの設定
+	m_animData[knockbackAnimID].afterEndPlayAnimIndex = knockbackAnimID;
 
 	m_animController = std::make_unique<AnimationController>(m_graphHandle, m_animData, &m_transform.position);
 	m_animController->PlayAnimation(idleAnimID);
 
 }
 
-void Player::PlayDeathEffect()
+void Player::PlayDeathAction()
 {
 	//既に死んでいたら処理しない
 	if (m_isDead)return;

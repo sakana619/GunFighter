@@ -29,7 +29,7 @@ public:
 		const CollisionData& myData,
 		const CollisionData& otherData)override;
 
-	void Damage(int damage)override;
+	void Damage(int damage, Vector3 knockDirection = Vector3::Zero)override;
 
 	/// <summary>
 	/// アニメーションの再生

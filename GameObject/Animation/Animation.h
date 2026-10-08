@@ -11,6 +11,7 @@ namespace Animation {
 		Run,
 		Shoot,
 		Jump,
+		Knockback,
 		Dead,
 
 		Max,

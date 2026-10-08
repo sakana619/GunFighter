@@ -94,7 +94,7 @@ public:
 
 	virtual void OnHitPlayer(Player* pPlayer, const CollisionData& playerCollisionData, const CollisionData& myData) {};
 
-	virtual void Damage(int damage) {};
+	virtual void Damage(int damage, Vector3 knockDirection = Vector3::Zero) {};
 
 	virtual Character::Type GetCharacterType()const { return Character::Type::Invalid; }
 
