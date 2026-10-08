@@ -12,7 +12,7 @@ namespace {
 	//死亡演出のファイルパス
 	const char* const DEATH_EFFECT_ANIM_PATH = ".\\Resource\\Enemy\\Death\\big-explosion";
 	//死亡演出のアニメーションの数
-	constexpr int DEATH_EFFECT_ANIM_COUNT = 9;
+	constexpr int MOVE_EFFECT_ANIM_COUNT = 9;
 	//死亡アニメーションのフレームを変える時間
 	constexpr float CHANGE_FRAME_EFFECT_SEC = 0.2f;
 	//死亡アニメーションの拡大率
@@ -27,9 +27,9 @@ Boss1StateDeath::Boss1StateDeath(EnemyBoss1& owner, Boss1StateMachine& stateMach
 	m_effectMotionFrame(0)
 {
 
-	m_effect.reserve(DEATH_EFFECT_ANIM_COUNT);
+	m_effect.reserve(MOVE_EFFECT_ANIM_COUNT);
 
-	for (int i = 0; i < DEATH_EFFECT_ANIM_COUNT; i++) {
+	for (int i = 0; i < MOVE_EFFECT_ANIM_COUNT; i++) {
 		//ファイルパスの作成
 		std::string filePath = DEATH_EFFECT_ANIM_PATH + std::to_string(i + 1) + ".png";
 		//画像の読み込み

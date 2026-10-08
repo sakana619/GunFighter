@@ -21,7 +21,7 @@ namespace {
 	//移動エフェクトのファイルパス
 	const char* const MOVE_EFFECT_PATH = ".\\Resource\\Enemy\\TeleportAttack\\force-field";
 	//移動エフェクトのアニメーションの数
-	constexpr int DEATH_EFFECT_ANIM_COUNT = 5;
+	constexpr int MOVE_EFFECT_ANIM_COUNT = 5;
 	//
 	constexpr float SHOW_MOVE_EFFECT_ANGLE_OFFSET = 90 * MyMath::ToRadian;
 
@@ -37,9 +37,9 @@ Boss1StateTeleportAttack::Boss1StateTeleportAttack(EnemyBoss1& owner, Boss1State
 	m_effectMotionFrame(0)
 {
 
-	m_moveEffect.reserve(DEATH_EFFECT_ANIM_COUNT);
+	m_moveEffect.reserve(MOVE_EFFECT_ANIM_COUNT);
 
-	for (int i = 0; i < DEATH_EFFECT_ANIM_COUNT; i++) {
+	for (int i = 0; i < MOVE_EFFECT_ANIM_COUNT; i++) {
 		//ファイルパスの作成
 		std::string filePath = MOVE_EFFECT_PATH + std::to_string(i + 1) + ".png";
 		//画像の読み込み
@@ -75,6 +75,8 @@ void Boss1StateTeleportAttack::Update(float deltaTime)
 void Boss1StateTeleportAttack::OnDraw()
 {
 
+	DrawCircle(m_teleportPos.x, m_teleportPos.y, 5, 0x0000ff, true);
+
 	Vector3 ownerPos = m_owner.GetPosition();
 	//距離の計算
 	float distance = (ownerPos - m_teleportPos).GetLength();
@@ -84,7 +86,7 @@ void Boss1StateTeleportAttack::OnDraw()
 	Vector3 distanceCenter = Vector3::Lerp(ownerPos, m_teleportPos, 0.5f);
 	
 	DrawRotaGraph(distanceCenter.x, distanceCenter.y,
-		0.02 * distance,
+		0.02f * distance,
 		angle + SHOW_MOVE_EFFECT_ANGLE_OFFSET,
 		m_moveEffect[m_effectMotionFrame], TRUE);
 

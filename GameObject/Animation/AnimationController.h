@@ -22,6 +22,12 @@ public:
 	void Draw(float scale, float angleRad, bool isReverseX = false);
 
 	/// <summary>
+	/// 点滅の開始
+	/// </summary>
+	/// <param name="duration"></param>
+	void StartBlink(float duration);
+
+	/// <summary>
 	/// アニメーションの再生を終了
 	/// </summary>
 	void StopAnimation();
@@ -63,6 +69,14 @@ public:
 	void SetMotionFrame(int motionFrame) { m_motionFrame = motionFrame; }
 
 private:
+
+	void UpdateAnimation(float deltaTime);
+
+	/// <summary>
+	/// 点滅処理の更新
+	/// </summary>
+	/// <param name="deltaTime"></param>
+	void UpdateBlink(float deltaTime);
 
 	/// <summary>
 	/// 再生後のアニメーションの再生
@@ -106,5 +120,20 @@ private:
 	/// アニメーションが再生中かどうか
 	/// </summary>
 	bool m_isPlaying;
+
+	/// <summary>
+	/// 残り点滅時間
+	/// </summary>
+	float m_remainingBlinkSec;
+
+	/// <summary>
+	/// 点滅時間
+	/// </summary>
+	float m_blinkTimerSec;
+
+	/// <summary>
+	/// 描画するかしないか判定
+	/// </summary>
+	bool m_isDraw;
 
 };

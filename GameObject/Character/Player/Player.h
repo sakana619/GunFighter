@@ -53,7 +53,12 @@ private:
 	/// <returns></returns>
 	bool IsJumping();
 
+	/// <summary>
+	/// アニメーションの初期化
+	/// </summary>
 	void InitAnimation();
+
+	void PlayDeathEffect();
 
 private:
 

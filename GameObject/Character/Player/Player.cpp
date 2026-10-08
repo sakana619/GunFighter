@@ -6,6 +6,7 @@
 #include<string>
 #include<cassert>
 #include"../GameObject/Character/Player/PlayerShoot.h"
+#include"../System/Time.h"
 #include"../UI/Menu/PlayerUIMenu.h"
 #include"../Utility/Input.h"
 
@@ -76,6 +77,9 @@ void Player::Update(float deltaTime)
 
 	//アニメーションの更新
 	m_animController->Update(deltaTime);
+
+	if (m_isDead)return;
+
 	//移動の更新
 	UpdateInputMove(deltaTime);
 	//重力の加算
@@ -165,18 +169,15 @@ void Player::Damage(int damage)
 	//無敵時間を適応
 	m_remainingInvincibleSec = INVINCIBLE_TIME_SEC;
 
+	m_animController->StartBlink(INVINCIBLE_TIME_SEC);
+
 	//HPを減らす
 	m_hp -= damage;
 	//UIの更新
 	m_pUIMenu->SetHP(m_hp);
 
 	if (m_hp <= 0) {
-		m_hp = 0;
-		m_pUIMenu->SetHP(m_hp);
-		m_animController->StopAnimation();
-		PlayAction(Animation::PlayerAction::Dead);
-		m_isDead = true;
-		m_drawScale = DEATHANIM_DRAW_SCALE;
+		PlayDeathEffect();
 	}
 	
 }
@@ -360,5 +361,25 @@ void Player::InitAnimation()
 
 	m_animController = std::make_unique<AnimationController>(m_graphHandle, m_animData, &m_transform.position);
 	m_animController->PlayAnimation(idleAnimID);
+
+}
+
+void Player::PlayDeathEffect()
+{
+	//既に死んでいたら処理しない
+	if (m_isDead)return;
+	//HPの設定
+	m_hp = 0;
+	m_pUIMenu->SetHP(m_hp);
+	//アニメーションの再生
+	m_animController->StopAnimation();
+	PlayAction(Animation::PlayerAction::Dead);
+
+	//死亡状態に設定
+	m_isDead = true;
+	m_drawScale = DEATHANIM_DRAW_SCALE;
+
+	Time::SetTimeScale(0.5f);
+
 
 }

@@ -38,7 +38,7 @@ void SceneInGame::Init()
 	m_pPlayer = m_pGameObjectMgr->CreateObject<Player>(m_pBulletMgr.get(), m_pPlayerMenu.get());
 
 	passableFloor = m_pGameObjectMgr->CreateObject<PassableFloor>();
-	passableFloor->SetPosition(Vector3(400, 300, 0));
+	passableFloor->SetPosition(Vector3(400, 400, 0));
 
 	enemy = m_pGameObjectMgr->CreateObject<EnemyBoss1>(m_pPlayer, m_pBulletMgr.get());
 
