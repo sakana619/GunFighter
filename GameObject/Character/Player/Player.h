@@ -47,6 +47,8 @@ public:
 
 private:
 
+	bool IsJumping();
+
 	void InitAnimation();
 
 private:

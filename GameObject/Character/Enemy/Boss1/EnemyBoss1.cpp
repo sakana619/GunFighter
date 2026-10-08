@@ -37,7 +37,7 @@ void EnemyBoss1::Init()
 	m_stateMachine->ChangeState(Boss1State::TeleportAttack);
 
 	//ƒRƒŠƒWƒ‡ƒ“‚Ì’Ç‰Á
-	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(100, 100, 0)), CollisionType::Body);
+	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(80, 100, 0)), CollisionType::Body);
 
 }
 

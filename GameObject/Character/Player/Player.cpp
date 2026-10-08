@@ -126,11 +126,17 @@ void Player::ResolveCollision(GameObject* other, const Collision::Result result,
 
 	CollisionTag otherTag = other->GetCollisionTag();
 
-	//下方向に当たっていれば
+	//Y軸のマップとの衝突なら
 	if (MyMath::Abs(result.normal.y) > 0 && myData.type == CollisionType::Body && otherTag == CollisionTag::Map) {
+		//落下速度を0にする
 		m_fallSpeed = 0;
+		//押し戻し
 		m_transform.position.y += push.y;
-		PlayAction(Animation::PlayerAction::Idle);
+		//ジャンプ中ならアニメーションの変更
+		if (IsJumping()) {
+			PlayAction(Animation::PlayerAction::Idle);
+		}
+
 	}
 	else if (otherTag == CollisionTag::Map) {
 		m_transform.position += push;
@@ -188,14 +194,18 @@ void Player::UpdateInputMove(float deltaTime)
 
 	float moveSpeed = MOVE_SPEED * deltaTime;
 
+	Animation::PlayerAction nextAnim = Animation::PlayerAction::Idle;
+
 	if (Input::IsDown(PAD_INPUT_6)) {
 		m_direction = Direction::Right;
 		m_transform.position.x += moveSpeed;
+		nextAnim = Animation::PlayerAction::Run;
 	}
 
 	if (Input::IsDown(PAD_INPUT_4)) {
 		m_direction = Direction::Left;
 		m_transform.position.x -= moveSpeed;
+		nextAnim = Animation::PlayerAction::Run;
 	}
 
 	if (Input::IsPressed(PAD_INPUT_10) && m_fallSpeed == 0) {
@@ -204,6 +214,15 @@ void Player::UpdateInputMove(float deltaTime)
 		PlayAction(Animation::PlayerAction::Jump);
 	}
 
+	if (IsJumping())nextAnim = Animation::PlayerAction::Jump;
+
+	PlayAction(nextAnim);
+
+}
+
+bool Player::IsJumping()
+{
+	return m_animController->GetPlayingAnimIndex() == static_cast<int>(Animation::PlayerAction::Jump);
 }
 
 void Player::InitAnimation()
@@ -326,6 +345,8 @@ void Player::InitAnimation()
 
 	//死亡アニメーションの設定
 	m_animData[deadAnimID].afterEndPlayAnimIndex = -1;
+
+	m_animData[runAnimID].isForcePlay = false;
 
 	m_animController = std::make_unique<AnimationController>(m_graphHandle, m_animData, &m_transform.position);
 	m_animController->PlayAnimation(idleAnimID);

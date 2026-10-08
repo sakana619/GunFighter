@@ -42,17 +42,26 @@ void Boss1StateTeleportAttack::Update(float deltaTime)
 
 		break;
 	case Boss1StateTeleportAttack::State::Attack:
-		//瞬間移動
-		m_owner.SetPosition(m_teleportPos);
 
-		//ステート変更時間のチェック
-		if (m_elapsedTimeSec > CHANGE_NEXTSTATE_TIME) {
-			//ランダムのステートに変更
-			m_stateMachine.ChangeRandomAttackState();
+		const Vector3& ownerPos = m_owner.GetPosition();
+
+		float toTarget = MyMath::ToTargetAngleRad(ownerPos, m_teleportPos);
+
+		float speed = 1000 * deltaTime;
+
+		float setX = ownerPos.x + cosf(toTarget) * speed;
+		float setY = ownerPos.y + sinf(toTarget) * speed;
+
+		//移動
+		m_owner.SetPosition({ setX,setY,0.0f });
+
+		float distanceSq = (ownerPos - m_teleportPos).GetSqLength();
+
+		if (distanceSq < MyMath::DISTANCE_NEARY_ZERO_SQ) {
+			//行動の変更
+			ChangeStateCharge();
 		}
 
-		//行動の変更
-		ChangeStateCharge();
 
 		break;
 	}
