@@ -9,7 +9,7 @@ class BulletManager;
 class Camera;
 class Stage;
 class PlayerUIMenu;
-class EnemyGenerator;
+class EnemyManager;
 
 class SceneInGame :public SceneBase
 {
@@ -40,6 +40,6 @@ private:
 
 	std::unique_ptr<PlayerUIMenu>m_pPlayerMenu;
 
-	std::unique_ptr<EnemyGenerator>m_pEnemyGenerator;
+	std::unique_ptr<EnemyManager>m_pEnemyManager;
 
 };

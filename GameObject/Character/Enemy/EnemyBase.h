@@ -39,6 +39,8 @@ public:
 
 	Character::Type GetCharacterType()const override { return Character::Type::Enemy; }
 
+	virtual bool IsFinishedDeathEffect() = 0;
+
 	/// <summary>
 	/// “G‚Ìƒf[ƒ^‚ğæ“¾
 	/// </summary>

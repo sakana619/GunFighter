@@ -40,6 +40,12 @@ public:
 	/// </summary>
 	void ChangeRandomAttackState();
 
+	/// <summary>
+	/// 
+	/// </summary>
+	/// <returns></returns>
+	bool IsFinishedDeathEffect();
+
 private:
 
 	/// <summary>
@@ -56,5 +62,10 @@ private:
 	/// 現在のステート
 	/// </summary>
 	Boss1StateBase* m_currentState;
+
+	/// <summary>
+	/// 死亡処理が終了したか判定
+	/// </summary>
+	bool m_isFinishedDeathEffect;
 
 };

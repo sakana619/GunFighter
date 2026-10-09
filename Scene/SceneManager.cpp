@@ -1,9 +1,13 @@
 #include "SceneManager.h"
 #include<cassert>
 
-#include"DxLib.h"
+#include<DxLib.h>
+#include<functional>
+
 #include"SceneBase.h"
 #include"../Scene/SceneInGame.h"
+#include"../Scene/SceneTitle.h"
+
 #include"../System/Game.h"
 #include"../System/Time.h"
 #include"../Utility/Color.h"
@@ -24,7 +28,9 @@ SceneManager::~SceneManager()
 void SceneManager::Init()
 {
 
-	m_pScene = new SceneInGame();
+	m_pScene = new SceneTitle();
+
+	SceneTitle::SetEndLoop([this]() {m_isEnd = true; });
 
 	assert(m_pScene);
 	//ƒV[ƒ“‚Ì‰Šú‰»

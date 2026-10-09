@@ -20,11 +20,12 @@ namespace {
 
 }
 
-Boss1StateDeath::Boss1StateDeath(EnemyBoss1& owner, Boss1StateMachine& stateMachine) :
+Boss1StateDeath::Boss1StateDeath(EnemyBoss1& owner, Boss1StateMachine& stateMachine, std::function<void()> finishDeathEffect) :
 	Boss1StateBase(owner, stateMachine),
 	m_effect(),
 	m_effectMotionCounter(0),
-	m_effectMotionFrame(0)
+	m_effectMotionFrame(0),
+	m_finishDeathEffect(finishDeathEffect)
 {
 
 	m_effect.reserve(MOVE_EFFECT_ANIM_COUNT);
@@ -54,10 +55,16 @@ void Boss1StateDeath::Update(float deltaTime)
 	if (m_effectMotionCounter > CHANGE_FRAME_EFFECT_SEC) {
 		//カウンターのリセット
 		m_effectMotionCounter = 0;
+
 		//アニメーションがあるか判定
-		if (m_effectMotionFrame < m_effect.size() - 1) {
+		bool isExistAnimation = m_effectMotionFrame < m_effect.size() - 1;
+
+		if (isExistAnimation) {
 			//アニメーションのフレーム更新
 			m_effectMotionFrame++;
+		}
+		else {
+			m_finishDeathEffect();
 		}
 
 	}

@@ -2,18 +2,25 @@
 
 class GameObjectManager;
 class BulletManager;
+class EnemyBase;
 
 /// <summary>
 /// “G‚Ì¶¬‚ğs‚¤ƒNƒ‰ƒX
 /// </summary>
-class EnemyGenerator
+class EnemyManager
 {
 
 public:
 
-	EnemyGenerator();
-	~EnemyGenerator() = default;
+	EnemyManager();
+	~EnemyManager() = default;
 
 	void GenerateEnemy(int id, GameObjectManager* pGameObjectManager, BulletManager* pBulletManager);
+
+	bool IsFinishedDeathEffect()const;
+
+private:
+
+	EnemyBase* m_generateEnemy;
 
 };

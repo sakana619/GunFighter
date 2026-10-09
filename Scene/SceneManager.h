@@ -37,6 +37,12 @@ public:
 	/// </summary>
 	void End();
 
+	/// <summary>
+	/// I—¹”»’è‚ğó‚¯æ‚é
+	/// </summary>
+	/// <returns></returns>
+	bool GetIsEnd()const { return m_isEnd; }
+
 private:
 
 	/// <summary>
@@ -49,5 +55,9 @@ private:
 	/// </summary>
 	SceneBase* m_pNextScene;
 
-};
+	/// <summary>
+	/// I—¹‚©”»’è
+	/// </summary>
+	bool m_isEnd;
 
+};

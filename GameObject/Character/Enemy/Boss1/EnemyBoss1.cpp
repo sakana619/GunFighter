@@ -91,6 +91,11 @@ void EnemyBoss1::Damage(int damage, Vector3 knockDirection)
 
 }
 
+bool EnemyBoss1::IsFinishedDeathEffect()
+{
+	return m_stateMachine->IsFinishedDeathEffect();
+}
+
 void EnemyBoss1::PlayAnimation(Animation::Boss1Animation playAnim)
 {
 	m_animController->PlayAnimation(static_cast<int>(playAnim));

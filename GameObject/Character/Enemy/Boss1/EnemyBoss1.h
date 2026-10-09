@@ -31,6 +31,8 @@ public:
 
 	void Damage(int damage, Vector3 knockDirection = Vector3::Zero)override;
 
+	bool IsFinishedDeathEffect()override;
+
 	/// <summary>
 	/// アニメーションの再生
 	/// </summary>

@@ -3,7 +3,7 @@
 #include<DxLib.h>
 #include"../GameObject/GameObjectManager.h"
 #include"../GameObject/Bullet/BulletManager.h"
-#include"../GameObject/Character/Enemy/EnemyGenerator.h"
+#include"../GameObject/Character/Enemy/EnemyManager.h"
 #include"../GameObject/Character/Player/Player.h"
 #include"../GameObject/Stage/Stage.h"
 #include"../Scene/ResultScene.h"
@@ -53,6 +53,10 @@ SceneBase* SceneInGame::Update(float deltaTime)
 		return new ResultScene(ResultScene::Type::GameOver);
 	}
 
+	if (m_pEnemyManager->IsFinishedDeathEffect()) {
+		return new ResultScene(ResultScene::Type::Clear);
+	}
+
 	m_pGameObjectMgr->CheckCollision();
 	m_pStage->CheckCollision(m_pGameObjectMgr.get());
 
@@ -86,6 +90,8 @@ void SceneInGame::BuildWorld(int id)
 
 	m_pStage->BuildStage(id, m_pGameObjectMgr.get());
 
-	m_pEnemyGenerator->GenerateEnemy(id, m_pGameObjectMgr.get(), m_pBulletMgr.get());
+	m_pEnemyManager = std::make_unique<EnemyManager>();
+
+	m_pEnemyManager->GenerateEnemy(id, m_pGameObjectMgr.get(), m_pBulletMgr.get());
 
 }

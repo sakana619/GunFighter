@@ -16,6 +16,7 @@ public:
 	~Map();
 	
 	void Draw();
+	void End();
 
 	void CheckCollision(GameObjectManager* pGameObjectMgr);
 

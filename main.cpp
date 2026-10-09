@@ -42,6 +42,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		// 描画先を切り替える
 		ScreenFlip();
 
+		if (pSceneMgr->GetIsEnd())break;
+
 		// FPS調整
 		// 1フレームあたりの経過時間が経過するため待機
 		while (GetNowHiPerformanceCount() - time < Time::GetoneFramePerMicrosec()) {

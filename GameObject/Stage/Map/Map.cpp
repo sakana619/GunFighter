@@ -33,6 +33,18 @@ void Map::Draw()
 
 }
 
+void Map::End()
+{
+	for (const auto& object : m_pObjects) {
+		object->End();
+	}
+
+	for (auto& graph : m_graphHandles) {
+		DeleteGraph(graph);
+	}
+
+}
+
 void Map::CheckCollision(GameObjectManager* pGameObjectMgr)
 {
 

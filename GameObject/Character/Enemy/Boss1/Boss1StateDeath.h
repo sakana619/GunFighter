@@ -2,6 +2,7 @@
 #include"../GameObject/Character/Enemy/Boss1/Boss1StateBase.h"
 
 #include<vector>
+#include<functional>
 
 /// <summary>
 /// €–S‚Ìˆ—
@@ -11,7 +12,7 @@ class Boss1StateDeath :public Boss1StateBase
 
 public:
 
-	Boss1StateDeath(EnemyBoss1& owner, Boss1StateMachine& stateMachine);
+	Boss1StateDeath(EnemyBoss1& owner, Boss1StateMachine& stateMachine, std::function<void()> finishDeathEffect);
 	~Boss1StateDeath()override = default;
 
 	void Update(float deltaTime)override;
@@ -47,5 +48,7 @@ private:
 	float m_effectMotionCounter;
 
 	int m_effectMotionFrame;
+
+	std::function<void()>m_finishDeathEffect;
 
 };

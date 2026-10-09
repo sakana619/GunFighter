@@ -14,7 +14,8 @@
 Boss1StateMachine::Boss1StateMachine(EnemyBoss1& owner) :
 	m_owner(owner),
 	m_stateList(),
-	m_currentState(nullptr)
+	m_currentState(nullptr),
+	m_isFinishedDeathEffect(false)
 {
 }
 
@@ -28,7 +29,7 @@ void Boss1StateMachine::Init()
 	m_stateList[static_cast<int>(Boss1State::Shoot)] = std::make_unique<Boss1StateShoot>(m_owner, *this);
 	m_stateList[static_cast<int>(Boss1State::Jump)] = std::make_unique<Boss1StateJump>(m_owner, *this);
 	m_stateList[static_cast<int>(Boss1State::TeleportAttack)] = std::make_unique<Boss1StateTeleportAttack>(m_owner, *this);
-	m_stateList[static_cast<int>(Boss1State::Death)] = std::make_unique<Boss1StateDeath>(m_owner, *this);
+	m_stateList[static_cast<int>(Boss1State::Death)] = std::make_unique<Boss1StateDeath>(m_owner, *this, [this]() {m_isFinishedDeathEffect = true; });
 	
 	m_currentState = m_stateList[static_cast<int>(Boss1State::Shoot)].get();
 
@@ -95,4 +96,9 @@ void Boss1StateMachine::ChangeRandomAttackState()
 		break;
 	}
 
+}
+
+bool Boss1StateMachine::IsFinishedDeathEffect()
+{
+	return m_isFinishedDeathEffect;
 }

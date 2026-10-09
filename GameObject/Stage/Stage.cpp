@@ -36,10 +36,5 @@ void Stage::BuildStage(int id, GameObjectManager* pGameObjectManager)
 
 void Stage::End()
 {
-
-}
-
-bool Stage::IsFinishedStage()
-{
-	return false;
+	m_pMap->End();
 }
