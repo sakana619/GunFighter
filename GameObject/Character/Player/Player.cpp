@@ -17,6 +17,8 @@ namespace {
 	const char* const RUN_ANIMATION_PATH = ".\\Resource\\Player\\player-run\\player-run";
 	//射撃アニメーションのファイルパス
 	const char* const SHOOT_ANIMATION_PATH = ".\\Resource\\Player\\Player-shoot\\player-shoot";
+	//走り撃ちのアニメーションのファイルパス
+	const char* const RUN_SHOOT_ANIMATION_PATH = ".\\Resource\\Player\\Player-run-shoot\\player-run-shoott";
 	//ジャンプアニメーションのファイルパス
 	const char* const JUMP_ANIMATION_PATH = ".\\Resource\\Player\\Player-jump\\player-jump";
 	//ジャンプアニメーションのファイルパス
@@ -116,7 +118,8 @@ void Player::Draw()
 
 	m_animController->Draw(m_drawScale, 0.0f, m_direction);
 
-	printfDx(" akgfjepgbjoeaw %d\n", m_animController->GetPlayingAnimIndex());
+	printfDx(" animIndex %d\n", m_animController->GetPlayingAnimIndex());
+	printfDx(" motionFrame %d\n", m_animController->GetMotionFrame());
 
 	for (auto& collision : m_collisions) {
 		collision.shape->DrawCollisionShape();
@@ -245,8 +248,6 @@ void Player::UpdateResolveKnockback(float deltaTime)
 void Player::UpdateInputMove(float deltaTime)
 {
 
-	if (m_animController->GetIsForcePlay())return;
-
 	float moveSpeed = MOVE_SPEED * deltaTime;
 
 	Animation::PlayerAction nextAnim = Animation::PlayerAction::Idle;
@@ -254,13 +255,13 @@ void Player::UpdateInputMove(float deltaTime)
 	if (Input::IsDown(PAD_INPUT_6)) {
 		m_direction = Direction::Right;
 		m_transform.position.x += moveSpeed;
-		nextAnim = Animation::PlayerAction::Run;
+		nextAnim = IsShooting() ? Animation::PlayerAction::RunShoot : Animation::PlayerAction::Run;
 	}
 
 	if (Input::IsDown(PAD_INPUT_4)) {
 		m_direction = Direction::Left;
 		m_transform.position.x -= moveSpeed;
-		nextAnim = Animation::PlayerAction::Run;
+		nextAnim = IsShooting() ? Animation::PlayerAction::RunShoot : Animation::PlayerAction::Run;
 	}
 
 	if (Input::IsPressed(PAD_INPUT_10) && m_fallSpeed == 0) {
@@ -269,8 +270,13 @@ void Player::UpdateInputMove(float deltaTime)
 		PlayAction(Animation::PlayerAction::Jump); 
 	}
 
+	//ジャンプ中ならジャンプアニメーション
 	if (IsJumping())nextAnim = Animation::PlayerAction::Jump;
+	//次のアニメーションと今のアニメーションが同じなら処理しない
+	if (m_animController->GetPlayingAnimIndex() == static_cast<int>(nextAnim))return;
 
+	//次のアニメーションの再生
+	m_animController->StopAnimation();
 	PlayAction(nextAnim);
 
 }
@@ -279,6 +285,15 @@ bool Player::IsJumping()
 {
 	//ジャンプアニメーション中ならtrue
 	return m_animController->GetPlayingAnimIndex() == static_cast<int>(Animation::PlayerAction::Jump);
+}
+
+bool Player::IsShooting()
+{
+
+	int currentAnimIndex = m_animController->GetPlayingAnimIndex();
+
+	return currentAnimIndex == static_cast<int>(Animation::PlayerAction::Shoot) || currentAnimIndex == static_cast<int>(Animation::PlayerAction::RunShoot);
+
 }
 
 void Player::InitAnimation()
@@ -343,6 +358,25 @@ void Player::InitAnimation()
 		assert(graph != -1 && "プレイヤーの射撃アニメーション読み込み失敗");
 		//画像の追加
 		m_graphHandle[shootAnimID].push_back(graph);
+
+	}
+
+	//走り撃ちアニメーションの番号
+	int runShootAnimID = static_cast<int>(Animation::PlayerAction::RunShoot);
+	//走り撃ちアニメーションの総フレーム数
+	int runShootAnimFrameCount = 6;
+	//要素の確保
+	m_graphHandle[runShootAnimID].reserve(runShootAnimFrameCount);
+
+	for (int i = 0; i < runShootAnimFrameCount; i++) {
+		//ファイルパスの作成
+		std::string filePath = RUN_SHOOT_ANIMATION_PATH + std::to_string(i + 1) + ".png";
+		//画像の読み込み
+		int graph = LoadGraph(filePath.c_str());
+		//失敗していたら警告
+		assert(graph != -1 && "プレイヤーの走り撃ちアニメーション読み込み失敗");
+		//画像の追加
+		m_graphHandle[runShootAnimID].push_back(graph);
 
 	}
 

@@ -63,6 +63,12 @@ private:
 	bool IsJumping();
 
 	/// <summary>
+	/// 射撃中か取得
+	/// </summary>
+	/// <returns></returns>
+	bool IsShooting();
+
+	/// <summary>
 	/// アニメーションの初期化
 	/// </summary>
 	void InitAnimation();

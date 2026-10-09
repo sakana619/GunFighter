@@ -67,7 +67,6 @@ void Map::CheckCollision(GameObjectManager* pGameObjectMgr)
 
 	}
 
-
 }
 
 void Map::LoadMapGraph()

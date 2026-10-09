@@ -38,3 +38,8 @@ void Stage::End()
 {
 
 }
+
+bool Stage::IsFinishedStage()
+{
+	return false;
+}

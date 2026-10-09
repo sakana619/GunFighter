@@ -139,6 +139,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="GameObject\Character\Enemy\EnemyGenerator.cpp" />
     <ClCompile Include="GameObject\Character\Enemy\Boss1\Boss1StateDeath.cpp" />
     <ClCompile Include="GameObject\Character\Enemy\Boss1\Boss1StateTeleportAttack.cpp" />
     <ClCompile Include="GameObject\Character\Enemy\Boss1\Boss1StateJump.cpp" />
@@ -187,6 +188,7 @@
     <Image Include="Image\Cloud.png" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="GameObject\Character\Enemy\EnemyGenerator.h" />
     <ClInclude Include="GameObject\Character\Enemy\Boss1\Boss1StateDeath.h" />
     <ClInclude Include="GameObject\Character\Enemy\Boss1\Boss1StateTeleportAttack.h" />
     <ClInclude Include="GameObject\Bullet\BulletData.h" />

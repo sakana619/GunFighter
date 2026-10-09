@@ -10,6 +10,7 @@ namespace Animation {
 		Idle = 0,
 		Run,
 		Shoot,
+		RunShoot,
 		Jump,
 		Knockback,
 		Dead,

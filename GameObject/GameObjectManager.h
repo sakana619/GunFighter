@@ -33,6 +33,9 @@ public:
 	template<class T, class... Args>
 	T* CreateObject(Args&&... args);
 
+	template<class T>
+	T* SearchObject();
+
 	/// <summary>
 	/// 管理しているオブジェクトの取得
 	/// </summary>
@@ -64,5 +67,24 @@ inline T* GameObjectManager::CreateObject(Args && ...args)
 	m_pObjects.push_back(std::move(obj));
 
 	return rawPtr;
+
+}
+
+template<class T>
+inline T* GameObjectManager::SearchObject()
+{
+	//GameObjectを継承しているか確認
+	static_assert(std::is_base_of<GameObject, T>::value, "");
+
+	for (const auto& object : m_pObjects) {
+		//探しているクラスにキャスト
+		T* check = dynamic_cast<T*>(object.get());
+		//キャストが成功したオブジェクトを返す
+		if (check)return check;
+
+	}
+
+	//見つからなかったのでnullptrを返す
+	return nullptr;
 
 }

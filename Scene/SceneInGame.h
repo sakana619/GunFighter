@@ -9,6 +9,7 @@ class BulletManager;
 class Camera;
 class Stage;
 class PlayerUIMenu;
+class EnemyGenerator;
 
 class SceneInGame :public SceneBase
 {
@@ -25,6 +26,10 @@ public:
 
 private:
 
+	void BuildWorld(int id);
+
+private:
+
 	std::unique_ptr<GameObjectManager>m_pGameObjectMgr;
 
 	Player* m_pPlayer;
@@ -34,5 +39,7 @@ private:
 	std::unique_ptr<Stage>m_pStage;
 
 	std::unique_ptr<PlayerUIMenu>m_pPlayerMenu;
+
+	std::unique_ptr<EnemyGenerator>m_pEnemyGenerator;
 
 };

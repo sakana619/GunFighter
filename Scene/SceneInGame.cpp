@@ -3,17 +3,16 @@
 #include<DxLib.h>
 #include"../GameObject/GameObjectManager.h"
 #include"../GameObject/Bullet/BulletManager.h"
+#include"../GameObject/Character/Enemy/EnemyGenerator.h"
 #include"../GameObject/Character/Player/Player.h"
+#include"../GameObject/Stage/Stage.h"
+#include"../Scene/ResultScene.h"
+#include"../UI/Menu/PlayerUIMenu.h"
 
 #include"../GameObject/Stage/Gimmick/PassableFloor.h"
-#include"../GameObject/Character/Enemy/Boss1/EnemyBoss1.h"
-#include"../GameObject/Stage/Stage.h"
-#include"../UI/Menu/PlayerUIMenu.h"
 
 //テスト用
 PassableFloor* passableFloor;
-EnemyBoss1* enemy;
-PlayerUIMenu* m_pPlayerMenu;
 
 SceneInGame::SceneInGame() :
 	m_pGameObjectMgr(nullptr),
@@ -39,13 +38,9 @@ void SceneInGame::Init()
 	passableFloor = m_pGameObjectMgr->CreateObject<PassableFloor>();
 	passableFloor->SetPosition(Vector3(400, 400, 0));
 
-	enemy = m_pGameObjectMgr->CreateObject<EnemyBoss1>(m_pPlayer, m_pBulletMgr.get());
-
-	m_pStage = std::make_unique<Stage>();
-
-	m_pStage->BuildStage(1, m_pGameObjectMgr.get());
-
 	m_pBulletMgr->Init(m_pGameObjectMgr.get());
+
+	BuildWorld(1);
 
 }
 
@@ -55,7 +50,7 @@ SceneBase* SceneInGame::Update(float deltaTime)
 	m_pGameObjectMgr->Update(deltaTime);
 
 	if (m_pPlayer->IsFinishedDeathAction()) {
-		return new SceneInGame();
+		return new ResultScene(ResultScene::Type::GameOver);
 	}
 
 	m_pGameObjectMgr->CheckCollision();
@@ -81,5 +76,16 @@ void SceneInGame::End()
 	m_pStage->End();
 
 	m_pPlayerMenu->End();
+
+}
+
+void SceneInGame::BuildWorld(int id)
+{
+
+	m_pStage = std::make_unique<Stage>();
+
+	m_pStage->BuildStage(id, m_pGameObjectMgr.get());
+
+	m_pEnemyGenerator->GenerateEnemy(id, m_pGameObjectMgr.get(), m_pBulletMgr.get());
 
 }

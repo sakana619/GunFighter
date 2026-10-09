@@ -32,6 +32,12 @@ public:
 	/// </summary>
 	void End();
 
+	/// <summary>
+	/// ステージ終了したか判定
+	/// </summary>
+	/// <returns></returns>
+	bool IsFinishedStage();
+
 private:
 
 	std::unique_ptr<Map>m_pMap;
