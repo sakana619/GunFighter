@@ -118,9 +118,6 @@ void Player::Draw()
 
 	m_animController->Draw(m_drawScale, 0.0f, m_direction);
 
-	printfDx(" animIndex %d\n", m_animController->GetPlayingAnimIndex());
-	printfDx(" motionFrame %d\n", m_animController->GetMotionFrame());
-
 	for (auto& collision : m_collisions) {
 		collision.shape->DrawCollisionShape();
 	}

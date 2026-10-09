@@ -20,7 +20,7 @@ namespace {
 	constexpr BulletData BULLET_DATA{
 		10,		//ƒ_ƒ[ƒW
 		200,	//‘¬“x
-		30,		//’e‚Ì”¼Œa
+		1.2f,	//’e‚ÌŠg‘å—¦
 		Character::Type::Enemy	//Žg—pŽÒ
 	};
 
@@ -59,8 +59,6 @@ void Boss1StateShoot::Update(float deltaTime)
 	//XVˆ—
 	UpdateMove(deltaTime, ownerPos);
 	UpdateShoot(deltaTime, ownerPos);
-
-	DrawCircle(MOVEMENT_POINTS[m_nextMovePointIndex].x, MOVEMENT_POINTS[m_nextMovePointIndex].y, 5, 0xffffff, TRUE);
 
 	//Šp“x‚ÌŒvŽZ
 	float targetAngle = MyMath::ToTargetAngleRad(ownerPos, m_owner.GetPlayer()->GetPosition());

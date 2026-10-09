@@ -19,6 +19,10 @@ namespace {
 	//当たった時に与えるダメージ
 	constexpr int ON_HIT_DAMAGE = 10;
 
+	constexpr Vector3 COLLISION_SIZE{ 80, 100, 0 };
+
+	constexpr float DRAW_SCALE = 2.0f;
+
 }
 
 EnemyBoss1::EnemyBoss1(Player* pPlayer, BulletManager* pBulletMgr) :
@@ -38,10 +42,12 @@ void EnemyBoss1::Init()
 	//ステートの設定
 	m_stateMachine->ChangeState(Boss1State::Shoot);
 
+	m_pBulletMgr->Shoot({ 10,100,7,Character::Type::Enemy }, m_transform.position, 0.0f, BulletBase::Type::StageSpin);
+
 	m_hp = MAX_HP;
 
 	//コリジョンの追加
-	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(80, 100, 0)), CollisionType::Body);
+	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, COLLISION_SIZE), CollisionType::Body);
 
 }
 
@@ -58,7 +64,7 @@ void EnemyBoss1::Draw()
 		collision.shape->DrawCollisionShape();
 	}
 
-	m_animController->Draw(2.0f, 0.0f, m_direction);
+	m_animController->Draw(DRAW_SCALE, 0.0f, m_direction);
 
 	m_stateMachine->Draw();
 

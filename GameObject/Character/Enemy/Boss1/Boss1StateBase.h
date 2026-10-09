@@ -3,6 +3,8 @@
 #include"../GameObject/GameObject.h"
 #include"../GameObject/Character/Enemy/Boss1/Boss1State.h"
 
+#include<vector>
+
 class EnemyBoss1;
 class Boss1StateMachine;
 
@@ -54,6 +56,8 @@ public:
 	/// <returns></returns>
 	virtual Boss1State GetState() = 0;
 
+	void UpdateMoveEffect(float deltaTime);
+
 	void ResetElapsedTime() { m_elapsedTimeSec = 0.0f; }
 
 protected:
@@ -72,5 +76,11 @@ protected:
 	/// Œo‰ßŽžŠÔ
 	/// </summary>
 	float m_elapsedTimeSec;
+
+	static std::vector<int>m_moveEffect;
+
+	float m_effectMotionCounter;
+
+	int m_effectMotionFrame;
 
 };

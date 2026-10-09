@@ -7,6 +7,7 @@
 #include"../GameObject/Character/Player/Player.h"
 #include"../GameObject/Stage/Stage.h"
 #include"../Scene/ResultScene.h"
+#include"../System/Time.h"
 #include"../UI/Menu/PlayerUIMenu.h"
 
 #include"../GameObject/Stage/Gimmick/PassableFloor.h"
@@ -49,16 +50,18 @@ SceneBase* SceneInGame::Update(float deltaTime)
 
 	m_pGameObjectMgr->Update(deltaTime);
 
+	m_pGameObjectMgr->CheckCollision();
+	m_pStage->CheckCollision(m_pGameObjectMgr.get());
+
+	//ゲームオーバー判定
 	if (m_pPlayer->IsFinishedDeathAction()) {
+		Time::SetTimeScale(1.0f);
 		return new ResultScene(ResultScene::Type::GameOver);
 	}
-
+	//ゲームクリア判定
 	if (m_pEnemyManager->IsFinishedDeathEffect()) {
 		return new ResultScene(ResultScene::Type::Clear);
 	}
-
-	m_pGameObjectMgr->CheckCollision();
-	m_pStage->CheckCollision(m_pGameObjectMgr.get());
 
 	return nullptr;
 }

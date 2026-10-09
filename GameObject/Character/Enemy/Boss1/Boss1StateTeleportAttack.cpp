@@ -4,8 +4,6 @@
 #include"../GameObject/Character/Enemy/Boss1/Boss1StateMachine.h"
 
 #include<DxLib.h>
-#include<string>
-#include<cassert>
 #include"../GameObject/Character/Player/Player.h"
 #include"../Utility/Vector3.h"
 
@@ -18,10 +16,6 @@ namespace {
 	//攻撃時の移動速度
 	constexpr float ATTACK_MOVE_SPEED = 1000;
 
-	//移動エフェクトのファイルパス
-	const char* const MOVE_EFFECT_PATH = ".\\Resource\\Enemy\\TeleportAttack\\force-field";
-	//移動エフェクトのアニメーションの数
-	constexpr int MOVE_EFFECT_ANIM_COUNT = 5;
 	//
 	constexpr float SHOW_MOVE_EFFECT_ANGLE_OFFSET = 90 * MyMath::ToRadian;
 
@@ -31,25 +25,9 @@ Boss1StateTeleportAttack::Boss1StateTeleportAttack(EnemyBoss1& owner, Boss1State
 	Boss1StateBase(owner, stateMachine),
 	m_state(State::Charge),
 	m_teleportPos(Vector3::Zero),
-	m_chargeElapsedSec(0.0f),
-	m_moveEffect(),
-	m_effectMotionCounter(0.0f),
-	m_effectMotionFrame(0)
+	m_chargeElapsedSec(0.0f)
 {
 
-	m_moveEffect.reserve(MOVE_EFFECT_ANIM_COUNT);
-
-	for (int i = 0; i < MOVE_EFFECT_ANIM_COUNT; i++) {
-		//ファイルパスの作成
-		std::string filePath = MOVE_EFFECT_PATH + std::to_string(i + 1) + ".png";
-		//画像の読み込み
-		int graph = LoadGraph(filePath.c_str());
-		//失敗していたら警告
-		assert(graph != -1 && "敵の死亡演出読み込み失敗");
-		//画像の追加
-		m_moveEffect.push_back(graph);
-
-	}
 
 }
 
@@ -68,14 +46,12 @@ void Boss1StateTeleportAttack::Update(float deltaTime)
 		break;
 	}
 
-	UpdateAnimation(deltaTime);
+	UpdateMoveEffect(deltaTime);
 
 }
 
 void Boss1StateTeleportAttack::OnDraw()
 {
-
-	DrawCircle(m_teleportPos.x, m_teleportPos.y, 5, 0x0000ff, true);
 
 	Vector3 ownerPos = m_owner.GetPosition();
 	//距離の計算
@@ -144,23 +120,6 @@ void Boss1StateTeleportAttack::UpdateAttack(float deltaTime)
 	else {
 		//行動の変更
 		ChangeStateCharge();
-	}
-
-}
-
-void Boss1StateTeleportAttack::UpdateAnimation(float deltaTime)
-{
-
-	m_effectMotionCounter += deltaTime;
-
-	if (m_effectMotionCounter < 0.1f)return;
-
-	m_effectMotionCounter = 0;
-
-	m_effectMotionFrame++;
-
-	if (m_effectMotionFrame >= m_moveEffect.size() - 1) {
-		m_effectMotionFrame = 0;
 	}
 
 }

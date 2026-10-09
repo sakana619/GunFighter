@@ -16,12 +16,21 @@ class BulletBase :public GameObject
 
 public:
 
+	enum class Type {
+		Normal,
+		StageSpin,
+		Max
+	};
+
+
+public:
+
 	BulletBase();
 	virtual ~BulletBase()override = default;
 
-	virtual void Init()override;
-	virtual void Update(float deltaTime)override;
-	virtual void Draw()override;
+	void Init();
+	virtual void Update(float deltaTime)override = 0;
+	virtual void Draw()override = 0;
 	virtual void End()override;
 
 	void ResolveCollision(
@@ -38,17 +47,13 @@ public:
 	/// <param name="moveAngleRad"></param>
 	virtual void Shoot(const BulletData& bulletData, const Vector3& spawnPos, float moveAngleRad);
 
+	virtual Type GetType()const = 0;
+
 private:
 
 	void SetCollisionSize();
 
-	/// <summary>
-	/// ヒットアニメーションの再生中か判定
-	/// </summary>
-	/// <returns></returns>
-	bool IsPlayingHitAnim()const;
-
-private:
+protected:
 
 	/// <summary>
 	/// 

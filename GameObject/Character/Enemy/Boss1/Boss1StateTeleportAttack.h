@@ -48,8 +48,6 @@ private:
 
 	void UpdateAttack(float deltaTime);
 
-	void UpdateAnimation(float deltaTime);
-
 	void ChangeStateCharge();
 
 private:
@@ -70,11 +68,5 @@ private:
 	/// チャージの経過時間
 	/// </summary>
 	float m_chargeElapsedSec;
-
-	std::vector<int>m_moveEffect;
-
-	float m_effectMotionCounter;
-
-	int m_effectMotionFrame;
 
 };

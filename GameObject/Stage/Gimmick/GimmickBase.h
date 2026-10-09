@@ -1,8 +1,13 @@
 #pragma once
 #include"../GameObject/GameObject.h"
+#include"../GameObject/Animation/Animation.h"
+#include"../GameObject/Animation/AnimationController.h"
+
+#include<vector>
 
 class CharacterBase;
 class Player;
+class AnimationController;
 
 /// <summary>
 /// ステージギミックの基底クラス
@@ -41,6 +46,11 @@ protected:
 	/// <summary>
 	/// 画像
 	/// </summary>
-	int m_graphHandle;
+	std::vector<std::vector<int>>m_graphHandle;
+
+	/// <summary>
+	/// アニメーションコントローラー
+	/// </summary>
+	std::unique_ptr<AnimationController>m_animController;
 
 };

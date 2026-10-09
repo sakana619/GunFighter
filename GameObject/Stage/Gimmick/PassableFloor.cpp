@@ -2,9 +2,16 @@
 #include"../GameObject/Stage/Gimmick/GimmickBase.h"
 #include"../GameObject/Character/CharacterBase.h"
 
+#include"../GameObject/Animation/AnimationController.h"
 #include"../GameObject/Character/Player/Player.h"
 #include"../GameObject/Component/Collision.h"
 #include"../GameObject/Component/CollisionJudge.h"
+
+namespace {
+
+	const char* const GRAPH_FILE_PATH = ".\\Resource\\Gimmick\\PassableFloot.png";
+
+}
 
 PassableFloor::PassableFloor()
 {
@@ -14,19 +21,35 @@ void PassableFloor::Init()
 {
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(100, 20, 0)), CollisionType::Body);
 
+	m_graphHandle.resize(1);
+
+	m_graphHandle[0].resize(8);
+
+	LoadDivGraph(GRAPH_FILE_PATH, 
+		8, 8, 1, 
+		32, 8, 
+		m_graphHandle[0].data());
+
+	std::vector<Animation::Data>animData;
+
+	animData.push_back({ 0,0,true });
+
+	m_animController = std::make_unique<AnimationController>(m_graphHandle, animData, &m_transform.position);
+	m_animController->PlayAnimation(0);
+
 	m_collisionTag = CollisionTag::Map;
 
 }
 
 void PassableFloor::Update(float deltaTime)
 {
-
+	m_animController->Update(deltaTime);
 	CheckHitToIgnoreCollision();
-
 }
 
 void PassableFloor::Draw()
 {
+	m_animController->Draw(3.5f, 0);
 	m_collisions[0].shape->DrawCollisionShape();
 }
 

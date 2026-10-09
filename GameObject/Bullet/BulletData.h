@@ -17,9 +17,9 @@ struct BulletData
 	float speed;
 
 	/// <summary>
-	/// ’e‚Ì”¼Œa
+	/// ’e‚ÌŠg‘å—¦
 	/// </summary>
-	float radius;
+	float scale;
 
 	/// <summary>
 	/// Žg—pŽÒ
