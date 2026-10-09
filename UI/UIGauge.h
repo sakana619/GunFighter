@@ -6,7 +6,6 @@ class UIGauge :public UIImage
 
 public:
 
-	UIGauge();
 	UIGauge(int gaugeGraphHandle,int bgGraphHandle);
 	~UIGauge()override = default;
 

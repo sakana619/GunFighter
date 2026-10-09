@@ -168,6 +168,8 @@
     <ClCompile Include="GameObject\Character\Player\PlayerShoot.cpp" />
     <ClCompile Include="Scene\ResultScene.cpp" />
     <ClCompile Include="Scene\SceneTitle.cpp" />
+    <ClCompile Include="UI\UIMessage.cpp" />
+    <ClCompile Include="UI\Menu\TitleMenu.cpp" />
     <ClCompile Include="UI\Menu\PlayerUIMenu.cpp" />
     <ClCompile Include="Scene\SceneInGame.cpp" />
     <ClCompile Include="Scene\SceneBase.cpp" />
@@ -224,6 +226,8 @@
     <ClInclude Include="GameObject\Character\Player\PlayerShoot.h" />
     <ClInclude Include="Scene\ResultScene.h" />
     <ClInclude Include="Scene\SceneTitle.h" />
+    <ClInclude Include="UI\UIMessage.h" />
+    <ClInclude Include="UI\Menu\TitleMenu.h" />
     <ClInclude Include="UI\Menu\PlayerUIMenu.h" />
     <ClInclude Include="Scene\SceneInGame.h" />
     <ClInclude Include="Scene\SceneBase.h" />

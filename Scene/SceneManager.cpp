@@ -30,7 +30,7 @@ void SceneManager::Init()
 
 	m_pScene = new SceneTitle();
 
-	SceneTitle::SetEndLoop([this]() {m_isEnd = true; });
+	SceneTitle::SetExecuteEnd([this]() {m_isEnd = true; });
 
 	assert(m_pScene);
 	//ƒV[ƒ“‚Ì‰Šú‰»
