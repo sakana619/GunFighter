@@ -16,6 +16,7 @@ namespace {
 }
 
 TitleMenu::TitleMenu() :
+	m_currentSelectIndex(0),
 	m_startMessage(nullptr),
 	m_endMessage(nullptr)
 {
@@ -35,5 +36,36 @@ void TitleMenu::Init()
 
 	m_endMessage->SetPosition(END_MESSAGE_POS);
 	m_endMessage->SetMessage(END_MESSAGE);
+
+}
+
+void TitleMenu::OnInputUp()
+{
+	m_currentSelectIndex++;
+	ClampSelectIndex();
+}
+
+void TitleMenu::OnInputDown()
+{
+	m_currentSelectIndex--;
+	ClampSelectIndex();
+}
+
+TitleMenu::SelectEffect TitleMenu::GetCurrentSelect()
+{
+	return static_cast<SelectEffect>(m_currentSelectIndex);
+}
+
+void TitleMenu::ClampSelectIndex()
+{
+
+	int effectMax = static_cast<int>(SelectEffect::Max);
+
+	if (m_currentSelectIndex < 0) {
+		m_currentSelectIndex = effectMax - 1;
+	}
+	else if (m_currentSelectIndex >= effectMax) {
+		m_currentSelectIndex = 0;
+	}
 
 }

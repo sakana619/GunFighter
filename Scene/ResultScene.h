@@ -1,6 +1,10 @@
 #pragma once
 #include"../Scene/SceneBase.h"
 
+#include<memory>
+
+class ResultMenu;
+
 /// <summary>
 /// リザルトシーン
 /// </summary>
@@ -23,5 +27,9 @@ public:
 	SceneBase* Update(float deltaTime)override;
 	void Draw()override;
 	void End()override;
+
+private:
+
+	std::unique_ptr<ResultMenu>m_pMenu;
 
 };

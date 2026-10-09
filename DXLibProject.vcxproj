@@ -166,6 +166,7 @@
     <ClCompile Include="GameObject\Stage\Map\Map.cpp" />
     <ClCompile Include="GameObject\Stage\Map\MapObject.cpp" />
     <ClCompile Include="GameObject\Character\Player\PlayerShoot.cpp" />
+    <ClCompile Include="UI\Menu\ResultMenu.cpp" />
     <ClCompile Include="Scene\ResultScene.cpp" />
     <ClCompile Include="Scene\SceneTitle.cpp" />
     <ClCompile Include="UI\UIMessage.cpp" />
@@ -224,6 +225,7 @@
     <ClInclude Include="GameObject\Stage\Map\MapObject.h" />
     <ClInclude Include="GameObject\Stage\Map\MapTile.h" />
     <ClInclude Include="GameObject\Character\Player\PlayerShoot.h" />
+    <ClInclude Include="UI\Menu\ResultMenu.h" />
     <ClInclude Include="Scene\ResultScene.h" />
     <ClInclude Include="Scene\SceneTitle.h" />
     <ClInclude Include="UI\UIMessage.h" />

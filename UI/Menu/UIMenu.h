@@ -46,7 +46,6 @@ protected:
 
 protected:
 
-
 	/// <summary>
 	/// アクティブ状態
 	/// </summary>
