@@ -14,7 +14,7 @@ namespace {
 	const char* const MOVE_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Move.png";
 	const char* const TAKEHIT_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\TakeHit.png";
 
-	constexpr int MAX_HP = 200;
+	constexpr int MAX_HP = 300;
 
 	//当たった時に与えるダメージ
 	constexpr int ON_HIT_DAMAGE = 10;
@@ -42,8 +42,7 @@ void EnemyBoss1::Init()
 	//ステートの設定
 	m_stateMachine->ChangeState(Boss1State::Shoot);
 
-	m_pBulletMgr->Shoot({ 10,100,7,Character::Type::Enemy }, m_transform.position, 0.0f, BulletBase::Type::StageSpin);
-
+	//HPを最大値に設定
 	m_hp = MAX_HP;
 
 	//コリジョンの追加
@@ -59,10 +58,6 @@ void EnemyBoss1::Update(float deltaTime)
 
 void EnemyBoss1::Draw()
 {
-
-	for (auto& collision : m_collisions) {
-		collision.shape->DrawCollisionShape();
-	}
 
 	m_animController->Draw(DRAW_SCALE, 0.0f, m_direction);
 

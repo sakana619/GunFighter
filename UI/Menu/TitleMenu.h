@@ -48,6 +48,8 @@ private:
 	/// </summary>
 	void ClampSelectIndex();
 
+	void SetSelectImagePos(int index);
+
 private:
 
 	/// <summary>

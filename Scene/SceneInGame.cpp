@@ -7,6 +7,7 @@
 #include"../GameObject/Character/Player/Player.h"
 #include"../GameObject/Stage/Stage.h"
 #include"../Scene/ResultScene.h"
+#include"../System/SoundManager.h"
 #include"../System/Time.h"
 #include"../UI/Menu/PlayerUIMenu.h"
 
@@ -43,6 +44,8 @@ void SceneInGame::Init()
 
 	BuildWorld(1);
 
+	SoundManager::GetInstance().PlayBGM(Sound::BGM::GameScene);
+
 }
 
 SceneBase* SceneInGame::Update(float deltaTime)
@@ -56,7 +59,7 @@ SceneBase* SceneInGame::Update(float deltaTime)
 	//ゲームオーバー判定
 	if (m_pPlayer->IsFinishedDeathAction()) {
 		Time::SetTimeScale(1.0f);
-		return new ResultScene(ResultScene::Reason::Clear);
+		return new ResultScene(ResultScene::Reason::GameOver);
 	}
 	//ゲームクリア判定
 	if (m_pEnemyManager->IsFinishedDeathEffect()) {

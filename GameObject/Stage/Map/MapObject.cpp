@@ -33,10 +33,6 @@ void MapObject::Draw()
 
 	DrawExtendGraph(m_transform.position.x - HALF_SIZE, m_transform.position.y - HALF_SIZE, m_transform.position.x + HALF_SIZE, m_transform.position.y + HALF_SIZE, m_graphHandle, TRUE);
 
-	for (auto& collision : m_collisions) {
-		collision.shape->DrawCollisionShape();
-	}
-
 }
 
 void MapObject::End()

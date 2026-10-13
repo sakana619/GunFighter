@@ -51,10 +51,6 @@ void NormalBullet::Draw()
 
 	m_animController->Draw(DEFAULT_DRAW_SCALE * m_data.scale, angle);
 
-	for (const auto& collision : m_collisions) {
-		collision.shape->DrawCollisionShape();
-	}
-
 }
 
 void NormalBullet::End()

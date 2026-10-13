@@ -65,6 +65,8 @@ void SceneManager::Update()
 	}
 	//フェード処理の更新
 	FadeManager::GetInstance().Update(deltaTime);
+	//BGMのフェード処理
+	SoundManager::GetInstance().UpdateFade(deltaTime);
 
 	//次のシーンがあってフェードアウトが終わっていれば
 	if (m_pNextScene && !FadeManager::GetInstance().IsFadingOut()) {

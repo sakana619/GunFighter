@@ -4,6 +4,7 @@
 #include<DxLib.h>
 #include"../UI/UIImage.h"
 #include"../UI/UIMessage.h"
+#include"../Utility/MyMath.h"
 #include"../Utility/Vector3.h"
 
 namespace {
@@ -20,13 +21,20 @@ namespace {
 
 	constexpr Vector3 TITLE_LOGO_POS{ 400,170,0 };
 
+	const char* const SELECT_IMAGE_FILE_PATH = ".\\Resource\\UI\\RubyArrow_preview.png";
+
+	constexpr Vector3 SELECT_IMAGE_OFFSET_POS{ -40,10,0 };
+
+	constexpr float SELECT_IMAGE_ANGLE = 120 * MyMath::ToRadian;
+
 }
 
 TitleMenu::TitleMenu() :
 	m_currentSelectIndex(0),
 	m_pStartMessage(nullptr),
 	m_pEndMessage(nullptr),
-	m_pTitleLogo(nullptr)
+	m_pTitleLogo(nullptr),
+	m_pSelectImage(nullptr)
 {
 }
 
@@ -49,6 +57,12 @@ void TitleMenu::Init()
 
 	m_pTitleLogo->SetScale(TITLE_LOGO_SCALE);
 	m_pTitleLogo->SetPosition(TITLE_LOGO_POS);
+
+	m_pSelectImage = AddUI<UIImage>(LoadGraph(SELECT_IMAGE_FILE_PATH));
+	m_pSelectImage->SetAngle(SELECT_IMAGE_ANGLE);
+
+	m_currentSelectIndex = 0;
+	SetSelectImagePos(m_currentSelectIndex);
 
 }
 
@@ -79,6 +93,23 @@ void TitleMenu::ClampSelectIndex()
 	}
 	else if (m_currentSelectIndex >= effectMax) {
 		m_currentSelectIndex = 0;
+	}
+
+	SetSelectImagePos(m_currentSelectIndex);
+
+}
+
+void TitleMenu::SetSelectImagePos(int index)
+{
+
+	SelectEffect indexEffect = static_cast<SelectEffect>(index);
+
+	//À•W‚ÌÝ’è
+	if (indexEffect == SelectEffect::ToInGame) {
+		m_pSelectImage->SetPosition(START_MESSAGE_POS + SELECT_IMAGE_OFFSET_POS);
+	}
+	if (indexEffect == SelectEffect::ToEnd) {
+		m_pSelectImage->SetPosition(END_MESSAGE_POS + SELECT_IMAGE_OFFSET_POS);
 	}
 
 }

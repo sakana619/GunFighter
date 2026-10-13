@@ -4,6 +4,7 @@
 #include<DxLib.h>
 #include"../UI/UIImage.h"
 #include"../UI/UIMessage.h"
+#include"../Utility/MyMath.h"
 #include"../Utility/Vector3.h"
 
 namespace {
@@ -17,7 +18,7 @@ namespace {
 
 	//ゲームオーバーのロゴ
 	const char* const GAMEOVER_LOGO_FILE_PATH = ".\\Resource\\UI\\GameOverLogo.png";
-	constexpr float GAMEOVER_LOGO_SCALE = 0.3f;
+	constexpr float GAMEOVER_LOGO_SCALE = 0.25f;
 
 	//ゲームクリアのロゴ
 	const char* const GAMECLEAR_LOGO_FILE_PATH = ".\\Resource\\UI\\GameClearLogo.png";
@@ -26,13 +27,20 @@ namespace {
 	//リザルトロゴ座標
 	constexpr Vector3 RESULT_LOGO_POS{ 400,170,0 };
 
+	const char* const SELECT_IMAGE_FILE_PATH = ".\\Resource\\UI\\RubyArrow_preview.png";
+
+	constexpr Vector3 SELECT_IMAGE_OFFSET_POS{ -40,10,0 };
+
+	constexpr float SELECT_IMAGE_ANGLE = 120 * MyMath::ToRadian;
+
 }
 
-ResultMenu::ResultMenu():
+ResultMenu::ResultMenu() :
 	m_currentSelectIndex(0),
 	m_toGameMessage(nullptr),
 	m_toTitleMessage(nullptr),
-	m_pResultLogo(nullptr)
+	m_pResultLogo(nullptr),
+	m_pSelectImage(nullptr)
 {
 }
 
@@ -51,6 +59,12 @@ void ResultMenu::Init()
 
 	m_pResultLogo = AddUI<UIImage>();
 	m_pResultLogo->SetPosition(RESULT_LOGO_POS);
+
+	m_pSelectImage = AddUI<UIImage>(LoadGraph(SELECT_IMAGE_FILE_PATH));
+	m_pSelectImage->SetAngle(SELECT_IMAGE_ANGLE);
+
+	m_currentSelectIndex = 0;
+	SetSelectImagePos(m_currentSelectIndex);
 
 }
 
@@ -106,6 +120,23 @@ void ResultMenu::ClampSelectIndex()
 	}
 	else if (m_currentSelectIndex >= effectMax) {
 		m_currentSelectIndex = 0;
+	}
+
+	SetSelectImagePos(m_currentSelectIndex);
+
+}
+
+void ResultMenu::SetSelectImagePos(int index)
+{
+
+	SelectEffect indexEffect = static_cast<SelectEffect>(index);
+
+	//座標の設定
+	if (indexEffect == SelectEffect::ToInGame) {
+		m_pSelectImage->SetPosition(TO_GAME_MESSAGE_POS + SELECT_IMAGE_OFFSET_POS);
+	}
+	if (indexEffect == SelectEffect::ToTitle) {
+		m_pSelectImage->SetPosition(TO_TITLE_MESSAGE_POS + SELECT_IMAGE_OFFSET_POS);
 	}
 
 }

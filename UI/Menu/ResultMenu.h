@@ -55,6 +55,8 @@ private:
 	/// </summary>
 	void ClampSelectIndex();
 
+	void SetSelectImagePos(int index);
+
 private:
 
 	/// <summary>
@@ -76,5 +78,10 @@ private:
 	/// リザルトのロゴ
 	/// </summary>
 	UIImage* m_pResultLogo;
+
+	/// <summary>
+	/// 選択中を表示画像
+	/// </summary>
+	UIImage* m_pSelectImage;
 
 };

@@ -134,13 +134,6 @@ void Player::Draw()
 
 	m_animController->Draw(m_drawScale, 0.0f, m_direction);
 
-	for (auto& collision : m_collisions) {
-		int color = collision.type == CollisionType::Body ? 0xffffff : 0xff0000;
-		collision.shape->DrawCollisionShape(color);
-	}
-
-	printfDx(" fallSpeed %f\n", m_fallSpeed);
-
 }
 
 void Player::End()

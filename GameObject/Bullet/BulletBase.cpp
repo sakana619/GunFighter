@@ -10,7 +10,7 @@
 
 namespace {
 
-	constexpr float DEFAULT_RADIUS = 30.0f;
+	constexpr float DEFAULT_RADIUS = 20.0f;
 
 	constexpr float DEFAULT_DRAW_SCALE = 3.0f;
 	//ヒットアニメーションのID
@@ -46,7 +46,7 @@ void BulletBase::Init()
 
 	m_animController = std::make_unique<AnimationController>(m_graphHandle, m_animData, &m_transform.position);
 
-	AddCollision(std::make_unique<Collision::Sphere>(Vector3::Zero, 90), CollisionType::Body);
+	AddCollision(std::make_unique<Collision::Sphere>(Vector3::Zero, DEFAULT_RADIUS), CollisionType::Body);
 	//コリジョンのタグを設定
 	m_collisionTag = CollisionTag::Bullet;
 

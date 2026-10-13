@@ -50,7 +50,6 @@ void PassableFloor::Update(float deltaTime)
 void PassableFloor::Draw()
 {
 	m_animController->Draw(3.5f, 0);
-	m_collisions[0].shape->DrawCollisionShape();
 }
 
 void PassableFloor::End()
