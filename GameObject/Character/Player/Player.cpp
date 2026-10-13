@@ -34,7 +34,7 @@ namespace {
 	//足コリジョンサイズ
 	constexpr Vector3 FOOT_COLLISION_SIZE{ 50.0f,5.0f,0 };
 	//足コリジョンオフセット
-	constexpr Vector3 FOOT_COLLISION_OFFSET{ 0.0f,27.0f,0 };
+	constexpr Vector3 FOOT_COLLISION_OFFSET{ 0.0f,25.0f,0 };
 
 	//移動速度
 	constexpr float MOVE_SPEED = 100.0f;
@@ -135,7 +135,8 @@ void Player::Draw()
 	m_animController->Draw(m_drawScale, 0.0f, m_direction);
 
 	for (auto& collision : m_collisions) {
-		collision.shape->DrawCollisionShape();
+		int color = collision.type == CollisionType::Body ? 0xffffff : 0xff0000;
+		collision.shape->DrawCollisionShape(color);
 	}
 
 	printfDx(" fallSpeed %f\n", m_fallSpeed);

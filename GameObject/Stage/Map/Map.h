@@ -43,4 +43,9 @@ private:
 	/// </summary>
 	std::array<int, static_cast<int>(MapTile::Max)>m_graphHandles;
 
+	/// <summary>
+	/// ”wŒi‚Ì‰æ‘œ
+	/// </summary>
+	int m_bgGraphHandle;
+
 };

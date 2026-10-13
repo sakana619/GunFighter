@@ -69,8 +69,9 @@ SceneBase* SceneInGame::Update(float deltaTime)
 void SceneInGame::Draw()
 {
 
-	m_pGameObjectMgr->Draw();
 	m_pStage->Draw();
+
+	m_pGameObjectMgr->Draw();
 
 	m_pPlayerMenu->Draw();
 

@@ -5,6 +5,7 @@
 #include<string>
 #include"../GameObject/Stage/Map/MapData.h"
 #include"../GameObject/GameObjectManager.h"
+#include"../System/Game.h"
 #include"../Utility/Loader/LoadData.h"
 #include"../Utility/Loader/DataConvert.h"
 
@@ -12,11 +13,14 @@ namespace {
 
 	const char* const MAP_DATA_FILE_PATH = ".\\Data\\Stage\\Map_";
 
+	const char* const BACKGROUND_FILE_PATH = ".\\Resource\\Map\\BackGround\\BackGround_";
+
 }
 
 Map::Map() :
 	m_pObjects(),
-	m_graphHandles()
+	m_graphHandles(),
+	m_bgGraphHandle(-1)
 {
 	//‰æ‘œ‚Ì“Ç‚İ‚İ
 	LoadMapGraph();
@@ -26,6 +30,10 @@ Map::~Map() = default;
 
 void Map::Draw()
 {
+
+	if (m_bgGraphHandle != -1) {
+		DrawExtendGraph(0, 0, Game::kScreenWidth, Game::kScreenHeight, m_bgGraphHandle, TRUE);
+	}
 
 	for (const auto& object : m_pObjects) {
 		object->Draw();
@@ -117,5 +125,8 @@ void Map::BuildMap(int id)
 
 		}
 	}
+
+	//”wŒi‚Ì“Ç‚İ‚İ
+	m_bgGraphHandle = LoadGraph(std::string(BACKGROUND_FILE_PATH + std::to_string(id) + ".png").c_str());
 
 }
