@@ -167,6 +167,7 @@
     <ClCompile Include="GameObject\Character\Player\PlayerShoot.cpp" />
     <ClCompile Include="GameObject\Bullet\StageSpinBullet.cpp" />
     <ClCompile Include="GameObject\Bullet\NormalBullet.cpp" />
+    <ClCompile Include="System\SoundManager.cpp" />
     <ClCompile Include="UI\Menu\ResultMenu.cpp" />
     <ClCompile Include="Scene\ResultScene.cpp" />
     <ClCompile Include="Scene\SceneTitle.cpp" />
@@ -227,6 +228,7 @@
     <ClInclude Include="GameObject\Character\Player\PlayerShoot.h" />
     <ClInclude Include="GameObject\Bullet\StageSpinBullet.h" />
     <ClInclude Include="GameObject\Bullet\NormalBullet.h" />
+    <ClInclude Include="System\SoundManager.h" />
     <ClInclude Include="UI\Menu\ResultMenu.h" />
     <ClInclude Include="Scene\ResultScene.h" />
     <ClInclude Include="Scene\SceneTitle.h" />
