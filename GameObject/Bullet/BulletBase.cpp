@@ -103,4 +103,8 @@ void BulletBase::SetCollisionSize()
 		collision.shape->SetSize(DEFAULT_RADIUS * m_data.scale);
 	}
 
+	for (auto& collision : m_collisions) {
+		collision.shape->SetCenterPos(m_transform.position);
+	}
+
 }

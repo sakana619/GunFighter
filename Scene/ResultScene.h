@@ -13,14 +13,14 @@ class ResultScene :public SceneBase
 
 public:
 
-	enum class Type {
+	enum class Reason {
 		Clear,
 		GameOver,
 	};
 
 public:
 
-	ResultScene(Type result);
+	ResultScene(Reason result);
 	~ResultScene()override = default;
 
 	void Init()override;
@@ -29,6 +29,8 @@ public:
 	void End()override;
 
 private:
+
+	Reason m_reason;
 
 	std::unique_ptr<ResultMenu>m_pMenu;
 

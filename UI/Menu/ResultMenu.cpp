@@ -2,23 +2,37 @@
 #include"../UI/Menu/UIMenu.h"
 
 #include<DxLib.h>
+#include"../UI/UIImage.h"
 #include"../UI/UIMessage.h"
 #include"../Utility/Vector3.h"
 
 namespace {
-
+	//ゲームシーンへのメッセージ
 	const char* const TO_GAME_MESSAGE = "もう一度プレイ";
 	constexpr Vector3 TO_GAME_MESSAGE_POS{ 230,400,0 };
 
+	//タイトルシーンへのメッセージ
 	const char* const TO_TITLE_MESSAGE = "タイトルへ";
 	constexpr Vector3 TO_TITLE_MESSAGE_POS{ 230,500,0 };
+
+	//ゲームオーバーのロゴ
+	const char* const GAMEOVER_LOGO_FILE_PATH = ".\\Resource\\UI\\GameOverLogo.png";
+	constexpr float GAMEOVER_LOGO_SCALE = 0.3f;
+
+	//ゲームクリアのロゴ
+	const char* const GAMECLEAR_LOGO_FILE_PATH = ".\\Resource\\UI\\GameClearLogo.png";
+	constexpr float GAMECLEAR_LOGO_SCALE = 0.6f;
+
+	//リザルトロゴ座標
+	constexpr Vector3 RESULT_LOGO_POS{ 400,170,0 };
 
 }
 
 ResultMenu::ResultMenu():
 	m_currentSelectIndex(0),
 	m_toGameMessage(nullptr),
-	m_toTitleMessage(nullptr)
+	m_toTitleMessage(nullptr),
+	m_pResultLogo(nullptr)
 {
 }
 
@@ -34,6 +48,34 @@ void ResultMenu::Init()
 	m_toTitleMessage = AddUI<UIMessage>(messageFont);
 	m_toTitleMessage->SetMessage(TO_TITLE_MESSAGE);
 	m_toTitleMessage->SetPosition(TO_TITLE_MESSAGE_POS);
+
+	m_pResultLogo = AddUI<UIImage>();
+	m_pResultLogo->SetPosition(RESULT_LOGO_POS);
+
+}
+
+void ResultMenu::LoadResultLogo(ResultScene::Reason reason)
+{
+
+	int graphHandle = -1;
+
+	switch (reason)
+	{
+	case ResultScene::Reason::Clear:
+		//画像の読み込み
+		graphHandle = LoadGraph(GAMECLEAR_LOGO_FILE_PATH);
+		//拡大率の設定
+		m_pResultLogo->SetScale(GAMECLEAR_LOGO_SCALE);
+		break;
+	case ResultScene::Reason::GameOver:
+		//画像の読み込み
+		graphHandle = LoadGraph(GAMEOVER_LOGO_FILE_PATH);
+		//拡大率の設定
+		m_pResultLogo->SetScale(GAMEOVER_LOGO_SCALE);
+		break;
+	}
+	//画像の設定
+	m_pResultLogo->SetHandle(graphHandle);
 
 }
 

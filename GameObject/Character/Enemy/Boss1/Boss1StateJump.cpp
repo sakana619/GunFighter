@@ -102,6 +102,7 @@ void Boss1StateJump::Setup()
 
 void Boss1StateJump::Teardown()
 {
+	m_attackedCount = 0;
 }
 
 void Boss1StateJump::UpdateAimForPlayer(float deltaTime, const Vector3& ownerPos, const Vector3& playerPos)
@@ -116,6 +117,9 @@ void Boss1StateJump::UpdateAimForPlayer(float deltaTime, const Vector3& ownerPos
 		m_state = State::Attack;
 		//UŒ‚‰ñ”‚ğ‰ÁZ
 		m_attackedCount++;
+
+		m_attackWaitTimer = 0.0f;
+
 		return;
 	}
 	//–Ú“I‚ÌÀ•W

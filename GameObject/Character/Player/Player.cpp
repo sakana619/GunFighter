@@ -30,7 +30,7 @@ namespace {
 	constexpr int MAX_HP = 70;
 
 	//コリジョンサイズ
-	constexpr Vector3 BODY_COLLISION_SIZE{ 50.0f,50.0f,0 };
+	constexpr Vector3 BODY_COLLISION_SIZE{ 40.0f,50.0f,0 };
 	//足コリジョンサイズ
 	constexpr Vector3 FOOT_COLLISION_SIZE{ 50.0f,5.0f,0 };
 	//足コリジョンオフセット
@@ -78,7 +78,7 @@ Player::~Player()
 void Player::Init()
 {
 	//コリジョンの追加
-	AddCollision(std::make_unique<Collision::AABB>(FOOT_COLLISION_OFFSET, FOOT_COLLISION_SIZE), CollisionType::Foot);
+	//AddCollision(std::make_unique<Collision::AABB>(FOOT_COLLISION_OFFSET, FOOT_COLLISION_SIZE), CollisionType::Foot);
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, BODY_COLLISION_SIZE), CollisionType::Body);
 	//アニメーションの読み込み
 	InitAnimation();

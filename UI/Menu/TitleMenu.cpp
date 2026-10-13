@@ -2,6 +2,7 @@
 #include"../UI/Menu/UIMenu.h"
 
 #include<DxLib.h>
+#include"../UI/UIImage.h"
 #include"../UI/UIMessage.h"
 #include"../Utility/Vector3.h"
 
@@ -13,12 +14,19 @@ namespace {
 	const char* const END_MESSAGE = "ÉQÅ[ÉÄèIóπ";
 	constexpr Vector3 END_MESSAGE_POS{ 230,500,0 };
 
+	const char* const TITLE_LOGO_FILE_PATH = ".\\Resource\\UI\\TitleLogo.png";
+
+	constexpr float TITLE_LOGO_SCALE = 0.3f;
+
+	constexpr Vector3 TITLE_LOGO_POS{ 400,170,0 };
+
 }
 
 TitleMenu::TitleMenu() :
 	m_currentSelectIndex(0),
-	m_startMessage(nullptr),
-	m_endMessage(nullptr)
+	m_pStartMessage(nullptr),
+	m_pEndMessage(nullptr),
+	m_pTitleLogo(nullptr)
 {
 }
 
@@ -27,15 +35,20 @@ void TitleMenu::Init()
 
 	int messageFont = CreateFontToHandle(NULL, 50, 10);
 
-	m_startMessage = AddUI<UIMessage>(messageFont);
+	m_pStartMessage = AddUI<UIMessage>(messageFont);
 
-	m_startMessage->SetPosition(START_MESSAGE_POS);
-	m_startMessage->SetMessage(START_MESSAGE);
+	m_pStartMessage->SetPosition(START_MESSAGE_POS);
+	m_pStartMessage->SetMessage(START_MESSAGE);
 
-	m_endMessage = AddUI<UIMessage>(messageFont);
+	m_pEndMessage = AddUI<UIMessage>(messageFont);
 
-	m_endMessage->SetPosition(END_MESSAGE_POS);
-	m_endMessage->SetMessage(END_MESSAGE);
+	m_pEndMessage->SetPosition(END_MESSAGE_POS);
+	m_pEndMessage->SetMessage(END_MESSAGE);
+
+	m_pTitleLogo = AddUI<UIImage>(LoadGraph(TITLE_LOGO_FILE_PATH));
+
+	m_pTitleLogo->SetScale(TITLE_LOGO_SCALE);
+	m_pTitleLogo->SetPosition(TITLE_LOGO_POS);
 
 }
 

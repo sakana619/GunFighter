@@ -7,7 +7,7 @@
 namespace {
 
     //BGMのファイルパス
-    const char* const TITLE_BGM_FILE_PATH = "";
+    const char* const TITLE_BGM_FILE_PATH = ".\\Resource\\BGM\\GameClear.mp3";
     const char* const GAME_SCENE_BGM_FILE_PATH = ".\\Resource\\BGM\\GameScene.mp3";
     const char* const CLEAR_BGM_FILE_PATH = ".\\Resource\\BGM\\Title.mp3";
     const char* const GAMEOVER_BGM_FILE_PATH = ".\\Resource\\BGM\\GameOver.mp3";

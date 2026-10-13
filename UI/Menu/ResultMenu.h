@@ -1,7 +1,9 @@
 #pragma once
 #include"../UI/Menu/UIMenu.h"
+#include"../Scene/ResultScene.h"
 
 class UIMessage;
+class UIImage;
 
 class ResultMenu :public UIMenu
 {
@@ -23,6 +25,12 @@ public:
 	~ResultMenu() = default;
 
 	void Init()override;
+
+	/// <summary>
+	/// リザルトロゴの読み込み
+	/// </summary>
+	/// <param name="reason"></param>
+	void LoadResultLogo(ResultScene::Reason reason);
 
 	/// <summary>
 	/// プレイヤーが上入力した時の処理
@@ -63,5 +71,10 @@ private:
 	/// タイトルへのメッセージ
 	/// </summary>
 	UIMessage* m_toTitleMessage;
+
+	/// <summary>
+	/// リザルトのロゴ
+	/// </summary>
+	UIImage* m_pResultLogo;
 
 };

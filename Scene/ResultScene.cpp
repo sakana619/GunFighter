@@ -4,11 +4,13 @@
 #include<DxLib.h>
 #include"../Scene/SceneInGame.h"
 #include"../Scene/SceneTitle.h"
+#include"../System/SoundManager.h"
 #include"../UI/Menu/ResultMenu.h"
 #include"../Utility/FadeManager.h"
 #include"../Utility/Input.h"
 
-ResultScene::ResultScene(Type result) :
+ResultScene::ResultScene(Reason result) :
+	m_reason(result),
     m_pMenu(nullptr)
 {
 }
@@ -18,6 +20,18 @@ void ResultScene::Init()
 
 	m_pMenu = std::make_unique<ResultMenu>();
 	m_pMenu->Init();
+
+	m_pMenu->LoadResultLogo(m_reason);
+
+	switch (m_reason)
+	{
+	case Reason::Clear:
+		SoundManager::GetInstance().PlayBGM(Sound::BGM::ClearScene);
+		break;
+	case Reason::GameOver:
+		SoundManager::GetInstance().PlayBGM(Sound::BGM::GameOverScene);
+		break;
+	}
 
 }
 
@@ -50,7 +64,6 @@ SceneBase* ResultScene::Update(float deltaTime)
 		}
 
 	}
-
 
 }
 

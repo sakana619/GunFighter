@@ -56,11 +56,11 @@ SceneBase* SceneInGame::Update(float deltaTime)
 	//ゲームオーバー判定
 	if (m_pPlayer->IsFinishedDeathAction()) {
 		Time::SetTimeScale(1.0f);
-		return new ResultScene(ResultScene::Type::GameOver);
+		return new ResultScene(ResultScene::Reason::Clear);
 	}
 	//ゲームクリア判定
 	if (m_pEnemyManager->IsFinishedDeathEffect()) {
-		return new ResultScene(ResultScene::Type::Clear);
+		return new ResultScene(ResultScene::Reason::Clear);
 	}
 
 	return nullptr;

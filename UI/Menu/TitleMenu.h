@@ -2,6 +2,7 @@
 #include"../UI/Menu/UIMenu.h"
 
 class UIMessage;
+class UIImage;
 
 class TitleMenu :public UIMenu
 {
@@ -57,11 +58,21 @@ private:
 	/// <summary>
 	/// スタートメッセージ
 	/// </summary>
-	UIMessage* m_startMessage;
+	UIMessage* m_pStartMessage;
 
 	/// <summary>
 	/// 終了のメッセージ
 	/// </summary>
-	UIMessage* m_endMessage;
+	UIMessage* m_pEndMessage;
+
+	/// <summary>
+	/// タイトルロゴ
+	/// </summary>
+	UIImage* m_pTitleLogo;
+
+	/// <summary>
+	/// 選択中を表示画像
+	/// </summary>
+	UIImage* m_pSelectImage;
 
 };

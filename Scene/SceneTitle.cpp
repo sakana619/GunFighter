@@ -2,6 +2,7 @@
 
 #include<DxLib.h>
 #include"../Scene/SceneInGame.h"
+#include"../System/SoundManager.h"
 #include"../UI/Menu/TitleMenu.h"
 #include"../Utility/FadeManager.h"
 #include"../Utility/Input.h"
@@ -18,6 +19,10 @@ void SceneTitle::Init()
 
 	m_pMenu = std::make_unique<TitleMenu>();
 	m_pMenu->Init();
+
+	SetMainWindowText("Title");
+
+	SoundManager::GetInstance().PlayBGM(Sound::BGM::TitleScene);
 
 }
 
