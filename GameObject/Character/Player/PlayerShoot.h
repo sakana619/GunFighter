@@ -1,10 +1,10 @@
 #pragma once
 
-#include"../Utility/Vector3.h"
-
 class Player;
 class BulletManager;
 class PlayerUIMenu;
+
+struct Vector3;
 
 /// <summary>
 /// プレイヤーの射撃を管理するクラス
@@ -23,6 +23,10 @@ public:
 	/// <param name="deltaTime"></param>
 	/// <param name="pPlayer"></param>
 	void Update(float deltaTime, Player* pPlayer);
+
+private:
+
+	void Shoot(Player* pPlayer, const Vector3& playerPos, float shootAngle);
 
 private:
 

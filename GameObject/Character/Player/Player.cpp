@@ -6,6 +6,7 @@
 #include<string>
 #include<cassert>
 #include"../GameObject/Character/Player/PlayerShoot.h"
+#include"../System/SoundManager.h"
 #include"../System/Time.h"
 #include"../UI/Menu/PlayerUIMenu.h"
 #include"../Utility/Input.h"
@@ -46,6 +47,8 @@ namespace {
 	constexpr float KNOCKBACK_FORCE = 100.0f;
 	//ノックバック減少値
 	constexpr float KNOCKBACK_DECREASE = 100.0f;
+	//移動可能なノックバック量
+	constexpr float MOVEABLE_KNOCKBACK_FORCE = 10.0f;
 
 }
 
@@ -188,6 +191,8 @@ void Player::Damage(int damage, Vector3 knockDirection)
 	m_hp -= damage;
 	//UIの更新
 	m_pUIMenu->SetHP(m_hp);
+	//SEの再生
+	SoundManager::GetInstance().PlaySe(Sound::SE::Damage);
 
 	//ノックバック方向があるか判定
 	if (knockDirection.GetSqLength() > 0) {
@@ -249,22 +254,29 @@ void Player::UpdateInputMove(float deltaTime)
 
 	Animation::PlayerAction nextAnim = Animation::PlayerAction::Idle;
 
-	if (Input::IsDown(PAD_INPUT_6)) {
-		m_direction = Direction::Right;
-		m_transform.position.x += moveSpeed;
-		nextAnim = IsShooting() ? Animation::PlayerAction::RunShoot : Animation::PlayerAction::Run;
-	}
 
-	if (Input::IsDown(PAD_INPUT_4)) {
-		m_direction = Direction::Left;
-		m_transform.position.x -= moveSpeed;
-		nextAnim = IsShooting() ? Animation::PlayerAction::RunShoot : Animation::PlayerAction::Run;
+	if (m_knockBackForce < MOVEABLE_KNOCKBACK_VALUE) {
+
+		if (Input::IsDown(PAD_INPUT_6)) {
+			m_direction = Direction::Right;
+			m_transform.position.x += moveSpeed;
+			nextAnim = IsShooting() ? Animation::PlayerAction::RunShoot : Animation::PlayerAction::Run;
+		}
+
+		if (Input::IsDown(PAD_INPUT_4)) {
+			m_direction = Direction::Left;
+			m_transform.position.x -= moveSpeed;
+			nextAnim = IsShooting() ? Animation::PlayerAction::RunShoot : Animation::PlayerAction::Run;
+		}
+
 	}
 
 	if (Input::IsPressed(PAD_INPUT_10) && m_fallSpeed == 0) {
 		//ジャンプの処理
 		m_fallSpeed += JUMP_POWER * deltaTime;
 		PlayAction(Animation::PlayerAction::Jump); 
+		//SEの再生
+		SoundManager::GetInstance().PlaySe(Sound::SE::Jump);
 	}
 
 	//ジャンプ中ならジャンプアニメーション

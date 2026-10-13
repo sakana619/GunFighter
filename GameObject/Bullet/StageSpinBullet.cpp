@@ -39,7 +39,7 @@ void StageSpinBullet::Update(float deltaTime)
 	//次の地点に移動
 	m_nextWaypoint++;
 	//次の地点があれば処理しない
-	if (m_nextWaypoint < m_waypoints.size() - 1)return;
+	if (m_nextWaypoint < m_waypoints.size())return;
 	//次の地点がないので最初の地点設定する
 	m_nextWaypoint = 0;
 

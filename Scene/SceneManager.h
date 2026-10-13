@@ -2,6 +2,9 @@
 
 class SceneBase;
 
+/// <summary>
+/// シーンの処理・遷移を管理するクラス
+/// </summary>
 class SceneManager
 {
 

@@ -6,14 +6,16 @@
 
 namespace {
 
-    //SEのファイルパス
-
-
     //BGMのファイルパス
-    const char* const kTitleBgmFilePath = "";
-    const char* const kGameSceneBgmFilePath = ".\\Resource\\BGM\\GameScene.mp3";
-    const char* const kClearSceneBgmFilePath = "";
-    const char* const kGameOverSceneBgmFilePath = "";
+    const char* const TITLE_BGM_FILE_PATH = "";
+    const char* const GAME_SCENE_BGM_FILE_PATH = ".\\Resource\\BGM\\GameScene.mp3";
+    const char* const CLEAR_BGM_FILE_PATH = "";
+    const char* const GAMEOVER_BGM_FILE_PATH = "";
+
+    //SEのファイルパス
+    const char* const SHOOT_SE_FILE_PATH = ".\\Resource\\SE\\ShootSE.wav";
+    const char* const JUMP_SE_FILE_PATH = ".\\Resource\\SE\\JumpSE.mp3";
+    const char* const DAMAGE_SE_FILE_PATH = ".\\Resource\\SE\\DamageSE.mp3";
 
     //音量のデフォルト
     constexpr int kDefaultVolume = 160;
@@ -163,10 +165,10 @@ void SoundManager::UpdateFade(float deltaTime)
 void SoundManager::LoadBgm()
 {
     //BGMの読み込み
-    m_bgmHandles[static_cast<int>(Sound::BGM::TitleScene)] = LoadSoundMem(kTitleBgmFilePath);
-    m_bgmHandles[static_cast<int>(Sound::BGM::GameScene)] = LoadSoundMem(kGameSceneBgmFilePath);
-    m_bgmHandles[static_cast<int>(Sound::BGM::ClearScene)] = LoadSoundMem(kClearSceneBgmFilePath);
-    m_bgmHandles[static_cast<int>(Sound::BGM::GameOverScene)] = LoadSoundMem(kGameOverSceneBgmFilePath);
+    m_bgmHandles[static_cast<int>(Sound::BGM::TitleScene)] = LoadSoundMem(TITLE_BGM_FILE_PATH);
+    m_bgmHandles[static_cast<int>(Sound::BGM::GameScene)] = LoadSoundMem(GAME_SCENE_BGM_FILE_PATH);
+    m_bgmHandles[static_cast<int>(Sound::BGM::ClearScene)] = LoadSoundMem(CLEAR_BGM_FILE_PATH);
+    m_bgmHandles[static_cast<int>(Sound::BGM::GameOverScene)] = LoadSoundMem(GAMEOVER_BGM_FILE_PATH);
 
     //BGMの初期化
     for (auto& bgm : m_bgmHandles) {
@@ -182,7 +184,9 @@ void SoundManager::LoadBgm()
 void SoundManager::LoadSe()
 {
     //SEの読み込み
-
+    m_seHandles[static_cast<int>(Sound::SE::Shoot)] = LoadSoundMem(SHOOT_SE_FILE_PATH);
+    m_seHandles[static_cast<int>(Sound::SE::Jump)] = LoadSoundMem(JUMP_SE_FILE_PATH);
+    m_seHandles[static_cast<int>(Sound::SE::Damage)] = LoadSoundMem(DAMAGE_SE_FILE_PATH);
 
     //SEの初期化
     for (auto& se : m_seHandles) {

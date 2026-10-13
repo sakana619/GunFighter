@@ -9,6 +9,7 @@
 #include"../Scene/SceneTitle.h"
 
 #include"../System/Game.h"
+#include"../System/SoundManager.h"
 #include"../System/Time.h"
 #include"../Utility/Color.h"
 #include"../Utility/FadeManager.h"
@@ -16,7 +17,8 @@
 
 SceneManager::SceneManager() :
 	m_pScene(nullptr),
-	m_pNextScene(nullptr)
+	m_pNextScene(nullptr),
+	m_isEnd(false)
 {
 }
 
@@ -31,6 +33,8 @@ void SceneManager::Init()
 	m_pScene = new SceneTitle();
 
 	SceneTitle::SetExecuteEnd([this]() {m_isEnd = true; });
+
+	SoundManager::GetInstance().Init();
 
 	assert(m_pScene);
 	//ƒV[ƒ“‚Ì‰Šú‰»
