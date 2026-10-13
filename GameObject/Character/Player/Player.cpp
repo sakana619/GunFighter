@@ -29,6 +29,13 @@ namespace {
 	//最大体力
 	constexpr int MAX_HP = 70;
 
+	//コリジョンサイズ
+	constexpr Vector3 BODY_COLLISION_SIZE{ 50.0f,50.0f,0 };
+	//足コリジョンサイズ
+	constexpr Vector3 FOOT_COLLISION_SIZE{ 50.0f,5.0f,0 };
+	//足コリジョンオフセット
+	constexpr Vector3 FOOT_COLLISION_OFFSET{ 0.0f,27.0f,0 };
+
 	//移動速度
 	constexpr float MOVE_SPEED = 100.0f;
 	//重力
@@ -58,6 +65,8 @@ Player::Player(BulletManager* pBulletManager, PlayerUIMenu* pPlayerUIMenu) :
 	m_drawScale(DEFAULT_DRAW_SCALE),
 	m_knockbackDirection(Vector3::Zero),
 	m_knockBackForce(0.0f),
+	m_isOnGround(false),
+	m_prevIsOnGround(false),
 	m_pUIMenu(pPlayerUIMenu)
 {
 }
@@ -69,7 +78,8 @@ Player::~Player()
 void Player::Init()
 {
 	//コリジョンの追加
-	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(50, 50, 0)), CollisionType::Body);
+	AddCollision(std::make_unique<Collision::AABB>(FOOT_COLLISION_OFFSET, FOOT_COLLISION_SIZE), CollisionType::Foot);
+	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, BODY_COLLISION_SIZE), CollisionType::Body);
 	//アニメーションの読み込み
 	InitAnimation();
 	//タグの設定
@@ -93,6 +103,9 @@ void Player::Update(float deltaTime)
 	m_animController->Update(deltaTime);
 
 	if (m_isDead)return;
+
+	m_prevIsOnGround = m_isOnGround;
+	m_isOnGround = false;
 
 	UpdateResolveKnockback(deltaTime);
 
@@ -125,6 +138,8 @@ void Player::Draw()
 		collision.shape->DrawCollisionShape();
 	}
 
+	printfDx(" fallSpeed %f\n", m_fallSpeed);
+
 }
 
 void Player::End()
@@ -155,20 +170,35 @@ void Player::ResolveCollision(GameObject* other, const Collision::Result result,
 
 	CollisionTag otherTag = other->GetCollisionTag();
 
-	//Y軸のマップとの衝突なら
-	if (MyMath::Abs(result.normal.y) > 0 && myData.type == CollisionType::Body && otherTag == CollisionTag::Map) {
-		//落下速度を0にする
-		m_fallSpeed = 0;
-		//押し戻し
-		m_transform.position.y += push.y;
-		//ジャンプ中ならアニメーションの変更
-		if (IsJumping()) {
-			PlayAction(Animation::PlayerAction::Idle);
+	if (otherTag == CollisionTag::Map) {
+
+		//Y軸のマップとの衝突なら
+		if (MyMath::Abs(result.normal.y) > 0) {
+			//下方向の衝突か判定
+			if (result.normal.y < 0) {
+				//地面に着地したタイミングか判定
+				if (!m_prevIsOnGround && !m_isOnGround) {
+					//SEの再生
+					SoundManager::GetInstance().PlaySe(Sound::SE::Landing);
+				}
+				//地面着地状態に設定
+				m_isOnGround = true;
+
+			}
+
+			//落下速度を0にする
+			m_fallSpeed = 0;
+
+			//押し戻し
+			m_transform.position.y += push.y;
+			//ジャンプ中ならアニメーションの変更
+			if (IsJumping())PlayAction(Animation::PlayerAction::Idle);
+
+		}
+		else {
+			m_transform.position += push;
 		}
 
-	}
-	else if (otherTag == CollisionTag::Map) {
-		m_transform.position += push;
 	}
 
 	for (auto& collision : m_collisions) {
@@ -255,7 +285,7 @@ void Player::UpdateInputMove(float deltaTime)
 	Animation::PlayerAction nextAnim = Animation::PlayerAction::Idle;
 
 
-	if (m_knockBackForce < MOVEABLE_KNOCKBACK_VALUE) {
+	if (m_knockBackForce < MOVEABLE_KNOCKBACK_FORCE) {
 
 		if (Input::IsDown(PAD_INPUT_6)) {
 			m_direction = Direction::Right;
@@ -274,7 +304,7 @@ void Player::UpdateInputMove(float deltaTime)
 	if (Input::IsPressed(PAD_INPUT_10) && m_fallSpeed == 0) {
 		//ジャンプの処理
 		m_fallSpeed += JUMP_POWER * deltaTime;
-		PlayAction(Animation::PlayerAction::Jump); 
+		PlayAction(Animation::PlayerAction::Jump);
 		//SEの再生
 		SoundManager::GetInstance().PlaySe(Sound::SE::Jump);
 	}

@@ -53,6 +53,7 @@ void EnemyBoss1::Init()
 
 void EnemyBoss1::Update(float deltaTime)
 {
+	return;
 	m_stateMachine->Update(deltaTime);
 	m_animController->Update(deltaTime);
 }

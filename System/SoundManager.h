@@ -16,9 +16,12 @@ namespace Sound {
 
 	enum class SE {
 
-		Shoot,	//射撃
-		Jump,	//ジャンプ
-		Damage,	//ダメージ
+		Shoot,		//射撃
+		Jump,		//ジャンプ
+		Damage,		//ダメージ
+		Landing,	//着地
+		EnemyDeath,	//敵の死亡
+		StageClear,	//ステージのクリア
 
 		Max,
 

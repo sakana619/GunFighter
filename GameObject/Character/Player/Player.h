@@ -103,6 +103,16 @@ private:
 	float m_knockBackForce;
 
 	/// <summary>
+	/// 地面に着地しているか判定
+	/// </summary>
+	bool m_isOnGround;
+
+	/// <summary>
+	/// 1F前の地面着地状態
+	/// </summary>
+	bool m_prevIsOnGround;
+
+	/// <summary>
 	/// プレイヤーのメニュー
 	/// </summary>
 	PlayerUIMenu* m_pUIMenu;

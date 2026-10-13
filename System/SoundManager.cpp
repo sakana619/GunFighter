@@ -9,19 +9,22 @@ namespace {
     //BGMのファイルパス
     const char* const TITLE_BGM_FILE_PATH = "";
     const char* const GAME_SCENE_BGM_FILE_PATH = ".\\Resource\\BGM\\GameScene.mp3";
-    const char* const CLEAR_BGM_FILE_PATH = "";
-    const char* const GAMEOVER_BGM_FILE_PATH = "";
+    const char* const CLEAR_BGM_FILE_PATH = ".\\Resource\\BGM\\Title.mp3";
+    const char* const GAMEOVER_BGM_FILE_PATH = ".\\Resource\\BGM\\GameOver.mp3";
 
     //SEのファイルパス
     const char* const SHOOT_SE_FILE_PATH = ".\\Resource\\SE\\ShootSE.wav";
     const char* const JUMP_SE_FILE_PATH = ".\\Resource\\SE\\JumpSE.mp3";
     const char* const DAMAGE_SE_FILE_PATH = ".\\Resource\\SE\\DamageSE.mp3";
+    const char* const LANDING_SE_FILE_PATH = ".\\Resource\\SE\\LandingSE.mp3";
+    const char* const ENEMY_DEATH_SE_FILE_PATH = ".\\Resource\\SE\\EnemyDeath.mp3";
+    const char* const STAGE_CLEAR_SE_FILE_PATH = ".\\Resource\\SE\\StageClear.mp3";
 
     //音量のデフォルト
-    constexpr int kDefaultVolume = 160;
+    constexpr int DEFAULT_VOLUME = 160;
 
     //フェードの速度
-    constexpr float kFadeSpeed = 120;
+    constexpr float FADE_SPEED = 120;
 
 }
 
@@ -29,7 +32,7 @@ SoundManager::SoundManager() :
     m_bgmHandles(),
     m_seHandles(),
     m_isLoaded(false),
-    m_currentVolume(kDefaultVolume),
+    m_currentVolume(DEFAULT_VOLUME),
     m_nextVolume(0),
     m_currentBgmHandle(-1),
     m_nextBgmHandle(-1),
@@ -175,7 +178,7 @@ void SoundManager::LoadBgm()
         //読み込みが失敗していたら警告
         assert(bgm != -1);
         //音量の調整
-        ChangeVolumeSoundMem(kDefaultVolume, bgm);
+        ChangeVolumeSoundMem(DEFAULT_VOLUME, bgm);
 
     }
 
@@ -187,13 +190,16 @@ void SoundManager::LoadSe()
     m_seHandles[static_cast<int>(Sound::SE::Shoot)] = LoadSoundMem(SHOOT_SE_FILE_PATH);
     m_seHandles[static_cast<int>(Sound::SE::Jump)] = LoadSoundMem(JUMP_SE_FILE_PATH);
     m_seHandles[static_cast<int>(Sound::SE::Damage)] = LoadSoundMem(DAMAGE_SE_FILE_PATH);
+    m_seHandles[static_cast<int>(Sound::SE::Landing)] = LoadSoundMem(LANDING_SE_FILE_PATH);
+    m_seHandles[static_cast<int>(Sound::SE::EnemyDeath)] = LoadSoundMem(ENEMY_DEATH_SE_FILE_PATH);
+    m_seHandles[static_cast<int>(Sound::SE::StageClear)] = LoadSoundMem(STAGE_CLEAR_SE_FILE_PATH);
 
     //SEの初期化
     for (auto& se : m_seHandles) {
         //読み込みが失敗していたら警告
         assert(se != -1);
         //音量の調整
-        ChangeVolumeSoundMem(kDefaultVolume, se);
+        ChangeVolumeSoundMem(DEFAULT_VOLUME, se);
     }
 
 }
@@ -202,14 +208,14 @@ void SoundManager::UpdateFadeIn(float deltaTime)
 {
 
     //音量を少しずつ上げる
-    m_currentVolume += kFadeSpeed * deltaTime;
+    m_currentVolume += FADE_SPEED * deltaTime;
     //音量を設定
     ChangeVolumeSoundMem(m_currentVolume, m_currentBgmHandle);
 
     //設定した音量になったら
-    if (m_currentVolume >= kDefaultVolume) {
+    if (m_currentVolume >= DEFAULT_VOLUME) {
         //デフォルトの音量に設定する
-        m_currentVolume = kDefaultVolume;
+        m_currentVolume = DEFAULT_VOLUME;
         //音量を設定
         ChangeVolumeSoundMem(m_currentVolume, m_currentBgmHandle);
         //フェード状態を変更
@@ -222,9 +228,9 @@ void SoundManager::UpdateFadeIn(float deltaTime)
 void SoundManager::UpdateCrossFade(float deltaTime)
 {
     //今のBGMを少しずつ下げる
-    m_currentVolume -= kFadeSpeed * deltaTime;
+    m_currentVolume -= FADE_SPEED * deltaTime;
     //次のBGMを少しずつ上げる
-    m_nextVolume = kDefaultVolume - m_currentVolume;
+    m_nextVolume = DEFAULT_VOLUME - m_currentVolume;
     //音量を変更
     ChangeVolumeSoundMem(static_cast<int>(m_currentVolume), m_currentBgmHandle);
     ChangeVolumeSoundMem(static_cast<int>(m_nextVolume), m_nextBgmHandle);
@@ -239,7 +245,7 @@ void SoundManager::UpdateCrossFade(float deltaTime)
         m_nextBgmHandle = -1;
 
         //音量をデフォルトに設定
-        m_currentVolume = kDefaultVolume;
+        m_currentVolume = DEFAULT_VOLUME;
         ChangeVolumeSoundMem(m_currentVolume, m_currentBgmHandle);
         //音量をリセット
         m_nextVolume = 0;

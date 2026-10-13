@@ -7,6 +7,7 @@
 #include<string>
 #include<cassert>
 #include"../GameObject/GameObject.h"
+#include"../System/SoundManager.h"
 
 namespace {
 	//死亡演出のファイルパス
@@ -87,7 +88,8 @@ void Boss1StateDeath::Setup()
 	//死亡演出のリセット
 	m_effectMotionCounter = 0;
 	m_effectMotionFrame = 0;
-
+	//SEの再生
+	SoundManager::GetInstance().PlaySe(Sound::SE::EnemyDeath);
 }
 
 void Boss1StateDeath::Teardown()
