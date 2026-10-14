@@ -7,6 +7,7 @@
 #include"SceneBase.h"
 #include"../Scene/SceneInGame.h"
 #include"../Scene/SceneTitle.h"
+#include"../Scene/ResultScene.h"
 
 #include"../System/Game.h"
 #include"../System/SoundManager.h"
@@ -58,7 +59,7 @@ void SceneManager::Update()
 	//シーンが切り替わっていたら
 	if (isSceneChange) {
 		//次のシーンを設定
-		m_pNextScene = pScene;
+   		m_pNextScene = pScene;
 		//フェードアウトの開始
 		FadeManager::GetInstance().StartFadeOut(1.0f, Color::kBlack);
 
@@ -71,8 +72,10 @@ void SceneManager::Update()
 	//次のシーンがあってフェードアウトが終わっていれば
 	if (m_pNextScene && !FadeManager::GetInstance().IsFadingOut()) {
 
+		assert(m_pNextScene);
+
 		//終了
-		m_pScene->End();
+ 		m_pScene->End();
 		delete m_pScene;
 		//シーンの切り替え
 		m_pScene = m_pNextScene;

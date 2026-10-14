@@ -8,7 +8,7 @@ namespace {
 
 	constexpr float FRAME_CHANGE_TIME_SEC = 0.2f;
 
-	constexpr float BLINK_INTERVAL_SEC = 0.2f;
+	constexpr float BLINK_INTERVAL_SEC = 0.1f;
 
 }
 

@@ -23,6 +23,8 @@ namespace {
 
 	constexpr float DRAW_SCALE = 2.0f;
 
+	constexpr Vector3 INIT_POS{ 700,300,0 };
+
 }
 
 EnemyBoss1::EnemyBoss1(Player* pPlayer, BulletManager* pBulletMgr) :
@@ -45,6 +47,8 @@ void EnemyBoss1::Init()
 	//HPを最大値に設定
 	m_hp = MAX_HP;
 
+	m_transform.position = INIT_POS;
+
 	//コリジョンの追加
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, COLLISION_SIZE), CollisionType::Body);
 
@@ -52,6 +56,9 @@ void EnemyBoss1::Init()
 
 void EnemyBoss1::Update(float deltaTime)
 {
+
+	//return;
+
 	m_stateMachine->Update(deltaTime);
 	m_animController->Update(deltaTime);
 }
@@ -80,6 +87,8 @@ void EnemyBoss1::ResolveCollision(GameObject* other, const Collision::Result res
 void EnemyBoss1::Damage(int damage, Vector3 knockDirection)
 {
 	m_hp -= damage;
+
+	m_animController->StartBlink(0.5f);
 
 	if (m_hp <= 0) {
 		//アニメーションのストップ

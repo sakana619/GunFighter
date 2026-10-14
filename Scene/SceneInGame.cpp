@@ -85,7 +85,7 @@ void SceneInGame::End()
 
 	m_pGameObjectMgr->End();
 	m_pStage->End();
-
+	m_pBulletMgr->End();
 	m_pPlayerMenu->End();
 
 }

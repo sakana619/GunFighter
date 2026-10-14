@@ -18,7 +18,6 @@ void EnemyBase::End()
 			DeleteGraph(m_graphHandle[state][animNumber]);
 
 		}
-
 	}
 
 }

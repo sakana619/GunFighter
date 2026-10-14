@@ -24,6 +24,7 @@ public:
 		Enemy,
 		Bullet,
 		Map,
+		Gimmick,
 	};
 
 	/// <summary>

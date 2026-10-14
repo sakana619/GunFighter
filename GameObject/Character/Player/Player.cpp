@@ -164,7 +164,7 @@ void Player::ResolveCollision(GameObject* other, const Collision::Result result,
 
 	CollisionTag otherTag = other->GetCollisionTag();
 
-	if (otherTag == CollisionTag::Map) {
+	if (otherTag == CollisionTag::Map || otherTag == CollisionTag::Gimmick) {
 
 		//Y軸のマップとの衝突なら
 		if (MyMath::Abs(result.normal.y) > 0) {
@@ -205,11 +205,7 @@ void Player::ResolveCollision(GameObject* other, const Collision::Result result,
 void Player::Damage(int damage, Vector3 knockDirection)
 {
 	//無敵時間中なら処理しない
-	if (m_remainingInvincibleSec > 0)return;
-	//無敵時間を適応
-	m_remainingInvincibleSec = INVINCIBLE_TIME_SEC;
-	//点滅の処理開始
-	m_animController->StartBlink(INVINCIBLE_TIME_SEC);
+	if (m_remainingInvincibleSec > 0 || m_knockBackForce > 0)return;
 
 	//HPを減らす
 	m_hp -= damage;
@@ -269,6 +265,11 @@ void Player::UpdateResolveKnockback(float deltaTime)
 	m_animController->StopAnimation();
 	PlayAction(Animation::PlayerAction::Idle);
 
+	//無敵時間を適応
+	m_remainingInvincibleSec = INVINCIBLE_TIME_SEC;
+	//点滅の処理開始
+	m_animController->StartBlink(INVINCIBLE_TIME_SEC);
+
 }
 
 void Player::UpdateInputMove(float deltaTime)
@@ -278,21 +279,18 @@ void Player::UpdateInputMove(float deltaTime)
 
 	Animation::PlayerAction nextAnim = Animation::PlayerAction::Idle;
 
+	if (m_knockBackForce > MOVEABLE_KNOCKBACK_FORCE) return;
 
-	if (m_knockBackForce < MOVEABLE_KNOCKBACK_FORCE) {
+	if (Input::IsDown(PAD_INPUT_6)) {
+		m_direction = Direction::Right;
+		m_transform.position.x += moveSpeed;
+		nextAnim = IsShooting() ? Animation::PlayerAction::RunShoot : Animation::PlayerAction::Run;
+	}
 
-		if (Input::IsDown(PAD_INPUT_6)) {
-			m_direction = Direction::Right;
-			m_transform.position.x += moveSpeed;
-			nextAnim = IsShooting() ? Animation::PlayerAction::RunShoot : Animation::PlayerAction::Run;
-		}
-
-		if (Input::IsDown(PAD_INPUT_4)) {
-			m_direction = Direction::Left;
-			m_transform.position.x -= moveSpeed;
-			nextAnim = IsShooting() ? Animation::PlayerAction::RunShoot : Animation::PlayerAction::Run;
-		}
-
+	if (Input::IsDown(PAD_INPUT_4)) {
+		m_direction = Direction::Left;
+		m_transform.position.x -= moveSpeed;
+		nextAnim = IsShooting() ? Animation::PlayerAction::RunShoot : Animation::PlayerAction::Run;
 	}
 
 	if (Input::IsPressed(PAD_INPUT_10) && m_fallSpeed == 0) {

@@ -65,6 +65,8 @@ SceneBase* ResultScene::Update(float deltaTime)
 
 	}
 
+	return nullptr;
+
 }
 
 void ResultScene::Draw()
