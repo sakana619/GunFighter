@@ -33,6 +33,16 @@ private:
 
 	void HitToCharacter(CharacterBase* pHitCharacter, const CollisionData& characterCollisionData, const CollisionData& myData)override;
 
+	/// <summary>
+	/// State::Normal�ɕύX
+	/// </summary>
+	void ChangeStateNormal();
+
+	/// <summary>
+	/// State::SpeedUp�ɕύX
+	/// </summary>
+	void ChangeStateSpeedUp();
+
 private:
 
 	int m_nextWaypoint;
@@ -50,8 +60,9 @@ private:
 	Vector3 m_moveDirection;
 
 	enum class State {
-		Noraml,
-		SpeedUp
+		Normal,
+		SpeedUp,
+		Max
 	};
 
 	State m_state;

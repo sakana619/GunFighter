@@ -6,6 +6,9 @@
 #include"../GameObject/Component/Collision.h"
 
 namespace {
+
+	const char* const GARAPH_HANDLE_FILE_PATH = ".\\Resource\\Gimmick\\Bullet 24x24 Free Part 2A.png";
+
 	//通常時の移動速度
 	constexpr float NORMAL_MOVE_SPEED = 100.0f;
 	//スピードアップ時の移動速度
@@ -16,6 +19,15 @@ namespace {
 	//与えるダメージ量
 	constexpr int DAMAGE = 10;
 
+	//アニメーションの数
+	constexpr int ANIMATION_COUNT = 8;
+
+	//読み込む数
+	constexpr int LOAD_ANIMATION_COUNT = 16;
+
+	//表示拡大率
+	constexpr float DRAW_SCALE = 4.0f;
+
 }
 
 RotateStageGimmick::RotateStageGimmick() :
@@ -23,7 +35,7 @@ RotateStageGimmick::RotateStageGimmick() :
 	m_waypoints(),
 	m_speed(NORMAL_MOVE_SPEED),
 	m_moveDirection(Vector3::Zero),
-	m_state(State::Noraml),
+	m_state(State::Normal),
 	m_elapsedSpeedUpSec(0.0f)
 {
 
@@ -45,7 +57,7 @@ RotateStageGimmick::RotateStageGimmick(std::vector<Vector3> waypoints) :
 	m_waypoints(waypoints),
 	m_speed(NORMAL_MOVE_SPEED),
 	m_moveDirection(Vector3::Zero),
-	m_state(State::Noraml),
+	m_state(State::Normal),
 	m_elapsedSpeedUpSec(0.0f)
 {
 }
@@ -58,6 +70,40 @@ void RotateStageGimmick::Init()
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(800, 70, 0)), CollisionType::Sensor);
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(70, 600, 0)), CollisionType::Sensor);
 
+	m_graphHandle.resize(static_cast<int>(State::Max));
+
+	for (int i = 0; i < m_graphHandle.size(); i++) {
+		m_graphHandle[i].resize(ANIMATION_COUNT);
+	}
+
+	std::vector<int>graphHandle;
+
+	//アニメーションの数要素の確保
+	graphHandle.resize(LOAD_ANIMATION_COUNT);
+	//アニメーション画像の読み込み
+	LoadDivGraph(GARAPH_HANDLE_FILE_PATH, LOAD_ANIMATION_COUNT, ANIMATION_COUNT, 2, 24, 24, graphHandle.data());
+
+	for (int i = 0; i < ANIMATION_COUNT; i++) {
+		m_graphHandle[static_cast<int>(State::Normal)][i] = graphHandle[i + 8];
+	}
+
+	for (int i = 0; i < ANIMATION_COUNT; i++) {
+		m_graphHandle[static_cast<int>(State::SpeedUp)][i] = graphHandle[i];
+	}
+
+	std::vector<Animation::Data>animData;
+
+	animData.resize(static_cast<int>(State::Max));
+
+	for (int i = 0; i < animData.size(); i++) {
+		animData[i].index = i;
+		animData[i].isForcePlay = false;
+		animData[i].afterEndPlayAnimIndex = i;
+	}
+
+	m_animController = std::make_unique<AnimationController>(m_graphHandle, animData, &m_transform.position);
+	m_animController->PlayAnimation(0);
+
 }
 
 void RotateStageGimmick::Update(float deltaTime)
@@ -68,11 +114,11 @@ void RotateStageGimmick::Update(float deltaTime)
 		m_elapsedSpeedUpSec += deltaTime;
 
 		if (m_elapsedSpeedUpSec > SPPED_UP_DURATION) {
-			//パラメータの変更
-			m_speed = NORMAL_MOVE_SPEED;
-			m_state = State::Noraml;
+			ChangeStateNormal();
 		}
 	}
+
+	m_animController->Update(deltaTime);
 
 	//目的地点への角度
 	float targetAngleRad = MyMath::ToTargetAngleRad(m_transform.position, m_waypoints[m_nextWaypoint]);
@@ -102,17 +148,9 @@ void RotateStageGimmick::Update(float deltaTime)
 void RotateStageGimmick::Draw()
 {
 
-	for (const auto& collision : m_collisions) {
-		collision.shape->DrawCollisionShape();
-	}
+	float drawAngle = MyMath::ToTargetAngleRad(m_transform.position, m_waypoints[m_nextWaypoint]);
 
-	for (int i = 0; i < m_waypoints.size(); i++) {
-
-		Vector3 waypoint = m_waypoints[i];
-
-		DrawCircle(waypoint.x, waypoint.y, 7, 0x0000ff, TRUE);
-
-	}
+	m_animController->Draw(DRAW_SCALE, drawAngle);
 
 }
 
@@ -147,13 +185,9 @@ void RotateStageGimmick::OnHitPlayer(Player* pPlayer, const CollisionData& playe
 		//内積を求める
 		float dot = Vector3::Dot(toPlayer, m_moveDirection);
 		//進行角度とほぼ一致していなければ処理しない
-		if (dot < cosf(20 * MyMath::ToRadian))return;
-		//状態の変更
-		m_state = State::SpeedUp;
-		//タイマーのリセット
-		m_elapsedSpeedUpSec = 0;
-		//速度の変更
-		m_speed = SPPED_UP_MOVE_SPEED;
+		if (dot < cosf(10 * MyMath::ToRadian))return;
+		//ステートの変更
+		ChangeStateSpeedUp();
 
 	}
 
@@ -161,4 +195,26 @@ void RotateStageGimmick::OnHitPlayer(Player* pPlayer, const CollisionData& playe
 
 void RotateStageGimmick::HitToCharacter(CharacterBase* pHitCharacter, const CollisionData& characterCollisionData, const CollisionData& myData)
 {
+}
+
+void RotateStageGimmick::ChangeStateNormal()
+{
+	//パラメータの変更
+	m_speed = NORMAL_MOVE_SPEED;
+	m_state = State::Normal;
+	//アニメーションの再生
+	m_animController->PlayAnimation(static_cast<int>(State::Normal));
+
+}
+
+void RotateStageGimmick::ChangeStateSpeedUp()
+{
+	//状態の変更
+	m_state = State::SpeedUp;
+	//タイマーのリセット
+	m_elapsedSpeedUpSec = 0;
+	//速度の変更
+	m_speed = SPPED_UP_MOVE_SPEED;
+	//アニメーションの再生
+	m_animController->PlayAnimation(static_cast<int>(State::SpeedUp));
 }
