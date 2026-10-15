@@ -27,6 +27,7 @@ void ResultScene::Init()
 	{
 	case Reason::Clear:
 		SoundManager::GetInstance().PlayBGM(Sound::BGM::ClearScene);
+		SoundManager::GetInstance().PlaySe(Sound::SE::StageClear);
 		break;
 	case Reason::GameOver:
 		SoundManager::GetInstance().PlayBGM(Sound::BGM::GameOverScene);

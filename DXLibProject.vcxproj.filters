@@ -153,7 +153,7 @@
     <ClCompile Include="UI\Menu\ResultMenu.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="GameObject\Stage\Gimmick\RotateStateGimmick.cpp">
+    <ClCompile Include="GameObject\Stage\Gimmick\RotateStageGimmick.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="GameObject\Bullet\NormalBullet.cpp">
@@ -346,7 +346,7 @@
     <ClInclude Include="UI\Menu\ResultMenu.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject\Stage\Gimmick\RotateStateGimmick.h">
+    <ClInclude Include="GameObject\Stage\Gimmick\RotateStageGimmick.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="GameObject\Bullet\NormalBullet.h">

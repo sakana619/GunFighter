@@ -31,9 +31,9 @@ public:
 	/// コリジョンのどれに当たったか
 	/// </summary>
 	enum class CollisionType {
-		Body,
-		Foot,
-		Sensor,
+		Body,	//本体
+		Foot,	//足元
+		Sensor,	//当たっているか調べる (コリジョンの衝突を処理しない)
 		Ignore
 	};
 

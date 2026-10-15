@@ -104,6 +104,8 @@ void PassableFloor::HitToCharacter(CharacterBase* pHitCharacter, const Collision
 void PassableFloor::CheckHitToIgnoreCollision()
 {
 
+	if (m_ignoreCollisionList.empty())return;
+
 	int myCollisionCount = m_collisions.size();
 
 	for (auto it = m_ignoreCollisionList.begin(); it != m_ignoreCollisionList.end();) {

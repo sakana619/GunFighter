@@ -32,7 +32,7 @@ namespace {
 	//コリジョンサイズ
 	constexpr Vector3 BODY_COLLISION_SIZE{ 40.0f,50.0f,0 };
 	//足コリジョンサイズ
-	constexpr Vector3 FOOT_COLLISION_SIZE{ 50.0f,5.0f,0 };
+	constexpr Vector3 FOOT_COLLISION_SIZE{ 40.0f,6.0f,0 };
 	//足コリジョンオフセット
 	constexpr Vector3 FOOT_COLLISION_OFFSET{ 0.0f,25.0f,0 };
 
@@ -78,8 +78,8 @@ Player::~Player()
 void Player::Init()
 {
 	//コリジョンの追加
-	//AddCollision(std::make_unique<Collision::AABB>(FOOT_COLLISION_OFFSET, FOOT_COLLISION_SIZE), CollisionType::Foot);
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, BODY_COLLISION_SIZE), CollisionType::Body);
+	AddCollision(std::make_unique<Collision::AABB>(FOOT_COLLISION_OFFSET, FOOT_COLLISION_SIZE), CollisionType::Foot);
 	//アニメーションの読み込み
 	InitAnimation();
 	//タグの設定
@@ -133,6 +133,11 @@ void Player::Draw()
 {
 
 	m_animController->Draw(m_drawScale, 0.0f, m_direction);
+
+	//コリジョンの更新
+	for (auto& collision : m_collisions) {
+		collision.shape->DrawCollisionShape();
+	}
 
 }
 

@@ -7,14 +7,14 @@
 /// <summary>
 /// ステージの決められた地点を回る弾
 /// </summary>
-class RotateStateGimmick :public GimmickBase
+class RotateStageGimmick :public GimmickBase
 {
 
 public:
 
-	RotateStateGimmick();
-	RotateStateGimmick(std::vector<Vector3> waypoints);
-	~RotateStateGimmick()override = default;
+	RotateStageGimmick();
+	RotateStageGimmick(std::vector<Vector3> waypoints);
+	~RotateStageGimmick()override = default;
 
 	void Init()override;
 	void Update(float deltaTime)override;
@@ -46,5 +46,16 @@ private:
 	/// 移動速度
 	/// </summary>
 	float m_speed;
+
+	Vector3 m_moveDirection;
+
+	enum class State {
+		Noraml,
+		SpeedUp
+	};
+
+	State m_state;
+
+	float m_elapsedSpeedUpSec;
 
 };
