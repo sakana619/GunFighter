@@ -9,7 +9,7 @@
 
 namespace {
 
-	const char* const GRAPH_FILE_PATH = ".\\Resource\\Gimmick\\PassableFloot.png";
+	const char* const GRAPH_FILE_PATH = ".\\Resource\\Gimmick\\PassableFloor.png";
 
 }
 

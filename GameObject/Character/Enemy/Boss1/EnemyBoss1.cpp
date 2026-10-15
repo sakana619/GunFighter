@@ -1,5 +1,6 @@
 #include "EnemyBoss1.h"
 
+#include"../GameObject/GameObjectManager.h"
 #include"../GameObject/Character/Player/Player.h"
 #include"../GameObject/Bullet/BulletManager.h"
 #include"../GameObject/Bullet/BulletData.h"
@@ -44,6 +45,8 @@ void EnemyBoss1::Init()
 	//ステートの設定
 	m_stateMachine->ChangeState(Boss1State::Shoot);
 
+	//m_pBulletMgr->Shoot({ 10,800,1.2f,Character::Type::Enemy }, m_transform.position, 0.0f, BulletBase::Type::StageSpin);
+	
 	//HPを最大値に設定
 	m_hp = MAX_HP;
 
@@ -56,9 +59,7 @@ void EnemyBoss1::Init()
 
 void EnemyBoss1::Update(float deltaTime)
 {
-
-	//return;
-
+	return;
 	m_stateMachine->Update(deltaTime);
 	m_animController->Update(deltaTime);
 }

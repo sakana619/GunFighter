@@ -33,8 +33,12 @@ public:
 	enum class CollisionType {
 		Body,
 		Foot,
+		Sensor,
+		Ignore
 	};
+
 public:
+
 	/// <summary>
 	/// 当たり判定に必要なコリジョン情報
 	/// </summary>

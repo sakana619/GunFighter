@@ -16,15 +16,6 @@ class BulletBase :public GameObject
 
 public:
 
-	enum class Type {
-		Normal,
-		StageSpin,
-		Max
-	};
-
-
-public:
-
 	BulletBase();
 	virtual ~BulletBase()override = default;
 
@@ -46,8 +37,6 @@ public:
 	/// <param name="spawnPos"></param>
 	/// <param name="moveAngleRad"></param>
 	virtual void Shoot(const BulletData& bulletData, const Vector3& spawnPos, float moveAngleRad);
-
-	virtual Type GetType()const = 0;
 
 private:
 

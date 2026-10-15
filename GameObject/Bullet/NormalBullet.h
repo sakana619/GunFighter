@@ -16,8 +16,6 @@ public:
 	void Draw()override;
 	void End()override;
 
-	Type GetType()const { return Type::Normal; }
-
 private:
 
 	/// <summary>

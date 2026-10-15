@@ -165,7 +165,7 @@
     <ClCompile Include="GameObject\Stage\Map\Map.cpp" />
     <ClCompile Include="GameObject\Stage\Map\MapObject.cpp" />
     <ClCompile Include="GameObject\Character\Player\PlayerShoot.cpp" />
-    <ClCompile Include="GameObject\Bullet\StageSpinBullet.cpp" />
+    <ClCompile Include="GameObject\Stage\Gimmick\RotateStateGimmick.cpp" />
     <ClCompile Include="GameObject\Bullet\NormalBullet.cpp" />
     <ClCompile Include="System\SoundManager.cpp" />
     <ClCompile Include="UI\Menu\ResultMenu.cpp" />
@@ -226,7 +226,7 @@
     <ClInclude Include="GameObject\Stage\Map\MapObject.h" />
     <ClInclude Include="GameObject\Stage\Map\MapTile.h" />
     <ClInclude Include="GameObject\Character\Player\PlayerShoot.h" />
-    <ClInclude Include="GameObject\Bullet\StageSpinBullet.h" />
+    <ClInclude Include="GameObject\Stage\Gimmick\RotateStateGimmick.h" />
     <ClInclude Include="GameObject\Bullet\NormalBullet.h" />
     <ClInclude Include="System\SoundManager.h" />
     <ClInclude Include="UI\Menu\ResultMenu.h" />
