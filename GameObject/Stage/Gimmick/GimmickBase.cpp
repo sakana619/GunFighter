@@ -7,4 +7,5 @@ GimmickBase::GimmickBase() :
 	m_graphHandle(),
 	m_animController(nullptr)
 {
+	m_collisionTag = CollisionTag::Gimmick;
 }

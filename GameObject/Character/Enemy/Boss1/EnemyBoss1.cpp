@@ -43,7 +43,7 @@ void EnemyBoss1::Init()
 	//初期化
 	m_stateMachine->Init();
 	//ステートの設定
-	m_stateMachine->ChangeState(Boss1State::Shoot);
+	m_stateMachine->ChangeState(Boss1State::Jump);
 
 	//m_pBulletMgr->Shoot({ 10,800,1.2f,Character::Type::Enemy }, m_transform.position, 0.0f, BulletBase::Type::StageSpin);
 	

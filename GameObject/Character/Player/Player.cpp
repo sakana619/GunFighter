@@ -160,9 +160,10 @@ void Player::ResolveCollision(GameObject* other, const Collision::Result result,
 	if (!result.isHit)return;
 
 	other->OnHitPlayer(this, myData, otherData);
-
 	//上の処理でコリジョンが無効になっている可能性があるのでチェック
 	if (!otherData.shape->GetActive())return;
+
+	if (otherData.type == CollisionType::Sensor)return;
 
 	//押し戻し量
 	Vector3 push = result.normal * result.penetration;

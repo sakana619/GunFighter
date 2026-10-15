@@ -16,9 +16,9 @@ public:
 	void OnDraw()override;
 
 	void ResolveCollision(
-		GameObject* other, 
-		const Collision::Result result, 
-		const GameObject::CollisionData& myData, 
+		GameObject* other,
+		const Collision::Result result,
+		const GameObject::CollisionData& myData,
 		const GameObject::CollisionData& otherData)override;
 
 	/// <summary>
@@ -68,6 +68,7 @@ private:
 	enum class State {
 		Aim,	//‘_‚¢
 		Attack,	//UŒ‚
+		Ascent, //UŒ‚ˆÊ’u‚Éã¸‚·‚é
 	};
 
 	/// <summary>
@@ -104,5 +105,10 @@ private:
 	/// ƒ[ƒv‚Ì•`‰æc‚èŠÔ
 	/// </summary>
 	float m_warpDrawRemainSec;
+
+	/// <summary>
+	/// ã¸Šp“x
+	/// </summary>
+	float m_ascentAngleRad;
 
 };

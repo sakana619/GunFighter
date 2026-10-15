@@ -37,8 +37,6 @@ void PassableFloor::Init()
 	m_animController = std::make_unique<AnimationController>(m_graphHandle, animData, &m_transform.position);
 	m_animController->PlayAnimation(0);
 
-	m_collisionTag = CollisionTag::Gimmick;
-
 }
 
 void PassableFloor::Update(float deltaTime)

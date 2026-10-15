@@ -55,7 +55,7 @@ void Boss1StateJump::Update(float deltaTime)
 
 	//座標を取得
 	const Vector3 playerPos = m_owner.GetPlayer()->GetPosition();
-	const Vector3 ownerPos = m_owner.GetPosition();
+	const Vector3& ownerPos = m_owner.GetPosition();
 
 	switch (m_state)
 	{
@@ -65,9 +65,30 @@ void Boss1StateJump::Update(float deltaTime)
 	case Boss1StateJump::State::Attack:
 		UpdateAttack(deltaTime, ownerPos, playerPos);
 		break;
+	case Boss1StateJump::State::Ascent:
+	{
+
+		//スピード
+		float moveSpeed = 1200 * deltaTime;
+		//設定する座標を計算
+		float setX = ownerPos.x + cosf(m_ascentAngleRad) * moveSpeed;
+		float setY = ownerPos.y + sinf(m_ascentAngleRad) * moveSpeed;
+		//座標の設定
+		m_owner.SetPosition(Vector3(setX, setY, 0.0f));
+
+		if (ownerPos.y - ATTACK_START_HEIGHT < MyMath::Epsilon) {
+			m_state = State::Aim;
+		}
+
+	}
+		break;
+
 	default:
 		break;
 	}
+
+	printfDx(" ascentAngle %f\n", m_ascentAngleRad);
+	printfDx(" aaa %d\n", static_cast<int>(m_state));
 
 }
 
@@ -85,8 +106,21 @@ void Boss1StateJump::ResolveCollision(GameObject* other, const Collision::Result
 {
 
 	if (m_state == State::Attack && result.normal.y < 0 && other->GetCollisionTag() == GameObject::CollisionTag::Map) {
-		//狙い状態にする
-		ChangeStateAim();
+
+		m_ascentAngleRad = -30 * MyMath::ToRadian;
+
+		m_state = State::Ascent;
+
+	}
+
+	if (m_state == State::Ascent && MyMath::Abs(result.normal.x) > 0 && other->GetCollisionTag() == GameObject::CollisionTag::Map) {
+
+		Vector3 push = result.normal * result.penetration;
+
+		m_owner.SetPosition(m_owner.GetPosition() + push);
+
+		m_ascentAngleRad = DX_PI_F - m_ascentAngleRad;
+
 	}
 
 }
