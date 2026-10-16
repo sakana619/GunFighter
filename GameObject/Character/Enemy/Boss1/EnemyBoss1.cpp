@@ -38,6 +38,8 @@ void EnemyBoss1::Init()
 {
 
 	InitAnimation();
+	//コリジョンの追加
+	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, COLLISION_SIZE), CollisionType::Body);
 
 	m_stateMachine = std::make_unique<Boss1StateMachine>(*this);
 	//初期化
@@ -52,8 +54,6 @@ void EnemyBoss1::Init()
 
 	m_transform.position = INIT_POS;
 
-	//コリジョンの追加
-	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, COLLISION_SIZE), CollisionType::Body);
 
 }
 
@@ -75,7 +75,7 @@ void EnemyBoss1::Draw()
 void EnemyBoss1::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
 {
 	//相手がプレイヤーで、死亡状態でないなら
-	if (other->GetCollisionTag() == CollisionTag::Player && !m_isDead) {
+	if (myData.type == CollisionType::Body && other->GetCollisionTag() == CollisionTag::Player && !m_isDead) {
 		//プレイヤーにダメージを与える
 		other->Damage(ON_HIT_DAMAGE, -result.normal);
 	}

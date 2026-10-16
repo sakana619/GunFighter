@@ -65,7 +65,7 @@ RotateStageGimmick::RotateStageGimmick(std::vector<Vector3> waypoints) :
 void RotateStageGimmick::Init()
 {
 
-	AddCollision(std::make_unique<Collision::Sphere>(Vector3::Zero, 30), CollisionType::Body);
+	AddCollision(std::make_unique<Collision::Sphere>(Vector3::Zero, 30), CollisionType::Ignore);
 
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(800, 70, 0)), CollisionType::Sensor);
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(70, 600, 0)), CollisionType::Sensor);
@@ -166,7 +166,7 @@ void RotateStageGimmick::ResolveCollision(GameObject* other, const Collision::Re
 void RotateStageGimmick::OnHitPlayer(Player* pPlayer, const CollisionData& playerCollisionData, const CollisionData& myData)
 {
 
-	if (myData.type == CollisionType::Body) {
+	if (myData.type == CollisionType::Ignore) {
 		Vector3 knockbackDirection = Vector3::Zero;
 		//Xé≤ÇÃà⁄ìÆê¨ï™ÇåvéZ
 		float moveXAxis = cosf(MyMath::ToTargetAngleRad(m_transform.position, m_waypoints[m_nextWaypoint]));

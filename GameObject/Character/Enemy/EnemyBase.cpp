@@ -7,6 +7,7 @@ EnemyBase::EnemyBase(Player* pPlayer, BulletManager* pBulletMgr) :
 	m_pPlayer(pPlayer),
 	m_pBulletMgr(pBulletMgr)
 {
+	m_collisionTag = CollisionTag::Enemy;
 }
 
 void EnemyBase::End()

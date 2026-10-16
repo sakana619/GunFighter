@@ -77,7 +77,7 @@ void Map::CheckCollision(GameObjectManager* pGameObjectMgr)
 					//Õ“Ë‚µ‚Ä‚¢‚È‚©‚Á‚½‚çˆ—‚µ‚È‚¢
 					if (!result.isHit)continue;
 					//Õ“ËŒ‹‰Ê‚ð“n‚·
-					obj->ResolveCollision(mapObj.get(), result, mapCollision, objCollision);
+					obj->ResolveCollision(mapObj.get(), result, objCollision, mapCollision);
 
 				}
 

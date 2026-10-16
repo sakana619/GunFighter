@@ -1,6 +1,10 @@
 #pragma once
 #include"../GameObject/Character/Enemy/Boss1/Boss1StateBase.h"
 
+namespace Collision {
+	class Shape;
+}
+
 /// <summary>
 /// 1番目の敵のジャンプ攻撃
 /// </summary>
@@ -68,6 +72,7 @@ private:
 	enum class State {
 		Aim,	//狙い
 		Attack,	//攻撃
+		SearchAscent,
 		Ascent, //攻撃位置に上昇する
 	};
 
@@ -87,28 +92,12 @@ private:
 	int m_attackedCount;
 
 	/// <summary>
-	/// ワープエフェクト
-	/// </summary>
-	int m_warpEffectHandle;
-
-	/// <summary>
-	/// ワープに入る座標
-	/// </summary>
-	Vector3 m_enterWarpPos;
-
-	/// <summary>
-	/// ワープから出る座標
-	/// </summary>
-	Vector3 m_exitWarpPos;
-
-	/// <summary>
-	/// ワープの描画残り時間
-	/// </summary>
-	float m_warpDrawRemainSec;
-
-	/// <summary>
 	/// 上昇角度
 	/// </summary>
 	float m_ascentAngleRad;
+
+	Collision::Shape* m_pAscentSearchCollision;
+
+	Vector3 m_ascentPos;
 
 };

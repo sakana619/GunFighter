@@ -39,7 +39,7 @@ namespace {
 	//移動速度
 	constexpr float MOVE_SPEED = 100.0f;
 	//重力
-	constexpr float GRAVITY = 45.0f;
+	constexpr float GRAVITY = 2400.0f;
 	//ジャンプ力
 	constexpr float JUMP_POWER = -1200.0f;
 	//無敵時間
@@ -113,7 +113,7 @@ void Player::Update(float deltaTime)
 	UpdateInputMove(deltaTime);
 	//重力の加算
 	m_fallSpeed += GRAVITY * deltaTime;
-	m_transform.position.y += m_fallSpeed;
+	m_transform.position.y += m_fallSpeed * deltaTime;
 	//射撃処理の更新
 	m_pShoot->Update(deltaTime, this);
 
@@ -163,7 +163,7 @@ void Player::ResolveCollision(GameObject* other, const Collision::Result result,
 	//上の処理でコリジョンが無効になっている可能性があるのでチェック
 	if (!otherData.shape->GetActive())return;
 
-	if (otherData.type == CollisionType::Sensor)return;
+	if (otherData.type == CollisionType::Sensor || otherData.type != CollisionType::Body)return;
 
 	//押し戻し量
 	Vector3 push = result.normal * result.penetration;
@@ -301,7 +301,7 @@ void Player::UpdateInputMove(float deltaTime)
 
 	if (Input::IsPressed(PAD_INPUT_10) && m_fallSpeed == 0) {
 		//ジャンプの処理
-		m_fallSpeed += JUMP_POWER * deltaTime;
+		m_fallSpeed += JUMP_POWER;
 		PlayAction(Animation::PlayerAction::Jump);
 		//SEの再生
 		SoundManager::GetInstance().PlaySe(Sound::SE::Jump);

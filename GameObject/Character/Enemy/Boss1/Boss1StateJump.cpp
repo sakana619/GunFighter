@@ -24,13 +24,6 @@ namespace {
 	//攻撃回数
 	constexpr int ATTACK_COUNT = 4;
 
-	//ワープの画像のファイルパス
-	const char* const WARP_EFFECT_FILE_PATH = ".\\Resource\\Enemy\\Effect\\Free RPG Icons Pack_Debuff_9.png";
-	//ワープの描画時間
-	constexpr float WARP_EFFECT_DRAW_TIME = 0.15f;
-	//ワープの画像表示サイズ
-	constexpr float WARP_EFFECT_SCALE = 0.05f;
-
 }
 
 
@@ -38,20 +31,31 @@ Boss1StateJump::Boss1StateJump(EnemyBoss1& owner, Boss1StateMachine& stateMachin
 	Boss1StateBase(owner, stateMachine),
 	m_state(State::Aim),
 	m_attackWaitTimer(0.0f),
-	m_attackedCount(0),
-	m_warpEffectHandle(LoadGraph(WARP_EFFECT_FILE_PATH)),
-	m_enterWarpPos(Vector3::Zero),
-	m_exitWarpPos(Vector3::Zero),
-	m_warpDrawRemainSec(0.0f)
+	m_attackedCount(0)
 {
+
+	m_owner.AddCollision(std::make_unique<Collision::Sphere>(Vector3::Zero, 30), GameObject::CollisionType::Sensor);
+
+	const auto& collisionData = m_owner.GetCollisionData();
+
+	for (int i = 0; i < collisionData.size(); i++) {
+
+		const auto& collision = collisionData[i];
+
+		if (collision.type != GameObject::CollisionType::Sensor)continue;
+
+		m_pAscentSearchCollision = collision.shape.get();
+
+		break;
+
+	}
+
 }
 
 void Boss1StateJump::Update(float deltaTime)
 {
 	//経過時間を加算
 	m_elapsedTimeSec += deltaTime;
-	//残り時間を減少
-	m_warpDrawRemainSec -= deltaTime;
 
 	//座標を取得
 	const Vector3 playerPos = m_owner.GetPlayer()->GetPosition();
@@ -65,6 +69,26 @@ void Boss1StateJump::Update(float deltaTime)
 	case Boss1StateJump::State::Attack:
 		UpdateAttack(deltaTime, ownerPos, playerPos);
 		break;
+	case Boss1StateJump::State::SearchAscent:
+	{
+
+		const Vector3& collisionPos = m_pAscentSearchCollision->GetCenterPos();
+
+		//スピード
+		float moveSpeed = 600 * deltaTime;
+		//設定する座標を計算
+		float setX = collisionPos.x + cosf(m_ascentAngleRad) * moveSpeed;
+		float setY = collisionPos.y + sinf(m_ascentAngleRad) * moveSpeed;
+		//座標の設定
+		m_pAscentSearchCollision->SetCenterPos(Vector3(setX, setY, 0.0f));
+
+		printfDx(" colPos.x %f\n", collisionPos.x);
+		printfDx(" colPos.y %f\n", collisionPos.y);
+
+
+	}
+		break;
+
 	case Boss1StateJump::State::Ascent:
 	{
 
@@ -77,7 +101,12 @@ void Boss1StateJump::Update(float deltaTime)
 		m_owner.SetPosition(Vector3(setX, setY, 0.0f));
 
 		if (ownerPos.y - ATTACK_START_HEIGHT < MyMath::Epsilon) {
-			m_state = State::Aim;
+			ChangeStateAim();
+		}
+		else if ((ownerPos - m_ascentPos).GetSqLength() < MyMath::DISTANCE_NEARY_ZERO_SQ) {
+			m_ascentAngleRad = DX_PI_F - m_ascentAngleRad;
+
+			m_state = State::SearchAscent;
 		}
 
 	}
@@ -88,39 +117,76 @@ void Boss1StateJump::Update(float deltaTime)
 	}
 
 	printfDx(" ascentAngle %f\n", m_ascentAngleRad);
-	printfDx(" aaa %d\n", static_cast<int>(m_state));
+	printfDx(" state %d\n", static_cast<int>(m_state));
+
+	UpdateMoveEffect(deltaTime);
 
 }
 
 void Boss1StateJump::OnDraw()
 {
-	//描画時間がなかったら処理しない
-	if (m_warpDrawRemainSec < 0)return;
 
-	DrawRotaGraph(m_enterWarpPos.x, m_enterWarpPos.y, WARP_EFFECT_SCALE, 0.0f, m_warpEffectHandle, TRUE);
-	DrawRotaGraph(m_exitWarpPos.x, m_exitWarpPos.y, WARP_EFFECT_SCALE, 0.0f, m_warpEffectHandle, TRUE);
+	for (int i = 0; i < m_owner.GetCollisionData().size(); i++) {
+
+		m_owner.GetCollisionData()[i].shape->DrawCollisionShape();
+
+	}
+
+	if (m_state != State::SearchAscent && m_state != State::Ascent)return;
+
+	Vector3 ownerPos = m_owner.GetPosition();
+	//距離の計算
+	float distance = (ownerPos - m_ascentPos).GetLength();
+	//角度
+	float angle = MyMath::ToTargetAngleRad(ownerPos, m_ascentPos);
+	//現在地点と目標地点の中心座標
+	Vector3 distanceCenter = Vector3::Lerp(ownerPos, m_ascentPos, 0.5f);
+
+	DrawRotaGraph(distanceCenter.x, distanceCenter.y,
+		0.02f * distance,
+		angle + 90 * MyMath::ToRadian,
+		m_moveEffect[m_effectMotionFrame], TRUE);
 
 }
 
 void Boss1StateJump::ResolveCollision(GameObject* other, const Collision::Result result, const GameObject::CollisionData& myData, const GameObject::CollisionData& otherData)
 {
 
-	if (m_state == State::Attack && result.normal.y < 0 && other->GetCollisionTag() == GameObject::CollisionTag::Map) {
+	if (other->GetCollisionTag() != GameObject::CollisionTag::Map)return;
 
-		m_ascentAngleRad = -30 * MyMath::ToRadian;
-
-		m_state = State::Ascent;
-
-	}
-
-	if (m_state == State::Ascent && MyMath::Abs(result.normal.x) > 0 && other->GetCollisionTag() == GameObject::CollisionTag::Map) {
-
+	//衝突したのが本体なら
+	if (myData.type == GameObject::CollisionType::Body) {
+		//押し戻し量の計算
 		Vector3 push = result.normal * result.penetration;
+		//攻撃状態で、Y軸の当たり判定なら
+		if (m_state == State::Attack && result.normal.y < 0) {
 
-		m_owner.SetPosition(m_owner.GetPosition() + push);
+			m_owner.SetPosition(m_owner.GetPosition() + push);
 
-		m_ascentAngleRad = DX_PI_F - m_ascentAngleRad;
+			m_ascentAngleRad = -20 * MyMath::ToRadian;
 
+			m_state = State::SearchAscent;
+
+		}
+
+		if (m_state == State::Ascent && MyMath::Abs(result.normal.x) > 0) {
+
+			m_owner.SetPosition(m_owner.GetPosition() + push);
+
+			m_ascentAngleRad = DX_PI_F - m_ascentAngleRad;
+
+		}
+	}
+	//衝突したのがセンサーなら
+	else if (myData.type == GameObject::CollisionType::Sensor) {
+		//X軸の衝突なら
+		if (m_state == State::SearchAscent && MyMath::Abs(result.normal.x) > 0) {
+
+			m_state = State::Ascent;
+
+			m_ascentPos = m_pAscentSearchCollision->GetCenterPos();
+
+		}
 	}
 
 }
@@ -132,11 +198,16 @@ void Boss1StateJump::Setup()
 	//アニメーションの再生
 	m_owner.PlayAnimation(Animation::Boss1Animation::Move);
 
+	m_pAscentSearchCollision->SetActive(true);
+
 }
 
 void Boss1StateJump::Teardown()
 {
 	m_attackedCount = 0;
+
+	m_pAscentSearchCollision->SetActive(false);
+
 }
 
 void Boss1StateJump::UpdateAimForPlayer(float deltaTime, const Vector3& ownerPos, const Vector3& playerPos)
@@ -189,20 +260,7 @@ void Boss1StateJump::ChangeStateAim()
 		m_stateMachine.ChangeRandomAttackState();
 	}
 
-	//使用者の座標
-	const Vector3& ownerPos = m_owner.GetPosition();
-	//ワープ先の座標
-	Vector3 warpPos{ ownerPos.x, ATTACK_START_HEIGHT, 0.0f };
-
-	//ワープの座標を設定
-	m_enterWarpPos = ownerPos;
-	m_exitWarpPos = warpPos;
-
-	//攻撃開始の座標に移動
-	m_owner.SetPosition(warpPos);
 	//状態の変化
 	m_state = State::Aim;
-	//リセット
-	m_warpDrawRemainSec = WARP_EFFECT_DRAW_TIME;
 
 }

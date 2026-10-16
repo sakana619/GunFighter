@@ -30,6 +30,8 @@ SceneInGame::SceneInGame() :
 void SceneInGame::Init()
 {
 
+	Time::SetTimeScale(1.0f);
+
 	m_pGameObjectMgr = std::make_unique<GameObjectManager>();
 	m_pBulletMgr = std::make_unique<BulletManager>();
 
@@ -62,7 +64,6 @@ SceneBase* SceneInGame::Update(float deltaTime)
 
 	//ゲームオーバー判定
 	if (m_pPlayer->IsFinishedDeathAction()) {
-		Time::SetTimeScale(1.0f);
 		return new ResultScene(ResultScene::Reason::GameOver);
 	}
 	//ゲームクリア判定

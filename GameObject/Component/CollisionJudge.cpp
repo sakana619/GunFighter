@@ -201,6 +201,20 @@ Result CheckToAABBBySphere(const Collision::Shape& sphere, const Collision::Shap
 	//ここまで来たら当たっている
 	result.isHit = true;
 
+	float distance = (spherePos - closest).GetLength();
+	//めり込み量を計算
+	result.penetration = sphereRadius - distance;
+
+	if (distance < MyMath::Epsilon) {
+		//衝突法線をX軸に返す
+		result.normal = Vector3::XAxis;
+	}
+	else {
+		//衝突法線を計算
+		result.normal = -(spherePos - closest).GetNormalize();
+	}
+
+
 	return result;
 
 }
