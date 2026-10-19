@@ -61,7 +61,7 @@ void PlayerShoot::Shoot(Player* pPlayer, const Vector3& playerPos, float shootAn
 	//射撃
 	m_pBulletManager->Shoot(BULLET_DATA, playerPos, shootAngle);
 	//アクションの実行
-	pPlayer->PlayAction(Animation::PlayerAction::Shoot);
+	pPlayer->PlayAction(Animation::PlayerAction::RunShoot);
 	//向きの設定
 	pPlayer->SetDirectionFromAngle(shootAngle);
 	//SEの再生

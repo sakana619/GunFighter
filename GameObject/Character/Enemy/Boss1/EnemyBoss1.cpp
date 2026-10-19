@@ -15,16 +15,23 @@ namespace {
 	const char* const MOVE_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Move.png";
 	const char* const TAKEHIT_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\TakeHit.png";
 
+	//最大体力
 	constexpr int MAX_HP = 300;
 
 	//当たった時に与えるダメージ
 	constexpr int ON_HIT_DAMAGE = 10;
 
+	//コリジョンのサイズ
 	constexpr Vector3 COLLISION_SIZE{ 80, 100, 0 };
 
+	//表示拡大率
 	constexpr float DRAW_SCALE = 2.0f;
 
+	//初期座標
 	constexpr Vector3 INIT_POS{ 700,300,0 };
+
+	//初期ステート
+	constexpr Boss1State INIT_STATE = Boss1State::Shoot;
 
 }
 
@@ -40,20 +47,16 @@ void EnemyBoss1::Init()
 	InitAnimation();
 	//コリジョンの追加
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, COLLISION_SIZE), CollisionType::Body);
+	//HPを最大値に設定
+	m_hp = MAX_HP;
+
+	m_transform.position = INIT_POS;
 
 	m_stateMachine = std::make_unique<Boss1StateMachine>(*this);
 	//初期化
 	m_stateMachine->Init();
 	//ステートの設定
 	m_stateMachine->ChangeState(Boss1State::Jump);
-
-	//m_pBulletMgr->Shoot({ 10,800,1.2f,Character::Type::Enemy }, m_transform.position, 0.0f, BulletBase::Type::StageSpin);
-	
-	//HPを最大値に設定
-	m_hp = MAX_HP;
-
-	m_transform.position = INIT_POS;
-
 
 }
 
@@ -88,6 +91,7 @@ void EnemyBoss1::Damage(int damage, Vector3 knockDirection)
 {
 	m_hp -= damage;
 
+	//点滅開始
 	m_animController->StartBlink(0.5f);
 
 	if (m_hp <= 0) {

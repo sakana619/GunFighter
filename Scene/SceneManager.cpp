@@ -31,7 +31,8 @@ SceneManager::~SceneManager()
 void SceneManager::Init()
 {
 
-	m_pScene = new SceneTitle();
+	//m_pScene = new SceneTitle();
+	m_pScene = new SceneInGame();
 
 	SceneTitle::SetExecuteEnd([this]() {m_isEnd = true; });
 

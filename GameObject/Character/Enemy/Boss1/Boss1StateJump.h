@@ -59,10 +59,16 @@ private:
 	/// <param name="playerPos"></param>
 	void UpdateAttack(float deltaTime, const Vector3& ownerPos, const Vector3& playerPos);
 
+	void UpdateSearchAscent(float deltaTime);
+
+	void UpdateAscent(float deltaTime, const Vector3& ownerPos);
+
 	/// <summary>
 	/// 狙い状態に変更
 	/// </summary>
 	void ChangeStateAim();
+
+	void ChangeStateSearchAscent();
 
 private:
 
@@ -70,10 +76,10 @@ private:
 	/// 行動の状態
 	/// </summary>
 	enum class State {
-		Aim,	//狙い
-		Attack,	//攻撃
-		SearchAscent,
-		Ascent, //攻撃位置に上昇する
+		Aim,			//プレイヤーの位置狙う
+		Attack,			//Aimで決めた位置を攻撃
+		SearchAscent,	//攻撃位置までの上昇角度を探す
+		Ascent,			//攻撃位置に上昇する
 	};
 
 	/// <summary>
@@ -96,8 +102,14 @@ private:
 	/// </summary>
 	float m_ascentAngleRad;
 
+	/// <summary>
+	/// 攻撃位置までの上昇角度を探すセンサーコリジョン
+	/// </summary>
 	Collision::Shape* m_pAscentSearchCollision;
 
+	/// <summary>
+	/// 上昇位置
+	/// </summary>
 	Vector3 m_ascentPos;
 
 };

@@ -30,8 +30,6 @@ SceneInGame::SceneInGame() :
 void SceneInGame::Init()
 {
 
-	Time::SetTimeScale(1.0f);
-
 	m_pGameObjectMgr = std::make_unique<GameObjectManager>();
 	m_pBulletMgr = std::make_unique<BulletManager>();
 
@@ -87,6 +85,8 @@ void SceneInGame::Draw()
 
 void SceneInGame::End()
 {
+	//タイムスケールのリセット
+	Time::SetTimeScale(1.0f);
 
 	m_pGameObjectMgr->End();
 	m_pStage->End();

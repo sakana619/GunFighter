@@ -50,6 +50,7 @@ RotateStageGimmick::RotateStageGimmick() :
 	m_waypoints.push_back(point2);
 	m_waypoints.push_back(point1);
 
+
 }
 
 RotateStageGimmick::RotateStageGimmick(std::vector<Vector3> waypoints) :
@@ -173,7 +174,7 @@ void RotateStageGimmick::OnHitPlayer(Player* pPlayer, const CollisionData& playe
 		//進行方向にノックバックを設定する
 		knockbackDirection.x = moveXAxis > 0 ? 1 : -1;
 
-		pPlayer->Damage(DAMAGE, knockbackDirection);
+ 		pPlayer->Damage(DAMAGE, knockbackDirection);
 	}
 
 	else if (myData.type == CollisionType::Sensor) {

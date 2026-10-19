@@ -33,22 +33,23 @@ Boss1StateJump::Boss1StateJump(EnemyBoss1& owner, Boss1StateMachine& stateMachin
 	m_attackWaitTimer(0.0f),
 	m_attackedCount(0)
 {
-
-	m_owner.AddCollision(std::make_unique<Collision::Sphere>(Vector3::Zero, 30), GameObject::CollisionType::Sensor);
+	//上昇角度を確認する為のセンサーコリジョンの追加
+	m_owner.AddCollision(std::make_unique<Collision::Sphere>(Vector3::Zero, 10), GameObject::CollisionType::Sensor);
 
 	const auto& collisionData = m_owner.GetCollisionData();
 
 	for (int i = 0; i < collisionData.size(); i++) {
-
 		const auto& collision = collisionData[i];
-
+		//センサー以外なら処理しない
 		if (collision.type != GameObject::CollisionType::Sensor)continue;
-
+		//センサーコリジョンを取得する
 		m_pAscentSearchCollision = collision.shape.get();
-
+		//取得したら終了
 		break;
 
 	}
+	//コリジョンを無効にする
+	m_pAscentSearchCollision->SetActive(false);
 
 }
 
@@ -70,54 +71,16 @@ void Boss1StateJump::Update(float deltaTime)
 		UpdateAttack(deltaTime, ownerPos, playerPos);
 		break;
 	case Boss1StateJump::State::SearchAscent:
-	{
-
-		const Vector3& collisionPos = m_pAscentSearchCollision->GetCenterPos();
-
-		//スピード
-		float moveSpeed = 600 * deltaTime;
-		//設定する座標を計算
-		float setX = collisionPos.x + cosf(m_ascentAngleRad) * moveSpeed;
-		float setY = collisionPos.y + sinf(m_ascentAngleRad) * moveSpeed;
-		//座標の設定
-		m_pAscentSearchCollision->SetCenterPos(Vector3(setX, setY, 0.0f));
-
-		printfDx(" colPos.x %f\n", collisionPos.x);
-		printfDx(" colPos.y %f\n", collisionPos.y);
-
-
-	}
+		UpdateSearchAscent(deltaTime);
 		break;
 
 	case Boss1StateJump::State::Ascent:
-	{
-
-		//スピード
-		float moveSpeed = 1200 * deltaTime;
-		//設定する座標を計算
-		float setX = ownerPos.x + cosf(m_ascentAngleRad) * moveSpeed;
-		float setY = ownerPos.y + sinf(m_ascentAngleRad) * moveSpeed;
-		//座標の設定
-		m_owner.SetPosition(Vector3(setX, setY, 0.0f));
-
-		if (ownerPos.y - ATTACK_START_HEIGHT < MyMath::Epsilon) {
-			ChangeStateAim();
-		}
-		else if ((ownerPos - m_ascentPos).GetSqLength() < MyMath::DISTANCE_NEARY_ZERO_SQ) {
-			m_ascentAngleRad = DX_PI_F - m_ascentAngleRad;
-
-			m_state = State::SearchAscent;
-		}
-
-	}
+		UpdateAscent(deltaTime, ownerPos);
 		break;
 
 	default:
 		break;
 	}
-
-	printfDx(" ascentAngle %f\n", m_ascentAngleRad);
-	printfDx(" state %d\n", static_cast<int>(m_state));
 
 	UpdateMoveEffect(deltaTime);
 
@@ -126,11 +89,11 @@ void Boss1StateJump::Update(float deltaTime)
 void Boss1StateJump::OnDraw()
 {
 
-	for (int i = 0; i < m_owner.GetCollisionData().size(); i++) {
+	printfDx(" %d\n", static_cast<int>(m_state));
 
-		m_owner.GetCollisionData()[i].shape->DrawCollisionShape();
+	DrawCircle(m_ascentPos.x, m_ascentPos.y, 5, 0x008800, TRUE);
 
-	}
+	m_owner.GetCollisionData()[1].shape->DrawCollisionShape();
 
 	if (m_state != State::SearchAscent && m_state != State::Ascent)return;
 
@@ -163,28 +126,21 @@ void Boss1StateJump::ResolveCollision(GameObject* other, const Collision::Result
 
 			m_owner.SetPosition(m_owner.GetPosition() + push);
 
-			m_ascentAngleRad = -20 * MyMath::ToRadian;
-
-			m_state = State::SearchAscent;
+			ChangeStateSearchAscent();
 
 		}
 
-		if (m_state == State::Ascent && MyMath::Abs(result.normal.x) > 0) {
-
-			m_owner.SetPosition(m_owner.GetPosition() + push);
-
-			m_ascentAngleRad = DX_PI_F - m_ascentAngleRad;
-
-		}
 	}
 	//衝突したのがセンサーなら
 	else if (myData.type == GameObject::CollisionType::Sensor) {
 		//X軸の衝突なら
 		if (m_state == State::SearchAscent && MyMath::Abs(result.normal.x) > 0) {
-
+			//上昇状態に設定
 			m_state = State::Ascent;
-
+			//上昇する位置を設定
 			m_ascentPos = m_pAscentSearchCollision->GetCenterPos();
+			//コリジョン位置の更新
+			m_pAscentSearchCollision->SetCenterPos(m_owner.GetPosition());
 
 		}
 	}
@@ -193,19 +149,20 @@ void Boss1StateJump::ResolveCollision(GameObject* other, const Collision::Result
 
 void Boss1StateJump::Setup()
 {
-	//狙い状態に変更
-	ChangeStateAim();
+	//状態に変更
+	ChangeStateSearchAscent();
 	//アニメーションの再生
 	m_owner.PlayAnimation(Animation::Boss1Animation::Move);
-
+	//センサーコリジョンを有効にする
 	m_pAscentSearchCollision->SetActive(true);
 
 }
 
 void Boss1StateJump::Teardown()
 {
+	//リセット
 	m_attackedCount = 0;
-
+	//センサーコリジョンを無効にする
 	m_pAscentSearchCollision->SetActive(false);
 
 }
@@ -253,6 +210,44 @@ void Boss1StateJump::UpdateAttack(float deltaTime, const Vector3& ownerPos, cons
 
 }
 
+void Boss1StateJump::UpdateSearchAscent(float deltaTime)
+{
+
+	const Vector3& collisionPos = m_pAscentSearchCollision->GetCenterPos();
+
+	//スピード
+	float moveSpeed = 600 * deltaTime;
+	//設定する座標を計算
+	float setX = collisionPos.x + cosf(m_ascentAngleRad) * moveSpeed;
+	float setY = collisionPos.y + sinf(m_ascentAngleRad) * moveSpeed;
+	//座標の設定
+	m_pAscentSearchCollision->SetCenterPos(Vector3(setX, setY, 0.0f));
+	//上昇位置の更新
+	m_ascentPos = collisionPos;
+
+}
+
+void Boss1StateJump::UpdateAscent(float deltaTime, const Vector3& ownerPos)
+{
+	//スピード
+	float moveSpeed = 1200 * deltaTime;
+	//設定する座標を計算
+	float setX = ownerPos.x + cosf(m_ascentAngleRad) * moveSpeed;
+	float setY = ownerPos.y + sinf(m_ascentAngleRad) * moveSpeed;
+	//座標の設定
+	m_owner.SetPosition(Vector3(setX, setY, 0.0f));
+
+	//攻撃開始の高さになっているかチェック
+	if (ownerPos.y - ATTACK_START_HEIGHT < MyMath::Epsilon) {
+		ChangeStateAim();
+	}
+	//上昇位置との差が移動距離より小さいか判定
+	else if ((ownerPos - m_ascentPos).GetSqLength() < moveSpeed * moveSpeed) {
+		ChangeStateSearchAscent();
+	}
+
+}
+
 void Boss1StateJump::ChangeStateAim()
 {
 	//攻撃した回数が攻撃回数より多くなったら
@@ -262,5 +257,40 @@ void Boss1StateJump::ChangeStateAim()
 
 	//状態の変化
 	m_state = State::Aim;
+
+}
+
+void Boss1StateJump::ChangeStateSearchAscent()
+{
+	//攻撃していなければ
+	if (m_attackedCount == 0) {
+		float ascentAngle = -20 * MyMath::ToRadian;
+		m_ascentAngleRad = GetRand(1) == 0 ? ascentAngle : DX_PI_F - ascentAngle;
+	}
+	else {
+		//移動角度を反転
+		m_ascentAngleRad = DX_PI_F - m_ascentAngleRad;
+
+	}
+
+	Vector3 ownerPos = m_owner.GetPosition();
+
+
+	float offset = 20;
+
+	Vector3 searchCollisionPos{
+		ownerPos.x + cosf(m_ascentAngleRad) * offset,
+		ownerPos.y,
+		0.0f
+	};
+
+	//座標を設定
+	m_ascentPos = searchCollisionPos;
+ 	m_pAscentSearchCollision->SetCenterPos(searchCollisionPos);
+
+	DrawCircle(searchCollisionPos.x, searchCollisionPos.y, 50, 0x000000, TRUE);
+
+	//状態の変更
+	m_state = State::SearchAscent;
 
 }

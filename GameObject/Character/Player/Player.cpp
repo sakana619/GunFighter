@@ -30,7 +30,7 @@ namespace {
 	constexpr int MAX_HP = 70;
 
 	//コリジョンサイズ
-	constexpr Vector3 BODY_COLLISION_SIZE{ 40.0f,50.0f,0 };
+	constexpr Vector3 BODY_COLLISION_SIZE{ 35.0f,45.0f,0 };
 	//足コリジョンサイズ
 	constexpr Vector3 FOOT_COLLISION_SIZE{ 40.0f,6.0f,0 };
 	//足コリジョンオフセット
@@ -79,7 +79,7 @@ void Player::Init()
 {
 	//コリジョンの追加
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, BODY_COLLISION_SIZE), CollisionType::Body);
-	AddCollision(std::make_unique<Collision::AABB>(FOOT_COLLISION_OFFSET, FOOT_COLLISION_SIZE), CollisionType::Foot);
+	//AddCollision(std::make_unique<Collision::AABB>(FOOT_COLLISION_OFFSET, FOOT_COLLISION_SIZE), CollisionType::Foot);
 	//アニメーションの読み込み
 	InitAnimation();
 	//タグの設定
@@ -133,11 +133,6 @@ void Player::Draw()
 {
 
 	m_animController->Draw(m_drawScale, 0.0f, m_direction);
-
-	//コリジョンの更新
-	for (auto& collision : m_collisions) {
-		collision.shape->DrawCollisionShape();
-	}
 
 }
 
@@ -309,6 +304,8 @@ void Player::UpdateInputMove(float deltaTime)
 
 	//ジャンプ中ならジャンプアニメーション
 	if (IsJumping())nextAnim = Animation::PlayerAction::Jump;
+	//射撃状態なら射撃アニメーション
+	if (m_animController->GetPlayingAnimIndex() == static_cast<int>(Animation::PlayerAction::Shoot))nextAnim = Animation::PlayerAction::Shoot;
 	//次のアニメーションと今のアニメーションが同じなら処理しない
 	if (m_animController->GetPlayingAnimIndex() == static_cast<int>(nextAnim))return;
 
