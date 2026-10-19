@@ -3,13 +3,14 @@
 #include<DxLib.h>
 #include"../GameObject/GameObjectManager.h"
 #include"../GameObject/Bullet/BulletManager.h"
-#include"../GameObject/Character/Enemy/EnemyManager.h"
+#include"../GameObject/Character/Enemy/EnemyBase.h"
+#include"../GameObject/Character/Enemy/EnemyGenerator.h"
 #include"../GameObject/Character/Player/Player.h"
 #include"../GameObject/Stage/Stage.h"
 #include"../Scene/ResultScene.h"
 #include"../System/SoundManager.h"
 #include"../System/Time.h"
-#include"../UI/Menu/PlayerUIMenu.h"
+#include"../UI/Menu/GameMainMenu.h"
 
 #include"../GameObject/Stage/Gimmick/PassableFloor.h"
 #include"../GameObject/Stage/Gimmick/RotateStageGimmick.h"
@@ -23,7 +24,7 @@ SceneInGame::SceneInGame() :
 	m_pPlayer(nullptr),
 	m_pBulletMgr(nullptr),
 	m_pStage(nullptr),
-	m_pPlayerMenu(nullptr)
+	m_pMainMenu(nullptr)
 {
 }
 
@@ -33,11 +34,11 @@ void SceneInGame::Init()
 	m_pGameObjectMgr = std::make_unique<GameObjectManager>();
 	m_pBulletMgr = std::make_unique<BulletManager>();
 
-	m_pPlayerMenu = std::make_unique<PlayerUIMenu>();
+	m_pMainMenu = std::make_unique<GameMainMenu>();
 
-	m_pPlayerMenu->Init();
+	m_pMainMenu->Init();
 
-	m_pPlayer = m_pGameObjectMgr->CreateObject<Player>(m_pBulletMgr.get(), m_pPlayerMenu.get());
+	m_pPlayer = m_pGameObjectMgr->CreateObject<Player>(m_pBulletMgr.get(), m_pMainMenu.get());
 
 	passableFloor = m_pGameObjectMgr->CreateObject<PassableFloor>();
 	passableFloor->SetPosition(Vector3(400, 400, 0));
@@ -65,7 +66,7 @@ SceneBase* SceneInGame::Update(float deltaTime)
 		return new ResultScene(ResultScene::Reason::GameOver);
 	}
 	//ゲームクリア判定
-	if (m_pEnemyManager->IsFinishedDeathEffect()) {
+	if (m_pEnemy->IsFinishedDeathEffect()) {
 		return new ResultScene(ResultScene::Reason::Clear);
 	}
 
@@ -79,7 +80,7 @@ void SceneInGame::Draw()
 
 	m_pGameObjectMgr->Draw();
 
-	m_pPlayerMenu->Draw();
+	m_pMainMenu->Draw();
 
 }
 
@@ -91,7 +92,7 @@ void SceneInGame::End()
 	m_pGameObjectMgr->End();
 	m_pStage->End();
 	m_pBulletMgr->End();
-	m_pPlayerMenu->End();
+	m_pMainMenu->End();
 
 }
 
@@ -99,11 +100,11 @@ void SceneInGame::BuildWorld(int id)
 {
 
 	m_pStage = std::make_unique<Stage>();
-
+	//ステージの生成
 	m_pStage->BuildStage(id, m_pGameObjectMgr.get());
 
-	m_pEnemyManager = std::make_unique<EnemyManager>();
-
-	m_pEnemyManager->GenerateEnemy(id, m_pGameObjectMgr.get(), m_pBulletMgr.get());
+	m_pEnemyManager = std::make_unique<EnemyGenerator>();
+	//敵の生成
+	m_pEnemy = m_pEnemyManager->GenerateEnemy(id, m_pGameObjectMgr.get(), m_pBulletMgr.get(), m_pMainMenu.get());
 
 }

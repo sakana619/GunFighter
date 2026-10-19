@@ -8,7 +8,7 @@
 #include"../GameObject/Character/Player/PlayerShoot.h"
 #include"../System/SoundManager.h"
 #include"../System/Time.h"
-#include"../UI/Menu/PlayerUIMenu.h"
+#include"../UI/Menu/GameMainMenu.h"
 #include"../Utility/Input.h"
 
 namespace {
@@ -59,7 +59,7 @@ namespace {
 
 }
 
-Player::Player(BulletManager* pBulletManager, PlayerUIMenu* pPlayerUIMenu) :
+Player::Player(BulletManager* pBulletManager, GameMainMenu* pPlayerUIMenu) :
 	m_pShoot(std::make_unique<PlayerShoot>(pBulletManager,pPlayerUIMenu)),
 	m_remainingInvincibleSec(0.0f),
 	m_drawScale(DEFAULT_DRAW_SCALE),
@@ -89,8 +89,8 @@ void Player::Init()
 	//UIの表示
 	m_pUIMenu->Open();
 	//HPの設定
-	m_pUIMenu->SetMaxHP(MAX_HP);
-	m_pUIMenu->SetHP(m_hp);
+	m_pUIMenu->SetPlayerMaxHP(MAX_HP);
+	m_pUIMenu->SetPlayerHP(m_hp);
 
 	m_transform.position = Vector3(200, 200, 0);
 
@@ -211,7 +211,7 @@ void Player::Damage(int damage, Vector3 knockDirection)
 	//HPを減らす
 	m_hp -= damage;
 	//UIの更新
-	m_pUIMenu->SetHP(m_hp);
+	m_pUIMenu->SetPlayerHP(m_hp);
 	//SEの再生
 	SoundManager::GetInstance().PlaySe(Sound::SE::Damage);
 
@@ -505,7 +505,7 @@ void Player::PlayDeathAction()
 	if (m_isDead)return;
 	//HPの設定
 	m_hp = 0;
-	m_pUIMenu->SetHP(m_hp);
+	m_pUIMenu->SetPlayerHP(m_hp);
 	//アニメーションの再生
 	m_animController->StopAnimation();
 	PlayAction(Animation::PlayerAction::Dead);

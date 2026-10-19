@@ -2,7 +2,7 @@
 
 class Player;
 class BulletManager;
-class PlayerUIMenu;
+class GameMainMenu;
 
 struct Vector3;
 
@@ -14,7 +14,7 @@ class PlayerShoot
 
 public:
 
-	PlayerShoot(BulletManager* pBullletManager, PlayerUIMenu* pPlayerUIMenu);
+	PlayerShoot(BulletManager* pBullletManager, GameMainMenu* pPlayerUIMenu);
 	~PlayerShoot() = default;
 
 	/// <summary>
@@ -38,7 +38,7 @@ private:
 	/// <summary>
 	/// カーソルの表示で使用する
 	/// </summary>
-	PlayerUIMenu* m_pUIMenu;
+	GameMainMenu* m_pUIMenu;
 
 	/// <summary>
 	/// 射撃間隔

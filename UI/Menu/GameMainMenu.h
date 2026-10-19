@@ -7,15 +7,15 @@ class UIGauge;
 struct Vector3;
 
 /// <summary>
-/// プレイヤーのUIメニュー
+/// ゲームシーンのメインUIメニュー
 /// </summary>
-class PlayerUIMenu :public UIMenu
+class GameMainMenu :public UIMenu
 {
 
 public:
 
-	PlayerUIMenu();
-	~PlayerUIMenu()override = default;
+	GameMainMenu();
+	~GameMainMenu()override = default;
 
 	void Init()override;
 
@@ -23,30 +23,35 @@ public:
 	/// HPの設定
 	/// </summary>
 	/// <param name="hp"></param>
-	void SetHP(int hp);
+	void SetPlayerHP(int hp);
 
 	/// <summary>
 	/// 最大体力の設定
 	/// </summary>
 	/// <param name="maxHp"></param>
-	void SetMaxHP(int maxHp);
+	void SetPlayerMaxHP(int maxHp);
 
 	/// <summary>
 	/// カーソルの位置を設定
 	/// </summary>
-	/// <param name="posistion"></param>
-	void SetCursorPos(const Vector3& posistion);
+	/// <param name="position"></param>
+	void SetCursorPos(const Vector3& position);
 
 private:
 
 	/// <summary>
 	/// プレイヤーのHPゲージ
 	/// </summary>
-	UIGauge* m_pHPGauge;
+	UIGauge* m_pPlayerHP;
 
 	/// <summary>
 	/// プレイヤーのカーソル
 	/// </summary>
 	UIImage* m_pTargetCursor;
+
+	/// <summary>
+	/// ボスのHPゲージ
+	/// </summary>
+	UIImage* m_pBossHP;
 
 };

@@ -139,7 +139,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="GameObject\Character\Enemy\EnemyManager.cpp" />
+    <ClCompile Include="GameObject\Character\Enemy\EnemyGenerator.cpp" />
     <ClCompile Include="GameObject\Character\Enemy\Boss1\Boss1StateDeath.cpp" />
     <ClCompile Include="GameObject\Character\Enemy\Boss1\Boss1StateTeleportAttack.cpp" />
     <ClCompile Include="GameObject\Character\Enemy\Boss1\Boss1StateJump.cpp" />
@@ -173,7 +173,7 @@
     <ClCompile Include="Scene\SceneTitle.cpp" />
     <ClCompile Include="UI\UIMessage.cpp" />
     <ClCompile Include="UI\Menu\TitleMenu.cpp" />
-    <ClCompile Include="UI\Menu\PlayerUIMenu.cpp" />
+    <ClCompile Include="UI\Menu\GameMainMenu.cpp" />
     <ClCompile Include="Scene\SceneInGame.cpp" />
     <ClCompile Include="Scene\SceneBase.cpp" />
     <ClCompile Include="Scene\SceneManager.cpp" />
@@ -193,7 +193,7 @@
     <Image Include="Image\Cloud.png" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="GameObject\Character\Enemy\EnemyManager.h" />
+    <ClInclude Include="GameObject\Character\Enemy\EnemyGenerator.h" />
     <ClInclude Include="GameObject\Character\Enemy\Boss1\Boss1StateDeath.h" />
     <ClInclude Include="GameObject\Character\Enemy\Boss1\Boss1StateTeleportAttack.h" />
     <ClInclude Include="GameObject\Bullet\BulletData.h" />
@@ -234,7 +234,7 @@
     <ClInclude Include="Scene\SceneTitle.h" />
     <ClInclude Include="UI\UIMessage.h" />
     <ClInclude Include="UI\Menu\TitleMenu.h" />
-    <ClInclude Include="UI\Menu\PlayerUIMenu.h" />
+    <ClInclude Include="UI\Menu\GameMainMenu.h" />
     <ClInclude Include="Scene\SceneInGame.h" />
     <ClInclude Include="Scene\SceneBase.h" />
     <ClInclude Include="Scene\SceneManager.h" />

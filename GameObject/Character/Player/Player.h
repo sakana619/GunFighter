@@ -3,14 +3,14 @@
 
 class BulletManager;
 class PlayerShoot;
-class PlayerUIMenu;
+class GameMainMenu;
 
 class Player :public CharacterBase
 {
 
 public:
 
-	Player(BulletManager* pBulletManager, PlayerUIMenu* pPlayerUIMenu);
+	Player(BulletManager* pBulletManager, GameMainMenu* pPlayerUIMenu);
 	~Player()override;
 
 	void Init()override;
@@ -115,6 +115,6 @@ private:
 	/// <summary>
 	/// プレイヤーのメニュー
 	/// </summary>
-	PlayerUIMenu* m_pUIMenu;
+	GameMainMenu* m_pUIMenu;
 
 };

@@ -35,8 +35,8 @@ namespace {
 
 }
 
-EnemyBoss1::EnemyBoss1(Player* pPlayer, BulletManager* pBulletMgr) :
-	EnemyBase(pPlayer, pBulletMgr),
+EnemyBoss1::EnemyBoss1(Player* pPlayer, BulletManager* pBulletMgr, GameMainMenu* pGameMainMenu) :
+	EnemyBase(pPlayer, pBulletMgr, pGameMainMenu),
 	m_stateMachine(nullptr)
 {
 }

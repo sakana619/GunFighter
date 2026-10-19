@@ -3,7 +3,7 @@
 #include"../GameObject/Bullet/BulletManager.h"
 
 #include"../GameObject/Bullet/BulletData.h"
-#include"../UI/Menu/PlayerUIMenu.h"
+#include"../UI/Menu/GameMainMenu.h"
 #include"../System/SoundManager.h"
 
 namespace {
@@ -20,7 +20,7 @@ namespace {
 
 }
 
-PlayerShoot::PlayerShoot(BulletManager* pBulletMgr, PlayerUIMenu* pPlayerUIMenu) :
+PlayerShoot::PlayerShoot(BulletManager* pBulletMgr, GameMainMenu* pPlayerUIMenu) :
 	m_pBulletManager(pBulletMgr),
 	m_pUIMenu(pPlayerUIMenu),
 	m_shootTimerSec(0.0f)

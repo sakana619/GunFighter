@@ -8,8 +8,9 @@ class Player;
 class BulletManager;
 class Camera;
 class Stage;
-class PlayerUIMenu;
-class EnemyManager;
+class GameMainMenu;
+class EnemyGenerator;
+class EnemyBase;
 
 class SceneInGame :public SceneBase
 {
@@ -38,8 +39,10 @@ private:
 
 	std::unique_ptr<Stage>m_pStage;
 
-	std::unique_ptr<PlayerUIMenu>m_pPlayerMenu;
+	std::unique_ptr<GameMainMenu>m_pMainMenu;
 
-	std::unique_ptr<EnemyManager>m_pEnemyManager;
+	std::unique_ptr<EnemyGenerator>m_pEnemyManager;
+
+	EnemyBase* m_pEnemy;
 
 };

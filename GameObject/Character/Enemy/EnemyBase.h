@@ -5,6 +5,7 @@
 
 class Player;
 class BulletManager;
+class GameMainMenu;
 
 /// <summary>
 /// 敵の規定クラス
@@ -14,7 +15,7 @@ class EnemyBase :public CharacterBase
 
 public:
 
-	EnemyBase(Player* pPlayer, BulletManager* pBulletMgr);
+	EnemyBase(Player* pPlayer, BulletManager* pBulletMgr, GameMainMenu* pGameMainMenu);
 	virtual ~EnemyBase()override = default;
 
 	virtual void Init()override = 0;
@@ -51,8 +52,19 @@ protected:
 
 	EnemyData m_data;
 
+	/// <summary>
+	/// プレイヤーに攻撃する為に使う
+	/// </summary>
 	Player* m_pPlayer;
 
+	/// <summary>
+	/// 弾の射撃に使う
+	/// </summary>
 	BulletManager* m_pBulletMgr;
+
+	/// <summary>
+	/// HPの表示に使う
+	/// </summary>
+	GameMainMenu* m_pGameMainMenu;
 
 };

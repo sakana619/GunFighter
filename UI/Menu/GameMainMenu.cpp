@@ -1,4 +1,4 @@
-#include "PlayerUIMenu.h"
+#include "GameMainMenu.h"
 #include"../UI/UIGauge.h"
 
 namespace {
@@ -18,38 +18,39 @@ namespace {
 
 }
 
-PlayerUIMenu::PlayerUIMenu():
-	m_pHPGauge(nullptr),
-	m_pTargetCursor(nullptr)
+GameMainMenu::GameMainMenu() :
+	m_pPlayerHP(nullptr),
+	m_pTargetCursor(nullptr),
+	m_pBossHP(nullptr)
 {
 }
 
-void PlayerUIMenu::Init()
+void GameMainMenu::Init()
 {
 	//HPゲージを追加
-	m_pHPGauge = AddUI<UIGauge>(LoadGraph(HP_GAUGE_FILE_PATH), LoadGraph(BG_GAUGE_FILE_PATH));
+	m_pPlayerHP = AddUI<UIGauge>(LoadGraph(HP_GAUGE_FILE_PATH), LoadGraph(BG_GAUGE_FILE_PATH));
 	//HPゲージのサイズ調整
-	m_pHPGauge->SetScaleX(HP_GAUGE_SCALE_X);
-	m_pHPGauge->SetScaleY(HP_GAUGE_SCALE_Y);
+	m_pPlayerHP->SetScaleX(HP_GAUGE_SCALE_X);
+	m_pPlayerHP->SetScaleY(HP_GAUGE_SCALE_Y);
 	//HPゲージの座標を設定
-	m_pHPGauge->SetPosition(HP_GAUGE_POS);
+	m_pPlayerHP->SetPosition(HP_GAUGE_POS);
 
 	//ターゲットカーソル追加
 	m_pTargetCursor = AddUI<UIImage>(LoadGraph(CURSOR_FILE_PATH));
 
 }
 
-void PlayerUIMenu::SetHP(int hp)
+void GameMainMenu::SetPlayerHP(int hp)
 {
-	m_pHPGauge->SetValue(hp);
+	m_pPlayerHP->SetValue(hp);
 }
 
-void PlayerUIMenu::SetMaxHP(int maxHp)
+void GameMainMenu::SetPlayerMaxHP(int maxHp)
 {
-	m_pHPGauge->SetMaxValue(maxHp);
+	m_pPlayerHP->SetMaxValue(maxHp);
 }
 
-void PlayerUIMenu::SetCursorPos(const Vector3& posistion)
+void GameMainMenu::SetCursorPos(const Vector3& position)
 {
-	m_pTargetCursor->SetPosition(posistion);
+	m_pTargetCursor->SetPosition(position);
 }

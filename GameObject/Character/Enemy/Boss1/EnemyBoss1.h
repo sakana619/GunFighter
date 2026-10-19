@@ -9,7 +9,7 @@ class EnemyBoss1 :public EnemyBase
 
 public:
 
-	EnemyBoss1(Player* pPlayer, BulletManager* pBulletMgr);
+	EnemyBoss1(Player* pPlayer, BulletManager* pBulletMgr, GameMainMenu* pGameMainMenu);
 	~EnemyBoss1()override = default;
 
 	void Init()override;
