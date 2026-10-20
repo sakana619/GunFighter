@@ -4,19 +4,28 @@
 #include"../UI/UIImage.h"
 
 namespace {
-	//HPゲージの画像のファイルパス
-	const char* const HP_GAUGE_FILE_PATH = ".\\Resource\\UI\\barGreen_horizontalMid.png";
-	//HPゲージのサイズ
-	constexpr float HP_GAUGE_SCALE_X = 250.0f;
-	constexpr float HP_GAUGE_SCALE_Y = 50.0f;
-	//HPゲージの座標
-	constexpr Vector3 HP_GAUGE_POS = { 150.0f, 35.0f, 0.0f };
-
-	//背景の画像のファイルパス
-	const char* const BG_GAUGE_FILE_PATH = ".\\Resource\\UI\\buttonLong_grey_pressed.png";
+	//プレイヤーHPゲージの画像のファイルパス
+	const char* const PLAYER_HP_GAUGE_FILE_PATH = ".\\Resource\\UI\\barGreen_horizontalMid.png";
+	//プレイヤーHPゲージのサイズ
+	constexpr float PLAYER_HP_GAUGE_SCALE_X = 250.0f;
+	constexpr float PLAYER_HP_GAUGE_SCALE_Y = 50.0f;
+	//プレイヤーHPゲージの座標
+	constexpr Vector3 PLAYER_HP_GAUGE_POS = { 150.0f, 35.0f, 0.0f };
+	//プレイヤーHPゲージの背景の画像のファイルパス
+	const char* const PLAYER_BG_GAUGE_FILE_PATH = ".\\Resource\\UI\\buttonLong_grey_pressed.png";
 
 	//カーソルの画像のファイルパス
 	const char* const CURSOR_FILE_PATH = ".\\Resource\\UI\\crosshair.png";
+
+	//ボスHPゲージの画像のファイルパス
+	const char* const BOSS_HP_GAUGE_FILE_PATH = ".\\Resource\\UI\\enemy_health_bar_000.png";
+	//ボスHPゲージのサイズ
+	constexpr float BOSS_HP_GAUGE_SCALE_X = 250.0f;
+	constexpr float BOSS_HP_GAUGE_SCALE_Y = 75.0f;
+	//ボスHPゲージの座標
+	constexpr Vector3 BOSS_HP_GAUGE_POS = { 650.0f, 35.0f, 0.0f };
+	//ボスHPゲージの背景の画像のファイルパス
+	const char* const BOSS_BG_GAUGE_FILE_PATH = ".\\Resource\\UI\\enemy_health_bar_background_000.png";
 
 }
 
@@ -30,18 +39,23 @@ GameMainMenu::GameMainMenu() :
 void GameMainMenu::Init()
 {
 	//プレイヤーのHPゲージを追加
-	m_pPlayerHP = AddUI<UIGauge>(LoadGraph(HP_GAUGE_FILE_PATH), LoadGraph(BG_GAUGE_FILE_PATH));
+	m_pPlayerHP = AddUI<UIGauge>(LoadGraph(PLAYER_HP_GAUGE_FILE_PATH), LoadGraph(PLAYER_BG_GAUGE_FILE_PATH));
 	//プレイヤーのHPゲージのサイズ調整
-	m_pPlayerHP->SetScaleX(HP_GAUGE_SCALE_X);
-	m_pPlayerHP->SetScaleY(HP_GAUGE_SCALE_Y);
+	m_pPlayerHP->SetScaleX(PLAYER_HP_GAUGE_SCALE_X);
+	m_pPlayerHP->SetScaleY(PLAYER_HP_GAUGE_SCALE_Y);
 	//プレイヤーのHPゲージの座標を設定
-	m_pPlayerHP->SetPosition(HP_GAUGE_POS);
+	m_pPlayerHP->SetPosition(PLAYER_HP_GAUGE_POS);
 
 	//ターゲットカーソル追加
 	m_pTargetCursor = AddUI<UIImage>(LoadGraph(CURSOR_FILE_PATH));
 
 	//ボスのHPゲージ追加
-	//m_pBossHP = AddUI<UIGauge>(LoadGraph(""), LoadGraph(""));
+	m_pBossHP = AddUI<UIGauge>(LoadGraph(BOSS_HP_GAUGE_FILE_PATH), LoadGraph(BOSS_BG_GAUGE_FILE_PATH));
+	//ボスのHPゲージのサイズ調整
+	m_pBossHP->SetScaleX(BOSS_HP_GAUGE_SCALE_X);
+	m_pBossHP->SetScaleY(BOSS_HP_GAUGE_SCALE_Y);
+	//ボスのHPゲージの座標を設定
+	m_pBossHP->SetPosition(BOSS_HP_GAUGE_POS);
 
 }
 
@@ -62,10 +76,10 @@ void GameMainMenu::SetCursorPos(const Vector3& position)
 
 void GameMainMenu::SetBossHP(int hp)
 {
-	//m_pBossHP->SetValue(hp);
+	m_pBossHP->SetValue(hp);
 }
 
 void GameMainMenu::SetBossMaxHP(int maxHp)
 {
-	//m_pBossHP->SetMaxValue(maxHp);
+	m_pBossHP->SetMaxValue(maxHp);
 }

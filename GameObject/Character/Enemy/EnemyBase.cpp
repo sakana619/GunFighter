@@ -6,7 +6,7 @@ EnemyBase::EnemyBase(Player* pPlayer, BulletManager* pBulletMgr, GameMainMenu* p
 	m_data(),
 	m_pPlayer(pPlayer),
 	m_pBulletMgr(pBulletMgr),
-	m_pGameMainMenu()
+	m_pGameMainMenu(pGameMainMenu)
 {
 	m_collisionTag = CollisionTag::Enemy;
 }

@@ -317,14 +317,12 @@ void Player::UpdateInputMove(float deltaTime)
 
 	}
 	else if (IsJumping() && m_jumpHoldTimer < JUMP_HOLD_RECEPTION_SEC) {
-		//ジャンプボタンの入力状態を取得
-		bool isInputJump = Input::IsDown(PAD_INPUT_10);
-
-		if (isInputJump) {
+		//ジャンプボタン入力中か判定
+		if (Input::IsDown(PAD_INPUT_10)) {
 			//入力時間を加算
 			m_jumpHoldTimer += deltaTime;
 			//ジャンプの高さを上げる
-			m_fallSpeed += -JUNP_HOLD_POWER;
+			m_fallSpeed += JUNP_HOLD_POWER;
 		}
 		//入力時間を終了
 		else m_jumpHoldTimer = JUMP_HOLD_RECEPTION_SEC;
