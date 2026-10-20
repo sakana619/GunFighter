@@ -38,10 +38,16 @@ namespace {
 
 	//移動速度
 	constexpr float MOVE_SPEED = 200.0f;
+
 	//重力
 	constexpr float GRAVITY = 2400.0f;
 	//ジャンプ力
-	constexpr float JUMP_POWER = -1200.0f;
+	constexpr float JUMP_POWER = -600.0f;
+	//ジャンプ長押し中のジャンプ力
+	constexpr float JUNP_HOLD_POWER = -45;
+	//ジャンプ長押し受付時間
+	constexpr float JUMP_HOLD_RECEPTION_SEC = 0.2f;
+
 	//無敵時間
 	constexpr float INVINCIBLE_TIME_SEC = 1.0f;
 
@@ -106,15 +112,15 @@ void Player::Update(float deltaTime)
 
 	if (m_isDead)return;
 
-	//接地判定の更新
-	m_prevIsOnGround = m_isOnGround;
-	m_isOnGround = false;
 
 	//ノックバックの更新
 	UpdateResolveKnockback(deltaTime);
 
 	//移動の更新
 	UpdateInputMove(deltaTime);
+	//接地判定の更新
+	m_prevIsOnGround = m_isOnGround;
+	m_isOnGround = false;
 	//重力の加算
 	m_fallSpeed += GRAVITY * deltaTime;
 	m_transform.position.y += m_fallSpeed * deltaTime;
@@ -300,22 +306,28 @@ void Player::UpdateInputMove(float deltaTime)
 		nextAnim = IsShooting() ? Animation::PlayerAction::RunShoot : Animation::PlayerAction::Run;
 	}
 
-	if (Input::IsPressed(PAD_INPUT_10) && m_fallSpeed == 0) {
+	if (Input::IsPressed(PAD_INPUT_10) && m_isOnGround) {
 		//ジャンプの処理
-		m_fallSpeed += -600;
+		m_fallSpeed += JUMP_POWER;
 		PlayAction(Animation::PlayerAction::Jump);
 		//SEの再生
 		SoundManager::GetInstance().PlaySe(Sound::SE::Jump);
-
+		//受付時間のリセット
 		m_jumpHoldTimer = 0.0f;
 
 	}
-	else if (IsJumping() && Input::IsDown(PAD_INPUT_10) && m_jumpHoldTimer < 0.2f) {
+	else if (IsJumping() && m_jumpHoldTimer < JUMP_HOLD_RECEPTION_SEC) {
+		//ジャンプボタンの入力状態を取得
+		bool isInputJump = Input::IsDown(PAD_INPUT_10);
 
-		m_jumpHoldTimer += deltaTime;
-
-		m_fallSpeed += -45;
-
+		if (isInputJump) {
+			//入力時間を加算
+			m_jumpHoldTimer += deltaTime;
+			//ジャンプの高さを上げる
+			m_fallSpeed += -JUNP_HOLD_POWER;
+		}
+		//入力時間を終了
+		else m_jumpHoldTimer = JUMP_HOLD_RECEPTION_SEC;
 	}
 
 	//ジャンプ中ならジャンプアニメーション
