@@ -37,6 +37,18 @@ public:
 	/// <param name="position"></param>
 	void SetCursorPos(const Vector3& position);
 
+	/// <summary>
+	/// ボスのHP設定
+	/// </summary>
+	/// <param name="hp"></param>
+	void SetBossHP(int hp);
+
+	/// <summary>
+	/// ボスの最大HP設定
+	/// </summary>
+	/// <param name="hp"></param>
+	void SetBossMaxHP(int maxHp);
+
 private:
 
 	/// <summary>
@@ -52,6 +64,6 @@ private:
 	/// <summary>
 	/// ボスのHPゲージ
 	/// </summary>
-	UIImage* m_pBossHP;
+	UIGauge* m_pBossHP;
 
 };

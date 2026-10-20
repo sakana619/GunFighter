@@ -4,6 +4,7 @@
 #include"../GameObject/Character/Enemy/Boss1/Boss1StateMachine.h"
 
 #include<DxLib.h>
+#include<math.h>
 #include"../GameObject/Bullet/BulletManager.h"
 #include"../GameObject/Character/Player/Player.h"
 #include"../GameObject/GameObject.h"
@@ -11,7 +12,7 @@
 namespace {
 
 	//狙い状態の移動速度
-	constexpr float AIM_MOVE_SPEED = 150.0f;
+	constexpr float AIM_MOVE_SPEED = 300.0f;
 
 	//攻撃の待機時間
 	constexpr float ATTACK_WAIT_TIME = 0.3f;
@@ -31,7 +32,10 @@ Boss1StateJump::Boss1StateJump(EnemyBoss1& owner, Boss1StateMachine& stateMachin
 	Boss1StateBase(owner, stateMachine),
 	m_state(State::Aim),
 	m_attackWaitTimer(0.0f),
-	m_attackedCount(0)
+	m_attackedCount(0),
+	m_ascentAngleRad(0.0f),
+	m_pAscentSearchCollision(nullptr),
+	m_ascentPos(Vector3::Zero)
 {
 	//上昇角度を確認する為のセンサーコリジョンの追加
 	m_owner.AddCollision(std::make_unique<Collision::Sphere>(Vector3::Zero, 10), GameObject::CollisionType::Sensor);
@@ -88,12 +92,6 @@ void Boss1StateJump::Update(float deltaTime)
 
 void Boss1StateJump::OnDraw()
 {
-
-	printfDx(" %d\n", static_cast<int>(m_state));
-
-	DrawCircle(m_ascentPos.x, m_ascentPos.y, 5, 0x008800, TRUE);
-
-	m_owner.GetCollisionData()[1].shape->DrawCollisionShape();
 
 	if (m_state != State::SearchAscent && m_state != State::Ascent)return;
 
@@ -276,8 +274,8 @@ void Boss1StateJump::ChangeStateSearchAscent()
 	Vector3 ownerPos = m_owner.GetPosition();
 
 
+	//所持者の座標に合わせると壁にぶつかっているのでコリジョンの位置をずらす
 	float offset = 20;
-
 	Vector3 searchCollisionPos{
 		ownerPos.x + cosf(m_ascentAngleRad) * offset,
 		ownerPos.y,
@@ -285,10 +283,8 @@ void Boss1StateJump::ChangeStateSearchAscent()
 	};
 
 	//座標を設定
-	m_ascentPos = searchCollisionPos;
+	m_ascentPos = ownerPos;
  	m_pAscentSearchCollision->SetCenterPos(searchCollisionPos);
-
-	DrawCircle(searchCollisionPos.x, searchCollisionPos.y, 50, 0x000000, TRUE);
 
 	//状態の変更
 	m_state = State::SearchAscent;

@@ -37,7 +37,7 @@ namespace {
 	constexpr Vector3 FOOT_COLLISION_OFFSET{ 0.0f,25.0f,0 };
 
 	//移動速度
-	constexpr float MOVE_SPEED = 100.0f;
+	constexpr float MOVE_SPEED = 200.0f;
 	//重力
 	constexpr float GRAVITY = 2400.0f;
 	//ジャンプ力
@@ -65,6 +65,7 @@ Player::Player(BulletManager* pBulletManager, GameMainMenu* pPlayerUIMenu) :
 	m_drawScale(DEFAULT_DRAW_SCALE),
 	m_knockbackDirection(Vector3::Zero),
 	m_knockBackForce(0.0f),
+	m_jumpHoldTimer(0.0f),
 	m_isOnGround(false),
 	m_prevIsOnGround(false),
 	m_pUIMenu(pPlayerUIMenu)
@@ -80,6 +81,7 @@ void Player::Init()
 	//コリジョンの追加
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, BODY_COLLISION_SIZE), CollisionType::Body);
 	//AddCollision(std::make_unique<Collision::AABB>(FOOT_COLLISION_OFFSET, FOOT_COLLISION_SIZE), CollisionType::Foot);
+	
 	//アニメーションの読み込み
 	InitAnimation();
 	//タグの設定
@@ -104,9 +106,11 @@ void Player::Update(float deltaTime)
 
 	if (m_isDead)return;
 
+	//接地判定の更新
 	m_prevIsOnGround = m_isOnGround;
 	m_isOnGround = false;
 
+	//ノックバックの更新
 	UpdateResolveKnockback(deltaTime);
 
 	//移動の更新
@@ -234,6 +238,7 @@ void Player::Damage(int damage, Vector3 knockDirection)
 
 bool Player::GetIsDownwardInput() const
 {
+	//PAD_INPUT_5 = Sキー
 	return Input::IsDown(PAD_INPUT_5);
 }
 
@@ -275,11 +280,12 @@ void Player::UpdateResolveKnockback(float deltaTime)
 
 void Player::UpdateInputMove(float deltaTime)
 {
-
+	//移動速度の計算
 	float moveSpeed = MOVE_SPEED * deltaTime;
 
 	Animation::PlayerAction nextAnim = Animation::PlayerAction::Idle;
 
+	//ノックバック量が移動可能なノックバック量より大きければ処理しない
 	if (m_knockBackForce > MOVEABLE_KNOCKBACK_FORCE) return;
 
 	if (Input::IsDown(PAD_INPUT_6)) {
@@ -296,10 +302,20 @@ void Player::UpdateInputMove(float deltaTime)
 
 	if (Input::IsPressed(PAD_INPUT_10) && m_fallSpeed == 0) {
 		//ジャンプの処理
-		m_fallSpeed += JUMP_POWER;
+		m_fallSpeed += -600;
 		PlayAction(Animation::PlayerAction::Jump);
 		//SEの再生
 		SoundManager::GetInstance().PlaySe(Sound::SE::Jump);
+
+		m_jumpHoldTimer = 0.0f;
+
+	}
+	else if (IsJumping() && Input::IsDown(PAD_INPUT_10) && m_jumpHoldTimer < 0.2f) {
+
+		m_jumpHoldTimer += deltaTime;
+
+		m_fallSpeed += -45;
+
 	}
 
 	//ジャンプ中ならジャンプアニメーション
@@ -325,14 +341,14 @@ bool Player::IsShooting()
 {
 
 	int currentAnimIndex = m_animController->GetPlayingAnimIndex();
-
+	//再生中のアニメーションが射撃か走り撃ちならtrue
 	return currentAnimIndex == static_cast<int>(Animation::PlayerAction::Shoot) || currentAnimIndex == static_cast<int>(Animation::PlayerAction::RunShoot);
 
 }
 
 void Player::InitAnimation()
 {
-
+	//アニメーションの数
 	int animCount = static_cast<int>(Animation::PlayerAction::Max);
 
 	//アニメーションの数にサイズの変更

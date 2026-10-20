@@ -103,6 +103,11 @@ private:
 	float m_knockBackForce;
 
 	/// <summary>
+	/// ジャンプ入力時間
+	/// </summary>
+	float m_jumpHoldTimer;
+
+	/// <summary>
 	/// 地面に着地しているか判定
 	/// </summary>
 	bool m_isOnGround;

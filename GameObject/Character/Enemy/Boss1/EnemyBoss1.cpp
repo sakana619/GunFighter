@@ -5,6 +5,7 @@
 #include"../GameObject/Bullet/BulletManager.h"
 #include"../GameObject/Bullet/BulletData.h"
 #include"../GameObject/Character/Enemy/Boss1/Boss1StateMachine.h"
+#include"../UI/Menu/GameMainMenu.h"
 
 namespace {
 
@@ -56,7 +57,11 @@ void EnemyBoss1::Init()
 	//初期化
 	m_stateMachine->Init();
 	//ステートの設定
-	m_stateMachine->ChangeState(Boss1State::Jump);
+	m_stateMachine->ChangeState(INIT_STATE);
+
+	//UIのHPを設定
+	m_pGameMainMenu->SetBossMaxHP(MAX_HP);
+	m_pGameMainMenu->SetBossHP(m_hp);
 
 }
 
@@ -95,6 +100,8 @@ void EnemyBoss1::Damage(int damage, Vector3 knockDirection)
 	m_animController->StartBlink(0.5f);
 
 	if (m_hp <= 0) {
+		//体力を0にする
+		m_hp = 0;
 		//アニメーションのストップ
 		m_animController->StopAnimation();
 		//死亡アニメーションの再生
@@ -102,6 +109,9 @@ void EnemyBoss1::Damage(int damage, Vector3 knockDirection)
 		//死亡フラグをtrue
 		m_isDead = true;
 	}
+
+	//UIの更新
+	m_pGameMainMenu->SetBossHP(m_hp);
 
 }
 

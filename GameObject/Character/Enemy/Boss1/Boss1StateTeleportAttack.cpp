@@ -9,7 +9,7 @@
 
 namespace {
 	//チャージにかかる時間
-	constexpr float CHARGE_COMPLETE_TIME = 1.2f;
+	constexpr float CHARGE_COMPLETE_TIME = 0.9f;
 	//行動変更までの時間
 	constexpr float CHANGE_NEXTSTATE_TIME = 15.0f;
 
