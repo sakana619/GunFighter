@@ -33,6 +33,8 @@ namespace {
 
 	constexpr float SELECT_IMAGE_ANGLE = 120 * MyMath::ToRadian;
 
+	constexpr float SELECT_IMAGE_SCALE = 2.0f;
+
 }
 
 ResultMenu::ResultMenu() :
@@ -52,16 +54,19 @@ void ResultMenu::Init()
 	m_toGameMessage = AddUI<UIMessage>(messageFont);
 	m_toGameMessage->SetMessage(TO_GAME_MESSAGE);
 	m_toGameMessage->SetPosition(TO_GAME_MESSAGE_POS);
+	m_toGameMessage->SetEdgeColor(0x008800);
 
 	m_toTitleMessage = AddUI<UIMessage>(messageFont);
 	m_toTitleMessage->SetMessage(TO_TITLE_MESSAGE);
 	m_toTitleMessage->SetPosition(TO_TITLE_MESSAGE_POS);
+	m_toTitleMessage->SetEdgeColor(0xffff00);
 
 	m_pResultLogo = AddUI<UIImage>();
 	m_pResultLogo->SetPosition(RESULT_LOGO_POS);
 
 	m_pSelectImage = AddUI<UIImage>(LoadGraph(SELECT_IMAGE_FILE_PATH));
 	m_pSelectImage->SetAngle(SELECT_IMAGE_ANGLE);
+	m_pSelectImage->SetScale(SELECT_IMAGE_SCALE);
 
 	m_currentSelectIndex = 0;
 	SetSelectImagePos(m_currentSelectIndex);

@@ -27,6 +27,8 @@ namespace {
 
 	constexpr float SELECT_IMAGE_ANGLE = 120 * MyMath::ToRadian;
 
+	constexpr float SELECT_IMAGE_SCALE = 2.0f;
+
 }
 
 TitleMenu::TitleMenu() :
@@ -60,6 +62,7 @@ void TitleMenu::Init()
 
 	m_pSelectImage = AddUI<UIImage>(LoadGraph(SELECT_IMAGE_FILE_PATH));
 	m_pSelectImage->SetAngle(SELECT_IMAGE_ANGLE);
+	m_pSelectImage->SetScale(SELECT_IMAGE_SCALE);
 
 	m_currentSelectIndex = 0;
 	SetSelectImagePos(m_currentSelectIndex);

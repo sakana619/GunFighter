@@ -57,7 +57,7 @@ void EnemyBoss1::Init()
 	//初期化
 	m_stateMachine->Init();
 	//ステートの設定
-	m_stateMachine->ChangeState(INIT_STATE);
+	m_stateMachine->ChangeState(Boss1State::Jump);
 
 	//UIのHPを設定
 	m_pGameMainMenu->SetBossMaxHP(MAX_HP);

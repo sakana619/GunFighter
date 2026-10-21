@@ -25,6 +25,9 @@ namespace {
 	//UŒ‚‰ñ”
 	constexpr int ATTACK_COUNT = 4;
 
+	//ã¸‚ÌŠp“x
+	constexpr float ASCENT_ANGLE = -20 * MyMath::ToRadian;
+
 }
 
 
@@ -33,7 +36,7 @@ Boss1StateJump::Boss1StateJump(EnemyBoss1& owner, Boss1StateMachine& stateMachin
 	m_state(State::Aim),
 	m_attackWaitTimer(0.0f),
 	m_attackedCount(0),
-	m_ascentAngleRad(0.0f),
+	m_ascentAngleRad(ASCENT_ANGLE),
 	m_pAscentSearchCollision(nullptr),
 	m_ascentPos(Vector3::Zero)
 {
@@ -260,16 +263,17 @@ void Boss1StateJump::ChangeStateAim()
 
 void Boss1StateJump::ChangeStateSearchAscent()
 {
-	//UŒ‚‚µ‚Ä‚¢‚È‚¯‚ê‚Î
-	if (m_attackedCount == 0) {
-		float ascentAngle = -20 * MyMath::ToRadian;
-		m_ascentAngleRad = GetRand(1) == 0 ? ascentAngle : DX_PI_F - ascentAngle;
+	//UŒ‚Œã‚È‚ç
+	if (m_state==State::Attack) {
+		m_ascentAngleRad = GetRand(1) == 0 ? ASCENT_ANGLE : DX_PI_F - ASCENT_ANGLE;
 	}
 	else {
 		//ˆÚ“®Šp“x‚ğ”½“]
 		m_ascentAngleRad = DX_PI_F - m_ascentAngleRad;
 
 	}
+
+	m_ascentAngleRad = MyMath::NormalizeRadAngle(m_ascentAngleRad);
 
 	Vector3 ownerPos = m_owner.GetPosition();
 

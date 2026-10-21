@@ -44,9 +44,9 @@ namespace {
 	//ジャンプ力
 	constexpr float JUMP_POWER = -600.0f;
 	//ジャンプ長押し中のジャンプ力
-	constexpr float JUNP_HOLD_POWER = -45;
+	constexpr float JUNP_HOLD_POWER = -60.0f;
 	//ジャンプ長押し受付時間
-	constexpr float JUMP_HOLD_RECEPTION_SEC = 0.2f;
+	constexpr float JUMP_HOLD_RECEPTION_SEC = 0.15f;
 
 	//無敵時間
 	constexpr float INVINCIBLE_TIME_SEC = 1.0f;

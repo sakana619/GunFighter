@@ -68,7 +68,7 @@ void RotateStageGimmick::Init()
 
 	AddCollision(std::make_unique<Collision::Sphere>(Vector3::Zero, 30), CollisionType::Ignore);
 
-	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(800, 70, 0)), CollisionType::Sensor);
+	AddCollision(std::make_unique<Collision::AABB>(Vector3(0,20,0), Vector3(1200, 40, 0)), CollisionType::Sensor);
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(70, 600, 0)), CollisionType::Sensor);
 
 	m_graphHandle.resize(static_cast<int>(State::Max));
@@ -114,9 +114,7 @@ void RotateStageGimmick::Update(float deltaTime)
 
 		m_elapsedSpeedUpSec += deltaTime;
 
-		if (m_elapsedSpeedUpSec > SPPED_UP_DURATION) {
-			ChangeStateNormal();
-		}
+		if (m_elapsedSpeedUpSec > SPPED_UP_DURATION)ChangeStateNormal();
 	}
 
 	m_animController->Update(deltaTime);
