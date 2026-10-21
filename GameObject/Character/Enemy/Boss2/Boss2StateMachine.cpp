@@ -8,6 +8,7 @@
 #include"../GameObject/Character/Enemy/Boss2/Boss2StateBase.h"
 #include"../GameObject/Character/Enemy/Boss2/Boss2StateShoot.h"
 #include"../GameObject/Character/Enemy/Boss2/Boss2StateRush.h"
+#include"../GameObject/Character/Enemy/Boss2/Boss2StateHipDrop.h"
 
 Boss2StateMachine::Boss2StateMachine(EnemyBoss2& owner) :
 	m_owner(owner),
@@ -24,6 +25,7 @@ void Boss2StateMachine::Init()
 
 	m_stateList[static_cast<int>(Boss2State::Shoot)] = std::make_unique<Boss2StateShoot>(m_owner, *this);
 	m_stateList[static_cast<int>(Boss2State::Rush)] = std::make_unique<Boss2StateRush>(m_owner, *this);
+	m_stateList[static_cast<int>(Boss2State::HipDrop)] = std::make_unique<Boss2StateHipDrop>(m_owner, *this);
 
 	m_currentState = m_stateList[static_cast<int>(Boss2State::Shoot)].get();
 
@@ -67,6 +69,27 @@ void Boss2StateMachine::ChangeState(Boss2State nextState)
 
 void Boss2StateMachine::ChangeRandomAttackState()
 {
+
+	//現在のステートID
+	int currentStateIndex = static_cast<int>(m_currentState->GetState());
+
+	while (true) {
+		//新しいステートを取得
+		int newStateIndex = GetRand(static_cast<int>(Boss2State::Max) - 1);
+		//同じステートなら処理しない
+		if (newStateIndex == currentStateIndex)continue;
+		//Boss2Stateにキャスト
+		Boss2State newState = static_cast<Boss2State>(newStateIndex);
+		//攻撃のステートならtrue
+		bool isAttackState = newState != Boss2State::Death && newState != Boss2State::Max;
+		//攻撃ステートでなければ処理しない
+		if (!isAttackState)continue;
+		//ステートの変更
+		ChangeState(newState);
+		//処理を終了
+		break;
+	}
+
 
 }
 
