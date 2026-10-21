@@ -32,9 +32,9 @@ namespace {
 	//コリジョンサイズ
 	constexpr Vector3 BODY_COLLISION_SIZE{ 35.0f,45.0f,0 };
 	//足コリジョンサイズ
-	constexpr Vector3 FOOT_COLLISION_SIZE{ 40.0f,6.0f,0 };
+	constexpr Vector3 FOOT_COLLISION_SIZE{ 40.0f,10.0f,0 };
 	//足コリジョンオフセット
-	constexpr Vector3 FOOT_COLLISION_OFFSET{ 0.0f,25.0f,0 };
+	constexpr Vector3 FOOT_COLLISION_OFFSET{ 0.0f,26.0f,0 };
 
 	//移動速度
 	constexpr float MOVE_SPEED = 200.0f;

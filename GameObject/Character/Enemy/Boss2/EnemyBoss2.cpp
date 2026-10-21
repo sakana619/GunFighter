@@ -14,6 +14,8 @@ namespace {
 	//当たった時に与えるダメージ
 	constexpr int ON_HIT_DAMAGE = 10;
 
+	constexpr float DAMAGE_BLINK_DURATION = 0.5f;
+
 	//コリジョンのサイズ
 	constexpr Vector3 COLLISION_SIZE{ 80, 100, 0 };
 
@@ -45,11 +47,15 @@ void EnemyBoss2::Init()
 	//初期化
 	m_stateMachine->Init();
 
-	m_stateMachine->ChangeState(Boss2State::Shoot);
+	m_stateMachine->ChangeState(Boss2State::Rush);
 
 	//UIのHPを設定
 	m_pGameMainMenu->SetBossMaxHP(MAX_HP);
 	m_pGameMainMenu->SetBossHP(m_hp);
+
+	for (auto& collision : m_collisions) {
+		collision.shape->SetCenterPos(m_transform.position);
+	}
 
 }
 
@@ -61,6 +67,8 @@ void EnemyBoss2::Update(float deltaTime)
 void EnemyBoss2::Draw()
 {
 
+	m_stateMachine->Draw();
+
 	for (const auto& collision : m_collisions) {
 		collision.shape->DrawCollisionShape();
 	}
@@ -69,10 +77,52 @@ void EnemyBoss2::Draw()
 
 void EnemyBoss2::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
 {
+
+	if (myData.type != CollisionType::Body)return;
+
+	//相手がプレイヤーで、死亡状態でないなら
+	if (other->GetCollisionTag() == CollisionTag::Player && !m_isDead) {
+		//プレイヤーにダメージを与える
+		other->Damage(ON_HIT_DAMAGE, -result.normal);
+	}
+
+	if (other->GetCollisionTag() != CollisionTag::Map) return;
+
+	if (result.penetration <= 0)return;
+
+	Vector3 push = result.normal * result.penetration;
+
+	m_transform.position += push;
+
+	for (auto& collision : m_collisions) {
+		collision.shape->SetCenterPos(m_transform.position);
+	}
+
+	//各ステート毎の衝突判定を処理
+	m_stateMachine->ResolveCollision(other, result, myData, otherData);
+
 }
 
 void EnemyBoss2::Damage(int damage, Vector3 knockDirection)
 {
+	m_hp -= damage;
+
+	//点滅開始
+	//m_animController->StartBlink(DAMAGE_BLINK_DURATION);
+
+	if (m_hp <= 0) {
+		//体力を0にする
+		m_hp = 0;
+		//アニメーションのストップ
+		//m_animController->StopAnimation();
+
+		//死亡フラグをtrue
+		m_isDead = true;
+	}
+
+	//UIの更新
+	m_pGameMainMenu->SetBossHP(m_hp);
+
 }
 
 bool EnemyBoss2::IsFinishedDeathEffect()

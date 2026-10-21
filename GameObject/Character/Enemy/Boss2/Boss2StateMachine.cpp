@@ -7,6 +7,7 @@
 #include"../GameObject/Character/Enemy/Boss2/EnemyBoss2.h"
 #include"../GameObject/Character/Enemy/Boss2/Boss2StateBase.h"
 #include"../GameObject/Character/Enemy/Boss2/Boss2StateShoot.h"
+#include"../GameObject/Character/Enemy/Boss2/Boss2StateRush.h"
 
 Boss2StateMachine::Boss2StateMachine(EnemyBoss2& owner) :
 	m_owner(owner),
@@ -22,6 +23,7 @@ void Boss2StateMachine::Init()
 {
 
 	m_stateList[static_cast<int>(Boss2State::Shoot)] = std::make_unique<Boss2StateShoot>(m_owner, *this);
+	m_stateList[static_cast<int>(Boss2State::Rush)] = std::make_unique<Boss2StateRush>(m_owner, *this);
 
 	m_currentState = m_stateList[static_cast<int>(Boss2State::Shoot)].get();
 
@@ -34,12 +36,12 @@ void Boss2StateMachine::Update(float deltaTime)
 
 void Boss2StateMachine::Draw()
 {
-
+	m_currentState->OnDraw();
 }
 
 void Boss2StateMachine::ResolveCollision(GameObject* other, const Collision::Result result, const GameObject::CollisionData& myData, const GameObject::CollisionData& otherData)
 {
-
+	m_currentState->ResolveCollision(other, result, myData, otherData);
 }
 
 void Boss2StateMachine::End()
@@ -49,6 +51,17 @@ void Boss2StateMachine::End()
 
 void Boss2StateMachine::ChangeState(Boss2State nextState)
 {
+
+	//指定されたステートと現在のステートが同じなら処理しない
+	if (m_currentState->GetState() == nextState)return;
+	//終了時の処理を実行
+	m_currentState->Teardown();
+	//タイマーのリセット
+	m_currentState->ResetElapsedTime();
+	//ステートの変更
+	m_currentState = m_stateList[static_cast<int>(nextState)].get();
+	//開始時の処理を実行
+	m_currentState->Setup();
 
 }
 

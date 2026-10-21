@@ -21,6 +21,9 @@ namespace {
 	//当たった時に与えるダメージ
 	constexpr int ON_HIT_DAMAGE = 10;
 
+	//被ダメージ時の点滅時間
+	constexpr float DAMAGE_BLINK_DURATION = 0.5f;
+
 	//コリジョンのサイズ
 	constexpr Vector3 COLLISION_SIZE{ 80, 100, 0 };
 
@@ -96,7 +99,7 @@ void EnemyBoss1::Damage(int damage, Vector3 knockDirection)
 	m_hp -= damage;
 
 	//点滅開始
-	m_animController->StartBlink(0.5f);
+	m_animController->StartBlink(DAMAGE_BLINK_DURATION);
 
 	if (m_hp <= 0) {
 		//体力を0にする

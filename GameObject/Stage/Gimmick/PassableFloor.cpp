@@ -80,7 +80,7 @@ void PassableFloor::HitToCharacter(CharacterBase* pHitCharacter, const Collision
 	//自分のコリジョンの中心の高さ
 	float myCenterHeight = myData.shape->GetCenterPos().y;
 	//法線が下方向か判定
-	bool isDownNormal = characterHighestPoint >= myCenterHeight;
+	bool isDownNormal = characterHighestPoint > myCenterHeight;
 
 	//下方向への入力がなければ処理しない
 	if (!pHitCharacter->GetIsDownwardInput() && !isDownNormal)return;

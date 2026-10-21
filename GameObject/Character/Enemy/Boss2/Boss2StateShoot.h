@@ -1,6 +1,9 @@
 #pragma once
 #include"../GameObject/Character/Enemy/Boss2/Boss2StateBase.h"
 
+/// <summary>
+/// ËŒ‚UŒ‚
+/// </summary>
 class Boss2StateShoot:public Boss2StateBase
 {
 
