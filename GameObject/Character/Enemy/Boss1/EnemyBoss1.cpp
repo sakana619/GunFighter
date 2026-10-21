@@ -1,6 +1,5 @@
 #include "EnemyBoss1.h"
 
-#include"../GameObject/GameObjectManager.h"
 #include"../GameObject/Character/Player/Player.h"
 #include"../GameObject/Bullet/BulletManager.h"
 #include"../GameObject/Bullet/BulletData.h"

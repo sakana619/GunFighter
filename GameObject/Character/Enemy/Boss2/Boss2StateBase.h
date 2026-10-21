@@ -46,8 +46,6 @@ public:
 	/// <returns></returns>
 	virtual Boss2State GetState() = 0;
 
-	void UpdateMoveEffect(float deltaTime);
-
 	void ResetElapsedTime() { m_elapsedTimeSec = 0.0f; }
 
 protected:

@@ -139,6 +139,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="GameObject\Character\Enemy\Boss2\Boss2StateShoot.cpp" />
+    <ClCompile Include="GameObject\Character\Enemy\Boss2\Boss2StateMachine.cpp" />
     <ClCompile Include="GameObject\Character\Enemy\Boss2\Boss2StateBase.cpp" />
     <ClCompile Include="GameObject\Character\Enemy\Boss2\EnemyBoss2.cpp" />
     <ClCompile Include="GameObject\Character\Enemy\EnemyGenerator.cpp" />
@@ -195,6 +197,8 @@
     <Image Include="Image\Cloud.png" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="GameObject\Character\Enemy\Boss2\Boss2StateShoot.h" />
+    <ClInclude Include="GameObject\Character\Enemy\Boss2\Boss2StateMachine.h" />
     <ClInclude Include="GameObject\Character\Enemy\Boss2\Boss2State.h" />
     <ClInclude Include="GameObject\Character\Enemy\Boss2\Boss2StateBase.h" />
     <ClInclude Include="GameObject\Character\Enemy\Boss2\EnemyBoss2.h" />

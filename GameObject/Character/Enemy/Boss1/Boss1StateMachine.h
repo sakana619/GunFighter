@@ -56,7 +56,7 @@ private:
 	/// <summary>
 	/// ステートを管理する配列
 	/// </summary>
-	std::array<std::unique_ptr<Boss1StateBase>, static_cast<int>(Animation::Boss1Animation::Max)>m_stateList;
+	std::array<std::unique_ptr<Boss1StateBase>, static_cast<int>(Boss1State::Max)>m_stateList;
 
 	/// <summary>
 	/// 現在のステート

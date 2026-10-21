@@ -36,10 +36,9 @@ void NormalBullet::Update(float deltaTime)
 	//経過時間を加算
 	m_elapsedTimeSec += deltaTime;
 	//アクティブの最大時間を超えていたら
-	if (m_elapsedTimeSec > MAX_ACTIVE_DURATION && !IsPlayingHitAnim()) {
+	if (m_elapsedTimeSec > MAX_ACTIVE_DURATION && m_animController->GetIsPlaying()) {
 		m_animController->PlayAnimation(static_cast<int>(Animation::BulletAnimation::Hit));
 	}
-
 
 }
 

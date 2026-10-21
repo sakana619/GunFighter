@@ -34,6 +34,11 @@ namespace Animation {
 		Max,
 	};
 
+	enum class Boss2Animation {
+
+		Max,
+	};
+
 	/// <summary>
 	/// アニメーション情報をまとめたデータ
 	/// </summary>

@@ -1,6 +1,7 @@
 #pragma once
 #include"../GameObject/Character/Enemy/EnemyBase.h"
 
+class Boss2StateMachine;
 struct BulletData;
 
 class EnemyBoss2 :public EnemyBase
@@ -32,5 +33,16 @@ public:
 
 	bool IsFinishedDeathEffect()override;
 
+	/// <summary>
+	/// ƒvƒŒƒCƒ„[‚Ìæ“¾
+	/// </summary>
+	/// <returns></returns>
+	const Player* GetPlayer()const { return m_pPlayer; }
+
+	void Shoot(const BulletData& bulletData, const Vector3& spawnPos, float moveAngleRad);
+
+private:
+
+	std::unique_ptr<Boss2StateMachine>m_stateMachine;
 
 };

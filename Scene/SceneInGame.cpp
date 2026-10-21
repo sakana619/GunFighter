@@ -43,11 +43,11 @@ void SceneInGame::Init()
 	passableFloor = m_pGameObjectMgr->CreateObject<PassableFloor>();
 	passableFloor->SetPosition(Vector3(400, 400, 0));
 
-	rotateStateGimmick = m_pGameObjectMgr->CreateObject<RotateStageGimmick>();
+	//rotateStateGimmick = m_pGameObjectMgr->CreateObject<RotateStageGimmick>();
 
 	m_pBulletMgr->Init(m_pGameObjectMgr.get());
 
-	BuildWorld(1);
+	BuildWorld(2);
 
 	SoundManager::GetInstance().PlayBGM(Sound::BGM::GameScene);
 
