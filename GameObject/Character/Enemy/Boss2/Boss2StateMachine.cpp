@@ -9,6 +9,7 @@
 #include"../GameObject/Character/Enemy/Boss2/Boss2StateShoot.h"
 #include"../GameObject/Character/Enemy/Boss2/Boss2StateRush.h"
 #include"../GameObject/Character/Enemy/Boss2/Boss2StateHipDrop.h"
+#include"../GameObject/Character/Enemy/Boss2/Boss2StateDeath.h"
 
 Boss2StateMachine::Boss2StateMachine(EnemyBoss2& owner) :
 	m_owner(owner),
@@ -26,6 +27,7 @@ void Boss2StateMachine::Init()
 	m_stateList[static_cast<int>(Boss2State::Shoot)] = std::make_unique<Boss2StateShoot>(m_owner, *this);
 	m_stateList[static_cast<int>(Boss2State::Rush)] = std::make_unique<Boss2StateRush>(m_owner, *this);
 	m_stateList[static_cast<int>(Boss2State::HipDrop)] = std::make_unique<Boss2StateHipDrop>(m_owner, *this);
+	m_stateList[static_cast<int>(Boss2State::Death)] = std::make_unique<Boss2StateDeath>(m_owner, *this);
 
 	m_currentState = m_stateList[static_cast<int>(Boss2State::Shoot)].get();
 
@@ -48,6 +50,12 @@ void Boss2StateMachine::ResolveCollision(GameObject* other, const Collision::Res
 
 void Boss2StateMachine::End()
 {
+
+	for (auto& state : m_stateList) {
+		state->End();
+	}
+
+	m_currentState = nullptr;
 
 }
 

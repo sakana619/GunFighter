@@ -41,7 +41,7 @@ private:
 
 	std::unique_ptr<GameMainMenu>m_pMainMenu;
 
-	std::unique_ptr<EnemyGenerator>m_pEnemyManager;
+	std::unique_ptr<EnemyGenerator>m_pEnemyGenerator;
 
 	EnemyBase* m_pEnemy;
 

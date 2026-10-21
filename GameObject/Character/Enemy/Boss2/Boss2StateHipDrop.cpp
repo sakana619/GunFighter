@@ -7,21 +7,26 @@
 #include"../GameObject/Bullet/BulletData.h"
 
 namespace {
+	//攻撃の最大回数
+	constexpr int ATTACK_MAX_COUNT = 6;
 
+	//ジャンプ時の速度
 	constexpr float JUMP_SPEED = 500.0f;
-
+	//落下時の速度
 	constexpr float FALL_SPEED = 1000.0f;
 
-
+	//落下開始の高さ
 	constexpr float FALL_START_HEIGHT = 100.0f;
 
+	//衝撃波の攻撃データ
 	constexpr BulletData SHOCKWAVE_DATA{ 10,600.0f,1.5f,Character::Type::Enemy };
 
 }
 
 Boss2StateHipDrop::Boss2StateHipDrop(EnemyBoss2& owner, Boss2StateMachine& stateMachine) :
 	Boss2StateBase(owner, stateMachine),
-	m_step(Step::Jump)
+	m_step(Step::Jump),
+	m_attackCount(0)
 {
 }
 
@@ -65,10 +70,12 @@ void Boss2StateHipDrop::ResolveCollision(GameObject* other, const Collision::Res
 
 	if (m_step != Step::Fall)return;
 
+	//マップに着地していなければ処理しない
 	if (other->GetCollisionTag() != GameObject::CollisionTag::Map && result.normal.y < 0)return;
 
-	m_step = Step::Jump;
-
+	//ジャンプに変更
+	ChangeStepJump();
+	//攻撃
 	GenerateShockwave();
 
 }
@@ -76,12 +83,27 @@ void Boss2StateHipDrop::ResolveCollision(GameObject* other, const Collision::Res
 void Boss2StateHipDrop::Setup()
 {
 
-	m_step = Step::Jump;
+	ChangeStepJump();
 
 }
 
 void Boss2StateHipDrop::Teardown()
 {
+	//リセット
+	m_attackCount = 0;
+
+}
+
+void Boss2StateHipDrop::ChangeStepJump()
+{
+	//攻撃回数をチェック
+	if (m_attackCount >= ATTACK_MAX_COUNT) {
+		//ランダムな攻撃ステートに変更
+		m_stateMachine.ChangeRandomAttackState();
+	}
+
+	m_step = Step::Jump;
+
 }
 
 void Boss2StateHipDrop::GenerateShockwave()
@@ -89,7 +111,11 @@ void Boss2StateHipDrop::GenerateShockwave()
 
 	Vector3 ownerPos = m_owner.GetPosition();
 
+	//左右に攻撃
 	m_owner.Shoot(SHOCKWAVE_DATA, ownerPos, 0);
 	m_owner.Shoot(SHOCKWAVE_DATA, ownerPos, -DX_PI_F);
+
+	//攻撃回数を加算
+	m_attackCount++;
 
 }

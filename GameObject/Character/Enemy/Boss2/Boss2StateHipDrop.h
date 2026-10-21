@@ -39,6 +39,8 @@ public:
 
 private:
 
+	void ChangeStepJump();
+
 	void GenerateShockwave();
 
 private:
@@ -49,5 +51,10 @@ private:
 	};
 
 	Step m_step;
+
+	/// <summary>
+	/// UŒ‚‰ñ”
+	/// </summary>
+	int m_attackCount;
 
 };

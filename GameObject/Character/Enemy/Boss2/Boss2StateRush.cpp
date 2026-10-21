@@ -10,6 +10,14 @@
 #include"../GameObject/GameObject.h"
 #include"../Utility/MyMath.h"
 
+namespace {
+
+	constexpr float CHANGE_NEXTSTATE_TIME = 10.0f;
+
+	constexpr float CHARGE_COMPLETE_TIME = 0.9f;
+
+}
+
 Boss2StateRush::Boss2StateRush(EnemyBoss2& owner, Boss2StateMachine& stateMachine) :
 	Boss2StateBase(owner, stateMachine),
 	m_isCharging(false),
@@ -22,23 +30,23 @@ Boss2StateRush::Boss2StateRush(EnemyBoss2& owner, Boss2StateMachine& stateMachin
 void Boss2StateRush::Update(float deltaTime)
 {
 
+	//経過時間の加算
+	m_elapsedTimeSec += deltaTime;
+
+	//チャージ状態か判定
 	if (m_isCharging) {
 
 		m_chargeTimerSec += deltaTime;
 
-		if (m_chargeTimerSec >= 0.5f) {
-			//チャージ状態か判定
-			m_chargeTimerSec = 0.0f;
-			m_isCharging = false;
-			//プレイヤーの方向に攻撃
-			m_rushAngleRad = MyMath::ToTargetAngleRad(m_owner.GetPosition(), m_owner.GetPlayer()->GetPosition());
+		//チャージ完了していなければ処理しない
+		if (m_chargeTimerSec <= CHARGE_COMPLETE_TIME) return;
 
-			m_rushDirection = MyMath::Abs(m_rushAngleRad) > DX_PI_F / 2 ? Direction::Left : Direction::Right;
-
-		}
-
-		return;
-
+		m_isCharging = false;
+		//プレイヤーの方向に攻撃
+		m_rushAngleRad = MyMath::ToTargetAngleRad(m_owner.GetPosition(), m_owner.GetPlayer()->GetPosition());
+		//進行方向を設定
+		m_rushDirection = MyMath::Abs(m_rushAngleRad) > DX_PI_F / 2 ? Direction::Left : Direction::Right;
+		
 	}
 
 	Vector3 ownerPos = m_owner.GetPosition();
@@ -54,11 +62,6 @@ void Boss2StateRush::Update(float deltaTime)
 
 void Boss2StateRush::OnDraw()
 {
-
-	printfDx(" charge%d \n", m_isCharging);
-	printfDx(" Time%f \n", m_chargeTimerSec);
-	printfDx(" Angle%f \n", m_rushAngleRad);
-
 }
 
 void Boss2StateRush::ResolveCollision(GameObject* other, const Collision::Result result, const GameObject::CollisionData& myData, const GameObject::CollisionData& otherData)
@@ -73,19 +76,32 @@ void Boss2StateRush::ResolveCollision(GameObject* other, const Collision::Result
 	//同じ方向への衝突なら処理しない
 	if (m_rushDirection == collisionDir || Direction::Invalid == collisionDir)return;
 
-	m_isCharging = true;
+	StartCharge();
 
 }
 
 void Boss2StateRush::Setup()
 {
 
-	m_isCharging = true;
+	StartCharge();
 
 }
 
 void Boss2StateRush::Teardown()
 {
+}
+
+void Boss2StateRush::StartCharge()
+{
+
+	if (m_elapsedTimeSec >= CHANGE_NEXTSTATE_TIME) {
+		m_stateMachine.ChangeRandomAttackState();
+		return;
+	}
+
+	m_isCharging = true;
+	m_chargeTimerSec = 0.0f;
+
 }
 
 Boss2StateRush::Direction Boss2StateRush::ToDirectionByNormal(const Vector3 normal)

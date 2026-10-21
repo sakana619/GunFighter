@@ -15,6 +15,7 @@ public:
 	void Init()override;
 	void Update(float deltaTime)override;
 	void Draw()override;
+	void End()override;
 
 	/// <summary>
 	/// Õ“ËŒ‹‰Ê‚Ì‰ğŒˆ‚ğs‚¤

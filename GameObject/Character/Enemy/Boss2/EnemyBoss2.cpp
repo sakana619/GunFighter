@@ -47,7 +47,7 @@ void EnemyBoss2::Init()
 	//初期化
 	m_stateMachine->Init();
 
-	m_stateMachine->ChangeState(Boss2State::Rush);
+	m_stateMachine->ChangeState(Boss2State::HipDrop);
 
 	//UIのHPを設定
 	m_pGameMainMenu->SetBossMaxHP(MAX_HP);
@@ -72,6 +72,14 @@ void EnemyBoss2::Draw()
 	for (const auto& collision : m_collisions) {
 		collision.shape->DrawCollisionShape();
 	}
+
+}
+
+void EnemyBoss2::End()
+{
+	EnemyBase::End();
+
+	m_stateMachine->End();
 
 }
 
@@ -115,6 +123,9 @@ void EnemyBoss2::Damage(int damage, Vector3 knockDirection)
 		m_hp = 0;
 		//アニメーションのストップ
 		//m_animController->StopAnimation();
+		
+		//死亡状態に変更
+		m_stateMachine->ChangeState(Boss2State::Death);
 
 		//死亡フラグをtrue
 		m_isDead = true;

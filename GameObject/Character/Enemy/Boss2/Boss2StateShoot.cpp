@@ -8,6 +8,27 @@
 #include"../GameObject/Bullet/BulletData.h"
 #include"../GameObject/Character/Player/Player.h"
 
+namespace {
+	//ステート変更時間
+	constexpr float CHANGE_NEXTSTATE_TIME = 10.0f;
+
+	constexpr BulletData BULLET_DATA{
+		10,		//ダメージ
+		300.0f,	//速度
+		2.0f,	//拡大率
+		Character::Type::Enemy	//使用者
+	};
+
+	//連射間隔
+	constexpr float RAPID_FIRE_INTERVAL = 0.7f;
+	//射撃待機時間
+	constexpr float SHOOTING_COOLDOWN = 1.5f;
+
+	//連射回数
+	constexpr int RAPID_FIRE_COUNT = 3;
+
+}
+
 Boss2StateShoot::Boss2StateShoot(EnemyBoss2& owner, Boss2StateMachine& stateMachine) :
 	Boss2StateBase(owner, stateMachine),
 	m_shootTimer(0.0f),
@@ -17,18 +38,35 @@ Boss2StateShoot::Boss2StateShoot(EnemyBoss2& owner, Boss2StateMachine& stateMach
 
 void Boss2StateShoot::Update(float deltaTime)
 {
-
-	if (m_shootCount >= 3)return;
-
+	//タイマーの加算
+	m_elapsedTimeSec += deltaTime;
 	m_shootTimer += deltaTime;
 
-	if (m_shootTimer < 0.7f)return;
+	//連射回数を超えたか判定
+	if (m_shootCount >= RAPID_FIRE_COUNT) {
+		//ステート変更の時間になっているかチェック
+		if (m_elapsedTimeSec >= CHANGE_NEXTSTATE_TIME) {
 
+			m_stateMachine.ChangeRandomAttackState();
+
+		}
+
+		//射撃待機時間中か判定
+		if (m_shootTimer >= SHOOTING_COOLDOWN) {
+			//射撃回数をリセット
+			m_shootCount = 0;
+		}
+
+		return;
+	}
+
+	if (m_shootTimer < RAPID_FIRE_INTERVAL)return;
+	//タイマーのリセット
 	m_shootTimer = 0;
-
+	//攻撃回数を加算
 	m_shootCount++;
-
-	m_owner.Shoot({10,300.0f,2.0f,Character::Type::Enemy }, m_owner.GetPosition(), MyMath::ToTargetAngleRad(m_owner.GetPosition(), m_owner.GetPlayer()->GetPosition()));
+	//弾の発射
+	m_owner.Shoot(BULLET_DATA, m_owner.GetPosition(), MyMath::ToTargetAngleRad(m_owner.GetPosition(), m_owner.GetPlayer()->GetPosition()));
 
 }
 

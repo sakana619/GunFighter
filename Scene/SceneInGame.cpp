@@ -24,7 +24,10 @@ SceneInGame::SceneInGame() :
 	m_pPlayer(nullptr),
 	m_pBulletMgr(nullptr),
 	m_pStage(nullptr),
-	m_pMainMenu(nullptr)
+	m_pMainMenu(nullptr),
+	m_pEnemyGenerator(nullptr),
+	m_pEnemy(nullptr)
+
 {
 }
 
@@ -103,8 +106,8 @@ void SceneInGame::BuildWorld(int id)
 	//ステージの生成
 	m_pStage->BuildStage(id, m_pGameObjectMgr.get());
 
-	m_pEnemyManager = std::make_unique<EnemyGenerator>();
+	m_pEnemyGenerator = std::make_unique<EnemyGenerator>();
 	//敵の生成
-	m_pEnemy = m_pEnemyManager->GenerateEnemy(id, m_pGameObjectMgr.get(), m_pBulletMgr.get(), m_pMainMenu.get());
+	m_pEnemy = m_pEnemyGenerator->GenerateEnemy(id, m_pGameObjectMgr.get(), m_pBulletMgr.get(), m_pMainMenu.get());
 
 }

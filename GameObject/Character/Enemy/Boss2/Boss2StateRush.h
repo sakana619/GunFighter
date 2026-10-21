@@ -39,6 +39,8 @@ public:
 
 private:
 
+	void StartCharge();
+
 	enum class Direction {
 		Invalid,
 		Left,
