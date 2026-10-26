@@ -1,6 +1,11 @@
 #pragma once
 #include"../UI/Menu/UIMenu.h"
 
+#include<array>
+#include<vector>
+
+class BossImageUI;
+
 /// <summary>
 /// ステージ選択メニュー
 /// </summary>
@@ -25,7 +30,7 @@ public:
 	/// </summary>
 	void OnInputDown();
 
-	int GetSelectID()const { return m_currentSelectID + 1; }
+	int GetSelectID()const { return m_currentSelectID; }
 
 private:
 
@@ -41,6 +46,22 @@ private:
 	/// </summary>
 	int m_currentSelectID;
 
+	/// <summary>
+	/// ステージの表示フォント
+	/// </summary>
 	int m_stageFont;
+
+	/// <summary>
+	/// ボスのイメージ画像
+	/// </summary>
+	BossImageUI* m_pBossImage;
+
+	//ステージの最大数
+	static constexpr int STAGE_MAX_COUNT = 2;
+
+	/// <summary>
+	/// ボス達のイメージリスト
+	/// </summary>
+	std::array<std::vector<int>, STAGE_MAX_COUNT>m_bossesImageList;
 
 };

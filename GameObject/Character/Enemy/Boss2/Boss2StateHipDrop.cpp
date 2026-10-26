@@ -59,6 +59,7 @@ void Boss2StateHipDrop::Update(float deltaTime)
 		if (ownerPos.y - m_jumpPos.y > moveValue)break;
 
 		m_step = Step::Fall;
+		m_owner.PlayAnimation(Animation::Boss2Animation::Fall);
 
 	}
 		break;
@@ -117,13 +118,16 @@ void Boss2StateHipDrop::ChangeStepJump()
 	}
 
 	//ジャンプの位置をプレイヤーのX座標に合わせる
-	Vector3 jumpPos{
+	m_jumpPos = {
 		m_owner.GetPlayer()->GetPosition().x,
 		FALL_START_HEIGHT,
 		0.0f
 	};
 
-	m_jumpPos = jumpPos;
+	//アニメーションの再生
+	m_owner.PlayAnimation(Animation::Boss2Animation::Jump);
+	//画像の向きを変更
+	m_owner.SetDirectionFromAngle(MyMath::ToTargetAngleRad(m_owner.GetPosition(), m_jumpPos));
 
 	m_step = Step::Jump;
 

@@ -66,6 +66,8 @@ void SceneTitle::End()
 
 SceneBase* SceneTitle::UpdateSelectMode(float deltaTime)
 {
+	m_pMenu->Update(deltaTime);
+
 	if (Input::IsPressed(PAD_INPUT_UP)) {
 		m_pMenu->OnInputUp();
 	}
@@ -100,6 +102,7 @@ SceneBase* SceneTitle::UpdateSelectMode(float deltaTime)
 
 SceneBase* SceneTitle::UpdateSelectStage(float deltaTime)
 {
+	m_pStageSelectMenu->Update(deltaTime);
 
 	if (Input::IsPressed(PAD_INPUT_UP)) {
 		m_pStageSelectMenu->OnInputUp();

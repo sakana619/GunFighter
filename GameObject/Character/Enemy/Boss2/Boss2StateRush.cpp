@@ -104,16 +104,20 @@ void Boss2StateRush::UpdateCharge(float deltaTime)
 
 	m_chargeTimerSec += deltaTime;
 
+	//プレイヤーの方向に攻撃角度を合わせる
+	m_rushAngleRad = MyMath::ToTargetAngleRad(m_owner.GetPosition(), m_owner.GetPlayer()->GetPosition());
+	//画像角度を調整
+	m_owner.SetDirectionFromAngle(m_rushAngleRad);
+
 	//チャージ完了していなければ処理しない
 	if (m_chargeTimerSec <= CHARGE_COMPLETE_TIME_SEC) return;
 
 	//チャージ終了
 	m_isCharging = false;
-	//プレイヤーの方向に攻撃
-	m_rushAngleRad = MyMath::ToTargetAngleRad(m_owner.GetPosition(), m_owner.GetPlayer()->GetPosition());
 	//センサーの有効
 	m_rushAngleSensor->SetActive(true);
 
+	//アニメーションの再生
 	m_owner.PlayAnimation(Animation::Boss2Animation::Run);
 
 }
@@ -150,6 +154,9 @@ void Boss2StateRush::StartCharge()
 		return;
 	}
 
+	//アニメーションの再生
+	m_owner.PlayAnimation(Animation::Boss2Animation::Idle);
+	
 	m_isCharging = true;
 	m_chargeTimerSec = 0.0f;
 

@@ -77,12 +77,6 @@ void EnemyBoss2::Update(float deltaTime)
 void EnemyBoss2::Draw()
 {
 
-	printfDx(" playAnimID %d\n", m_animController->GetPlayingAnimIndex());
-
-	for (const auto& collision : m_collisions) {
-		collision.shape->DrawCollisionShape();
-	}
-
 	m_animController->Draw(1.0f, 0.0f, m_direction);
 
 	m_stateMachine->Draw();

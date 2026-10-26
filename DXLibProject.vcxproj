@@ -139,6 +139,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="UI\BossImageUI.cpp" />
     <ClCompile Include="GameObject\Character\Enemy\Boss2\Boss2StateDeath.cpp" />
     <ClCompile Include="GameObject\Character\Enemy\Boss2\Boss2StateHipDrop.cpp" />
     <ClCompile Include="GameObject\Character\Enemy\Boss2\Boss2StateRush.cpp" />
@@ -201,6 +202,7 @@
     <Image Include="Image\Cloud.png" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="UI\BossImageUI.h" />
     <ClInclude Include="GameObject\Character\Enemy\Boss2\Boss2StateDeath.h" />
     <ClInclude Include="GameObject\Character\Enemy\Boss2\Boss2StateHipDrop.h" />
     <ClInclude Include="GameObject\Character\Enemy\Boss2\Boss2StateRush.h" />
