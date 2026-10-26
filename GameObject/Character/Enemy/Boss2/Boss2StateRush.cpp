@@ -12,9 +12,16 @@
 
 namespace {
 	//次のステートに変更するまでの時間
-	constexpr float CHANGE_NEXTSTATE_TIME = 10.0f;
+	constexpr float CHANGE_NEXTSTATE_TIME_SEC = 10.0f;
+	//チャージの完了時間
+	constexpr float CHARGE_COMPLETE_TIME_SEC = 0.9f;
 
-	constexpr float CHARGE_COMPLETE_TIME = 0.9f;
+	//攻撃角度のセンサーの半径
+	constexpr float RUSH_SENSOR_RADIUS = 40;
+
+	//攻撃角度のセンサーのオフセット
+	constexpr float RUSH_SENSOR_OFFSET_X = 10;
+	constexpr float RUSH_SENSOR_OFFSET_Y = 25;
 
 }
 
@@ -23,8 +30,18 @@ Boss2StateRush::Boss2StateRush(EnemyBoss2& owner, Boss2StateMachine& stateMachin
 	m_isCharging(false),
 	m_chargeTimerSec(0.0f),
 	m_rushAngleRad(0.0f),
-	m_rushDirection(Direction::Left)
+	m_rushAngleSensor(nullptr)
 {
+	//攻撃角度の衝突検知用のコリジョンの作成
+	auto rushAngleSensor = std::make_unique<Collision::Sphere>(Vector3::Zero, RUSH_SENSOR_RADIUS);
+	m_rushAngleSensor = rushAngleSensor.get();
+
+	//コリジョンの追加
+	m_owner.AddCollision(std::move(rushAngleSensor), GameObject::CollisionType::Sensor);
+
+	//センサーの無効化
+	m_rushAngleSensor->SetActive(false);
+
 }
 
 void Boss2StateRush::Update(float deltaTime)
@@ -39,14 +56,14 @@ void Boss2StateRush::Update(float deltaTime)
 		m_chargeTimerSec += deltaTime;
 
 		//チャージ完了していなければ処理しない
-		if (m_chargeTimerSec <= CHARGE_COMPLETE_TIME) return;
+		if (m_chargeTimerSec <= CHARGE_COMPLETE_TIME_SEC) return;
 
 		m_isCharging = false;
 		//プレイヤーの方向に攻撃
 		m_rushAngleRad = MyMath::ToTargetAngleRad(m_owner.GetPosition(), m_owner.GetPlayer()->GetPosition());
-		//進行方向を設定
-		m_rushDirection = MyMath::Abs(m_rushAngleRad) > DX_PI_F / 2 ? Direction::Left : Direction::Right;
 		
+		m_rushAngleSensor->SetActive(true);
+
 	}
 
 	Vector3 ownerPos = m_owner.GetPosition();
@@ -58,23 +75,32 @@ void Boss2StateRush::Update(float deltaTime)
 
 	m_owner.SetPosition(ownerPos);
 
+	//攻撃角度のセンサーの位置を計算
+	Vector3 rushAngleSensorPos{
+		ownerPos.x + cosf(m_rushAngleRad) * RUSH_SENSOR_OFFSET_X,
+		ownerPos.y + sinf(m_rushAngleRad) * RUSH_SENSOR_OFFSET_Y,
+		0.0f
+	};
+
+	m_rushAngleSensor->SetCenterPos(rushAngleSensorPos);
+
 }
 
 void Boss2StateRush::OnDraw()
 {
+
+	if (m_isCharging)return;
+
+	m_rushAngleSensor->DrawCollisionShape(0xff0000);
+
 }
 
 void Boss2StateRush::ResolveCollision(GameObject* other, const Collision::Result result, const GameObject::CollisionData& myData, const GameObject::CollisionData& otherData)
 {
 
-	if (myData.type != GameObject::CollisionType::Body)return;
+	if (myData.type != GameObject::CollisionType::Sensor)return;
 
 	if (m_isCharging)return;
-
-	//衝突方向
-	auto collisionDir = ToDirectionByNormal(result.normal);
-	//同じ方向への衝突なら処理しない
-	if (m_rushDirection == collisionDir || Direction::Invalid == collisionDir)return;
 
 	StartCharge();
 
@@ -89,27 +115,20 @@ void Boss2StateRush::Setup()
 
 void Boss2StateRush::Teardown()
 {
+	//センサーの無効化
+	m_rushAngleSensor->SetActive(false);
+
 }
 
 void Boss2StateRush::StartCharge()
 {
 
-	if (m_elapsedTimeSec >= CHANGE_NEXTSTATE_TIME) {
+	if (m_elapsedTimeSec >= CHANGE_NEXTSTATE_TIME_SEC) {
 		m_stateMachine.ChangeRandomAttackState();
 		return;
 	}
 
 	m_isCharging = true;
 	m_chargeTimerSec = 0.0f;
-
-}
-
-Boss2StateRush::Direction Boss2StateRush::ToDirectionByNormal(const Vector3 normal)
-{
-
-	if (normal.x > 0)return Direction::Right;
-	if (normal.x < 0)return Direction::Left;
-
-	return Direction::Invalid;
 
 }

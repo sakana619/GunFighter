@@ -9,7 +9,7 @@
 
 namespace {
 	//ステート変更時間
-	constexpr float CHANGE_NEXTSTATE_TIME = 10.0f;
+	constexpr float CHANGE_NEXTSTATE_TIME_SEC = 10.0f;
 
 	constexpr BulletData BULLET_DATA{
 		10,		//ダメージ
@@ -44,7 +44,7 @@ void Boss2StateShoot::Update(float deltaTime)
 	//連射回数を超えたか判定
 	if (m_shootCount >= RAPID_FIRE_COUNT) {
 		//ステート変更の時間になっているかチェック
-		if (m_elapsedTimeSec >= CHANGE_NEXTSTATE_TIME) {
+		if (m_elapsedTimeSec >= CHANGE_NEXTSTATE_TIME_SEC) {
 			//ランダムな攻撃ステートに変更
 			m_stateMachine.ChangeRandomAttackState();
 

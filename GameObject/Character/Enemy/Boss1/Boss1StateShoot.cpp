@@ -12,7 +12,7 @@
 
 namespace {
 	//次の行動までの時間
-	constexpr float CHANGE_NEXTSTATE_TIME = 10.0f;
+	constexpr float CHANGE_NEXTSTATE_TIME_SEC = 10.0f;
 	//射撃間隔
 	constexpr float SHOOT_INTERVAL_SEC = 1.4f;
 
@@ -106,7 +106,7 @@ void Boss1StateShoot::UpdateMove(float deltaTime, const Vector3& ownerPos)
 		m_nextMovePointIndex = nextPoint;
 
 		//ステート変更の時間になっているかチェック
-		if (m_elapsedTimeSec > CHANGE_NEXTSTATE_TIME) {
+		if (m_elapsedTimeSec > CHANGE_NEXTSTATE_TIME_SEC) {
 			//ステートを変更
 			m_stateMachine.ChangeRandomAttackState();
 

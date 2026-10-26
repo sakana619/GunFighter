@@ -58,6 +58,8 @@ void BulletBase::End()
 
 void BulletBase::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
 {
+	//本体以外の衝突なら処理しない
+	if (otherData.type != CollisionType::Body)return;
 
 	auto otherCharacterType = other->GetCharacterType();
 	//自身と異なるキャラクタータグならtrue

@@ -9,9 +9,9 @@
 
 namespace {
 	//チャージにかかる時間
-	constexpr float CHARGE_COMPLETE_TIME = 0.9f;
+	constexpr float CHARGE_COMPLETE_TIME_SEC = 0.9f;
 	//行動変更までの時間
-	constexpr float CHANGE_NEXTSTATE_TIME = 15.0f;
+	constexpr float CHANGE_NEXTSTATE_TIME_SEC = 15.0f;
 
 	//攻撃時の移動速度
 	constexpr float ATTACK_MOVE_SPEED = 1000;
@@ -86,7 +86,7 @@ void Boss1StateTeleportAttack::UpdateCharge(float deltaTime)
 	//経過時間を加算
 	m_chargeElapsedSec += deltaTime;
 	//行動時間になっていなければ処理しない
-	if (m_chargeElapsedSec < CHARGE_COMPLETE_TIME)return;
+	if (m_chargeElapsedSec < CHARGE_COMPLETE_TIME_SEC)return;
 	//行動の変更
 	m_state = State::Attack;
 
@@ -111,7 +111,7 @@ void Boss1StateTeleportAttack::UpdateAttack(float deltaTime)
 	//距離の差があるなら処理しない
 	if (distanceSq > MyMath::DISTANCE_NEARY_ZERO_SQ) return;
 	//ステート変更時間ならtrue
-	bool isChangeTime = m_elapsedTimeSec >= CHANGE_NEXTSTATE_TIME;
+	bool isChangeTime = m_elapsedTimeSec >= CHANGE_NEXTSTATE_TIME_SEC;
 
 	if (isChangeTime) {
 		//ランダムにステートの変更

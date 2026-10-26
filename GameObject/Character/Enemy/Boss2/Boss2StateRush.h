@@ -41,17 +41,6 @@ private:
 
 	void StartCharge();
 
-	enum class Direction {
-		Invalid,
-		Left,
-		Right,
-	};
-
-	/// <summary>
-	/// 法線ベクトルをDirectionに変換
-	/// </summary>
-	Direction ToDirectionByNormal(const Vector3 normal);
-
 private:
 
 	bool m_isCharging;
@@ -59,14 +48,13 @@ private:
 	float m_chargeTimerSec;
 
 	/// <summary>
-	/// 攻撃角度
+	/// 突進角度
 	/// </summary>
 	float m_rushAngleRad;
 
-
 	/// <summary>
-	/// 攻撃方向
+	/// 突進角度の衝突検知用 (当たっていたらチャージに変更)
 	/// </summary>
-	Direction m_rushDirection;
+	Collision::Shape* m_rushAngleSensor;
 
 };

@@ -20,7 +20,12 @@ namespace {
 	constexpr float FALL_START_HEIGHT = 100.0f;
 
 	//衝撃波の攻撃データ
-	constexpr BulletData SHOCKWAVE_DATA{ 10,600.0f,1.5f,Character::Type::Enemy };
+	constexpr BulletData SHOCKWAVE_DATA{ 
+		10,		//攻撃力
+		600.0f,	//速度
+		1.5f,	//拡大率
+		Character::Type::Enemy	//使用者
+	};
 
 }
 
@@ -59,7 +64,7 @@ void Boss2StateHipDrop::Update(float deltaTime)
 		break;
 
 	case Boss2StateHipDrop::Step::Fall:
-
+		//下方向への移動
 		ownerPos += Vector3::YAxis * FALL_SPEED * deltaTime;
 
 		m_owner.SetPosition(ownerPos);

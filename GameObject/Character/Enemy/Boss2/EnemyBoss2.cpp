@@ -47,7 +47,7 @@ void EnemyBoss2::Init()
 	//初期化
 	m_stateMachine->Init();
 
-	m_stateMachine->ChangeState(Boss2State::HipDrop);
+	m_stateMachine->ChangeState(Boss2State::Rush);
 
 	//UIのHPを設定
 	m_pGameMainMenu->SetBossMaxHP(MAX_HP);
@@ -67,11 +67,11 @@ void EnemyBoss2::Update(float deltaTime)
 void EnemyBoss2::Draw()
 {
 
-	m_stateMachine->Draw();
-
 	for (const auto& collision : m_collisions) {
 		collision.shape->DrawCollisionShape();
 	}
+
+	m_stateMachine->Draw();
 
 }
 
@@ -85,8 +85,6 @@ void EnemyBoss2::End()
 
 void EnemyBoss2::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
 {
-
-	if (myData.type != CollisionType::Body)return;
 
 	//相手がプレイヤーで、死亡状態でないなら
 	if (other->GetCollisionTag() == CollisionTag::Player && !m_isDead) {
