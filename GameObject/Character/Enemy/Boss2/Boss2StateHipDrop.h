@@ -57,4 +57,9 @@ private:
 	/// </summary>
 	int m_attackCount;
 
+	/// <summary>
+	/// ƒWƒƒƒ“ƒvˆÊ’u
+	/// </summary>
+	Vector3 m_jumpPos;
+
 };

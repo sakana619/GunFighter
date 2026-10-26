@@ -3,7 +3,6 @@
 #include"../GameObject/Character/Enemy/Boss2/Boss2StateBase.h"
 #include"../GameObject/Character/Enemy/Boss2/Boss2StateMachine.h"
 
-
 #include<DxLib.h>
 #include"../GameObject/Bullet/BulletData.h"
 #include"../GameObject/Character/Player/Player.h"
@@ -46,7 +45,7 @@ void Boss2StateShoot::Update(float deltaTime)
 	if (m_shootCount >= RAPID_FIRE_COUNT) {
 		//ステート変更の時間になっているかチェック
 		if (m_elapsedTimeSec >= CHANGE_NEXTSTATE_TIME) {
-
+			//ランダムな攻撃ステートに変更
 			m_stateMachine.ChangeRandomAttackState();
 
 		}
@@ -85,4 +84,8 @@ void Boss2StateShoot::Setup()
 
 void Boss2StateShoot::Teardown()
 {
+	//リセット
+	m_shootCount = 0;
+	m_shootTimer = 0.0f;
+
 }

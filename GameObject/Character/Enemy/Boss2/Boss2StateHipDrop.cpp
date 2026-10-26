@@ -5,6 +5,7 @@
 
 #include<DxLib.h>
 #include"../GameObject/Bullet/BulletData.h"
+#include"../GameObject/Character/Player/Player.h"
 
 namespace {
 	//攻撃の最大回数
@@ -38,15 +39,23 @@ void Boss2StateHipDrop::Update(float deltaTime)
 	switch (m_step)
 	{
 	case Boss2StateHipDrop::Step::Jump:
+	{
 
-		ownerPos += -Vector3::YAxis * JUMP_SPEED * deltaTime;
+		float jumpAngleRad = MyMath::ToTargetAngleRad(ownerPos, m_jumpPos);
+
+		float moveValue = JUMP_SPEED * deltaTime;
+
+		ownerPos.x += cosf(jumpAngleRad) * moveValue;
+		ownerPos.y += sinf(jumpAngleRad) * moveValue;
 
 		m_owner.SetPosition(ownerPos);
 
-		if (ownerPos.y > FALL_START_HEIGHT)break;
+		//移動量よりY座標の差が大きければ処理しない
+		if (ownerPos.y - m_jumpPos.y > moveValue)break;
 
 		m_step = Step::Fall;
 
+	}
 		break;
 
 	case Boss2StateHipDrop::Step::Fall:
@@ -101,6 +110,15 @@ void Boss2StateHipDrop::ChangeStepJump()
 		//ランダムな攻撃ステートに変更
 		m_stateMachine.ChangeRandomAttackState();
 	}
+
+	//ジャンプの位置をプレイヤーのX座標に合わせる
+	Vector3 jumpPos{
+		m_owner.GetPlayer()->GetPosition().x,
+		FALL_START_HEIGHT,
+		0.0f
+	};
+
+	m_jumpPos = jumpPos;
 
 	m_step = Step::Jump;
 

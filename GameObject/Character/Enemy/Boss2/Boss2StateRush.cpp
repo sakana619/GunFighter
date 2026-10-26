@@ -11,7 +11,7 @@
 #include"../Utility/MyMath.h"
 
 namespace {
-
+	//次のステートに変更するまでの時間
 	constexpr float CHANGE_NEXTSTATE_TIME = 10.0f;
 
 	constexpr float CHARGE_COMPLETE_TIME = 0.9f;
@@ -71,8 +71,8 @@ void Boss2StateRush::ResolveCollision(GameObject* other, const Collision::Result
 
 	if (m_isCharging)return;
 
+	//衝突方向
 	auto collisionDir = ToDirectionByNormal(result.normal);
-
 	//同じ方向への衝突なら処理しない
 	if (m_rushDirection == collisionDir || Direction::Invalid == collisionDir)return;
 
