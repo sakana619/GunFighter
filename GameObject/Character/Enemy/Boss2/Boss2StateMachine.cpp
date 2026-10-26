@@ -14,8 +14,7 @@
 Boss2StateMachine::Boss2StateMachine(EnemyBoss2& owner) :
 	m_owner(owner),
 	m_stateList(),
-	m_currentState(nullptr),
-	m_isFinishedDeathEffect(false)
+	m_currentState(nullptr)
 {
 }
 
@@ -98,10 +97,9 @@ void Boss2StateMachine::ChangeRandomAttackState()
 		break;
 	}
 
-
 }
 
-bool Boss2StateMachine::IsFinishedDeathEffect()
+Boss2State Boss2StateMachine::GetState() const
 {
-	return m_isFinishedDeathEffect;
+	return m_currentState->GetState();
 }

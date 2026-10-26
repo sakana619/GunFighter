@@ -41,10 +41,10 @@ public:
 	void ChangeRandomAttackState();
 
 	/// <summary>
-	/// 
+	/// 現在のステートを取得する
 	/// </summary>
 	/// <returns></returns>
-	bool IsFinishedDeathEffect();
+	Boss2State GetState()const;
 
 private:
 
@@ -62,10 +62,5 @@ private:
 	/// 現在のステート
 	/// </summary>
 	Boss2StateBase* m_currentState;
-
-	/// <summary>
-	/// 死亡処理が終了したか判定
-	/// </summary>
-	bool m_isFinishedDeathEffect;
 
 };

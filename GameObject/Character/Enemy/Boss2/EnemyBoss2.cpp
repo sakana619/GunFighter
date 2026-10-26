@@ -16,7 +16,7 @@ namespace {
 	const char* const FALL_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Boss2\\Fall.png";
 
 	//最大体力
-	constexpr int MAX_HP = 300;
+	constexpr int MAX_HP = 100;
 
 	//当たった時に与えるダメージ
 	constexpr int ON_HIT_DAMAGE = 10;
@@ -77,6 +77,8 @@ void EnemyBoss2::Update(float deltaTime)
 void EnemyBoss2::Draw()
 {
 
+	printfDx(" playAnimID %d\n", m_animController->GetPlayingAnimIndex());
+
 	for (const auto& collision : m_collisions) {
 		collision.shape->DrawCollisionShape();
 	}
@@ -132,13 +134,13 @@ void EnemyBoss2::Damage(int damage, Vector3 knockDirection)
 	m_hp -= damage;
 
 	//点滅開始
-	//m_animController->StartBlink(DAMAGE_BLINK_DURATION);
+	m_animController->StartBlink(DAMAGE_BLINK_DURATION);
 
 	if (m_hp <= 0) {
 		//体力を0にする
 		m_hp = 0;
 		//アニメーションのストップ
-		//m_animController->StopAnimation();
+		m_animController->StopAnimation();
 		
 		//死亡状態に変更
 		m_stateMachine->ChangeState(Boss2State::Death);
@@ -154,7 +156,8 @@ void EnemyBoss2::Damage(int damage, Vector3 knockDirection)
 
 bool EnemyBoss2::IsFinishedDeathEffect()
 {
-    return false;
+	//死亡状態で、アニメーションの再生が終わっていたらtrue
+	return m_stateMachine->GetState() == Boss2State::Death && !m_animController->GetIsPlaying();
 }
 
 void EnemyBoss2::PlayAnimation(Animation::Boss2Animation playAnim)
@@ -194,7 +197,7 @@ void EnemyBoss2::InitAnimation()
 
 	m_graphHandle[runID].resize(runFrameCount);
 
-	LoadDivGraph(IDLE_ANIMATION_FILE_PATH,
+	LoadDivGraph(RUN_ANIMATION_FILE_PATH,
 		runFrameCount, 8, 1,
 		divideSize, divideSize,
 		m_graphHandle[runID].data());
@@ -205,7 +208,7 @@ void EnemyBoss2::InitAnimation()
 
 	m_graphHandle[jumpID].resize(jumpFrameCount);
 
-	LoadDivGraph(IDLE_ANIMATION_FILE_PATH,
+	LoadDivGraph(JUMP_ANIMATION_FILE_PATH,
 		jumpFrameCount, 8, 1,
 		divideSize, divideSize,
 		m_graphHandle[jumpID].data());
@@ -216,7 +219,7 @@ void EnemyBoss2::InitAnimation()
 
 	m_graphHandle[fallID].resize(fallFrameCount);
 
-	LoadDivGraph(IDLE_ANIMATION_FILE_PATH,
+	LoadDivGraph(FALL_ANIMATION_FILE_PATH,
 		fallFrameCount, 8, 1,
 		divideSize, divideSize,
 		m_graphHandle[fallID].data());
@@ -227,7 +230,7 @@ void EnemyBoss2::InitAnimation()
 
 	m_graphHandle[deathID].resize(deathFrameCount);
 
-	LoadDivGraph(IDLE_ANIMATION_FILE_PATH,
+	LoadDivGraph(DEATH_ANIMATION_FILE_PATH,
 		deathFrameCount, 8, 1,
 		divideSize, divideSize,
 		m_graphHandle[deathID].data());
