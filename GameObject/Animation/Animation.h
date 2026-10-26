@@ -35,6 +35,11 @@ namespace Animation {
 	};
 
 	enum class Boss2Animation {
+		Idle,
+		Run,
+		Jump,
+		Fall,
+		Death,
 
 		Max,
 	};

@@ -8,7 +8,7 @@ std::vector<int> Boss1StateBase::m_moveEffect;
 namespace {
 
 	//移動エフェクトのファイルパス
-	const char* const MOVE_EFFECT_PATH = ".\\Resource\\Enemy\\TeleportAttack\\force-field";
+	const char* const MOVE_EFFECT_PATH = ".\\Resource\\Enemy\\Boss1\\Effect\\force-field";
 	//移動エフェクトのアニメーションの数
 	constexpr int MOVE_EFFECT_ANIM_COUNT = 5;
 

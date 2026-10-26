@@ -1,12 +1,19 @@
 #include "EnemyBoss2.h"
 
 #include<DxLib.h>
+#include"../GameObject/Animation/Animation.h"
 #include"../GameObject/Bullet/BulletManager.h"
 #include"../GameObject/Character/Enemy/Boss2/Boss2State.h"
 #include"../GameObject/Character/Enemy/Boss2/Boss2StateMachine.h"
 #include"../UI/Menu/GameMainMenu.h"
 
 namespace {
+
+	const char* const DEATH_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Boss2\\Death.png";
+	const char* const IDLE_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Boss2\\Idle.png";
+	const char* const RUN_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Boss2\\Run.png";
+	const char* const JUMP_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Boss2\\Jump.png";
+	const char* const FALL_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Boss2\\Fall.png";
 
 	//最大体力
 	constexpr int MAX_HP = 300;
@@ -23,7 +30,7 @@ namespace {
 	constexpr float DRAW_SCALE = 2.0f;
 
 	//初期座標
-	constexpr Vector3 INIT_POS{ 700,300,0 };
+	constexpr Vector3 INIT_POS{ 700.0f,300.0f,0.0f };
 
 }
 
@@ -37,6 +44,8 @@ void EnemyBoss2::Init()
 
     //コリジョンの追加
     AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, COLLISION_SIZE), CollisionType::Body);
+	//アニメーションの初期化
+	InitAnimation();
 
 	//HPを最大値に設定
 	m_hp = MAX_HP;
@@ -61,6 +70,7 @@ void EnemyBoss2::Init()
 
 void EnemyBoss2::Update(float deltaTime)
 {
+	m_animController->Update(deltaTime);
 	m_stateMachine->Update(deltaTime);
 }
 
@@ -71,6 +81,8 @@ void EnemyBoss2::Draw()
 		collision.shape->DrawCollisionShape();
 	}
 
+	m_animController->Draw(1.0f, 0.0f, m_direction);
+
 	m_stateMachine->Draw();
 
 }
@@ -80,6 +92,12 @@ void EnemyBoss2::End()
 	EnemyBase::End();
 
 	m_stateMachine->End();
+
+	for (auto& graphHandle : m_graphHandle) {
+		graphHandle.clear();
+	}
+
+	m_graphHandle.clear();
 
 }
 
@@ -139,7 +157,95 @@ bool EnemyBoss2::IsFinishedDeathEffect()
     return false;
 }
 
+void EnemyBoss2::PlayAnimation(Animation::Boss2Animation playAnim)
+{
+	m_animController->PlayAnimation(static_cast<int>(playAnim));
+}
+
 void EnemyBoss2::Shoot(const BulletData& bulletData, const Vector3& spawnPos, float moveAngleRad)
 {
 	m_pBulletMgr->Shoot(bulletData, spawnPos, moveAngleRad);
+}
+
+void EnemyBoss2::InitAnimation()
+{
+	const int animCount = static_cast<int>(Animation::Boss2Animation::Max);
+
+	//要素の確保
+	m_graphHandle.resize(animCount);
+
+	//切り分けるサイズ
+	const int divideSize = 250;
+
+	const int idleID = static_cast<int>(Animation::Boss2Animation::Idle);
+
+	const int idleFrameCount = 8;
+
+	m_graphHandle[idleID].resize(idleFrameCount);
+
+	LoadDivGraph(
+		IDLE_ANIMATION_FILE_PATH, idleFrameCount, 8, 1, 
+		divideSize, divideSize, 
+		m_graphHandle[idleID].data());
+
+	const int runID = static_cast<int>(Animation::Boss2Animation::Run);
+
+	const int runFrameCount = 8;
+
+	m_graphHandle[runID].resize(runFrameCount);
+
+	LoadDivGraph(IDLE_ANIMATION_FILE_PATH,
+		runFrameCount, 8, 1,
+		divideSize, divideSize,
+		m_graphHandle[runID].data());
+
+	const int jumpID = static_cast<int>(Animation::Boss2Animation::Jump);
+
+	const int jumpFrameCount = 2;
+
+	m_graphHandle[jumpID].resize(jumpFrameCount);
+
+	LoadDivGraph(IDLE_ANIMATION_FILE_PATH,
+		jumpFrameCount, 8, 1,
+		divideSize, divideSize,
+		m_graphHandle[jumpID].data());
+
+	const int fallID = static_cast<int>(Animation::Boss2Animation::Fall);
+
+	const int fallFrameCount = 2;
+
+	m_graphHandle[fallID].resize(fallFrameCount);
+
+	LoadDivGraph(IDLE_ANIMATION_FILE_PATH,
+		fallFrameCount, 8, 1,
+		divideSize, divideSize,
+		m_graphHandle[fallID].data());
+
+	const int deathID = static_cast<int>(Animation::Boss2Animation::Death);
+
+	const int deathFrameCount = 7;
+
+	m_graphHandle[deathID].resize(deathFrameCount);
+
+	LoadDivGraph(IDLE_ANIMATION_FILE_PATH,
+		deathFrameCount, 8, 1,
+		divideSize, divideSize,
+		m_graphHandle[deathID].data());
+
+	m_animData.resize(animCount);
+
+	for (int i = 0; i < animCount; i++) {
+		m_animData[i].index = i;
+		//ループ回数と死亡アニメーションのIDが同じならtrue
+		bool isDeathIndex = i == deathID;
+
+		m_animData[i].afterEndPlayAnimIndex = isDeathIndex ? -1 : i;
+		m_animData[i].isForcePlay = isDeathIndex ? true : false;
+	}
+
+	m_animController = std::make_unique<AnimationController>(m_graphHandle, m_animData, &m_transform.position);
+
+	m_animController->PlayAnimation(idleID);
+
+
 }

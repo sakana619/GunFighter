@@ -9,11 +9,11 @@
 namespace {
 
 	//アニメーションのファイルパス
-	const char* const ATTACK_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Attack.png";
-	const char* const DEATH_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Death.png";
-	const char* const IDLE_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Idle.png";
-	const char* const MOVE_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Move.png";
-	const char* const TAKEHIT_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\TakeHit.png";
+	const char* const ATTACK_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Boss1\\Attack.png";
+	const char* const DEATH_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Boss1\\Death.png";
+	const char* const IDLE_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Boss1\\Idle.png";
+	const char* const MOVE_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Boss1\\Move.png";
+	const char* const TAKEHIT_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Boss1\\TakeHit.png";
 
 	//最大体力
 	constexpr int MAX_HP = 300;

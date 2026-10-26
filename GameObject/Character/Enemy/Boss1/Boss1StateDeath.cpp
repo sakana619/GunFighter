@@ -11,7 +11,7 @@
 
 namespace {
 	//死亡演出のファイルパス
-	const char* const DEATH_EFFECT_ANIM_PATH = ".\\Resource\\Enemy\\Death\\big-explosion";
+	const char* const DEATH_EFFECT_ANIM_PATH = ".\\Resource\\Enemy\\Boss1\\Death\\big-explosion";
 	//死亡演出のアニメーションの数
 	constexpr int MOVE_EFFECT_ANIM_COUNT = 9;
 	//死亡アニメーションのフレームを変える時間

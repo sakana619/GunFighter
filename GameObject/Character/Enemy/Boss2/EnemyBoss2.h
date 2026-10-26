@@ -40,7 +40,13 @@ public:
 	/// <returns></returns>
 	const Player* GetPlayer()const { return m_pPlayer; }
 
+	void PlayAnimation(Animation::Boss2Animation playAnim);
+
 	void Shoot(const BulletData& bulletData, const Vector3& spawnPos, float moveAngleRad);
+
+private:
+
+	void InitAnimation();
 
 private:
 

@@ -107,11 +107,14 @@ void Boss2StateRush::UpdateCharge(float deltaTime)
 	//チャージ完了していなければ処理しない
 	if (m_chargeTimerSec <= CHARGE_COMPLETE_TIME_SEC) return;
 
+	//チャージ終了
 	m_isCharging = false;
 	//プレイヤーの方向に攻撃
 	m_rushAngleRad = MyMath::ToTargetAngleRad(m_owner.GetPosition(), m_owner.GetPlayer()->GetPosition());
-
+	//センサーの有効
 	m_rushAngleSensor->SetActive(true);
+
+	m_owner.PlayAnimation(Animation::Boss2Animation::Run);
 
 }
 
