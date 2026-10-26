@@ -9,8 +9,9 @@
 #include"../Utility/FadeManager.h"
 #include"../Utility/Input.h"
 
-ResultScene::ResultScene(Reason result) :
+ResultScene::ResultScene(Reason result, int stageID) :
 	m_reason(result),
+	m_stageID(stageID),
     m_pMenu(nullptr)
 {
 }
@@ -20,6 +21,7 @@ void ResultScene::Init()
 
 	m_pMenu = std::make_unique<ResultMenu>();
 	m_pMenu->Init();
+	m_pMenu->Open();
 
 	m_pMenu->LoadResultLogo(m_reason);
 
@@ -55,7 +57,7 @@ SceneBase* ResultScene::Update(float deltaTime)
 		switch (m_pMenu->GetCurrentSelect())
 		{
 		case ResultMenu::SelectEffect::ToInGame:
-			return new SceneInGame();
+			return new SceneInGame(m_stageID);
 		case ResultMenu::SelectEffect::ToTitle:
 			return new SceneTitle();
 		default:

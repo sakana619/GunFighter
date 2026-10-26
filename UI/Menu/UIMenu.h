@@ -15,7 +15,7 @@ class UIMenu
 public:
 
 	UIMenu();
-	virtual ~UIMenu() = default;
+	virtual ~UIMenu();
 
 	virtual void Init() = 0;
 	virtual void Update(float deltaTime);

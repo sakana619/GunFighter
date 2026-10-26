@@ -19,7 +19,8 @@
 PassableFloor* passableFloor;
 RotateStageGimmick* rotateStateGimmick;
 
-SceneInGame::SceneInGame() :
+SceneInGame::SceneInGame(int stageID) :
+	m_stageID(stageID),
 	m_pGameObjectMgr(nullptr),
 	m_pPlayer(nullptr),
 	m_pBulletMgr(nullptr),
@@ -50,7 +51,7 @@ void SceneInGame::Init()
 
 	m_pBulletMgr->Init(m_pGameObjectMgr.get());
 
-	BuildWorld(2);
+	BuildStage(m_stageID);
 
 	SoundManager::GetInstance().PlayBGM(Sound::BGM::GameScene);
 
@@ -66,11 +67,11 @@ SceneBase* SceneInGame::Update(float deltaTime)
 
 	//ゲームオーバー判定
 	if (m_pPlayer->IsFinishedDeathAction()) {
-		return new ResultScene(ResultScene::Reason::GameOver);
+		return new ResultScene(ResultScene::Reason::GameOver, m_stageID);
 	}
 	//ゲームクリア判定
 	if (m_pEnemy->IsFinishedDeathEffect()) {
-		return new ResultScene(ResultScene::Reason::Clear);
+		return new ResultScene(ResultScene::Reason::Clear, m_stageID);
 	}
 
 	return nullptr;
@@ -99,7 +100,7 @@ void SceneInGame::End()
 
 }
 
-void SceneInGame::BuildWorld(int id)
+void SceneInGame::BuildStage(int id)
 {
 
 	m_pStage = std::make_unique<Stage>();

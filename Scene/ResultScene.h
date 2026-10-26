@@ -20,7 +20,7 @@ public:
 
 public:
 
-	ResultScene(Reason result);
+	ResultScene(Reason result,int stageID);
 	~ResultScene()override = default;
 
 	void Init()override;
@@ -31,6 +31,8 @@ public:
 private:
 
 	Reason m_reason;
+
+	int m_stageID;
 
 	std::unique_ptr<ResultMenu>m_pMenu;
 

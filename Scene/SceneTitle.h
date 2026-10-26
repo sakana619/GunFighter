@@ -5,6 +5,7 @@
 #include<functional>
 
 class TitleMenu;
+class StageSelectMenu;
 
 class SceneTitle :public SceneBase
 {
@@ -27,7 +28,22 @@ public:
 
 private:
 
+	SceneBase* UpdateSelectMode(float deltaTime);
+
+	SceneBase* UpdateSelectStage(float deltaTime);
+
+private:
+
 	std::unique_ptr<TitleMenu>m_pMenu;
+
+	std::unique_ptr<StageSelectMenu>m_pStageSelectMenu;
+
+	enum class SelectState {
+		Mode,
+		Stage,
+	};
+
+	SelectState m_selectState;
 
 	/// <summary>
 	/// ƒQ[ƒ€‚ÌI—¹‚ğÀs‚·‚é

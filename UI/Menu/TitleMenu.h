@@ -13,7 +13,7 @@ public:
 	/// 選択時の実行内容
 	/// </summary>
 	enum class SelectEffect {
-		ToInGame,
+		ToStageSelect,
 		ToEnd,
 		Max,
 	};
@@ -60,7 +60,7 @@ private:
 	/// <summary>
 	/// スタートメッセージ
 	/// </summary>
-	UIMessage* m_pStartMessage;
+	UIMessage* m_pStageSelectMessage;
 
 	/// <summary>
 	/// 終了のメッセージ

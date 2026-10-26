@@ -7,6 +7,8 @@ UIMenu::UIMenu() :
 {
 }
 
+UIMenu::~UIMenu() = default;
+
 void UIMenu::Update(float deltaTime)
 {
 	for (auto& ui : m_uiList) {
@@ -16,7 +18,11 @@ void UIMenu::Update(float deltaTime)
 
 void UIMenu::Draw()
 {
+
+	if (!m_isActive)return;
+
 	for (auto& ui : m_uiList) {
+		if (!ui->GetIsVisible())continue;
 		ui->Draw();
 	}
 }
@@ -40,6 +46,7 @@ void UIMenu::Open()
 void UIMenu::Close()
 {
 	//全てのUIを非アクティブ状態にする
+	m_isActive = false;
 	for (auto& ui : m_uiList) {
 		ui->SetVisible(false);
 	}

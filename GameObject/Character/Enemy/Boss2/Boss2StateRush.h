@@ -39,6 +39,10 @@ public:
 
 private:
 
+	void UpdateCharge(float deltaTime);
+
+	void UpdateRush(float deltaTime);
+
 	void StartCharge();
 
 private:

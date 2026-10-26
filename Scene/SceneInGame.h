@@ -17,7 +17,7 @@ class SceneInGame :public SceneBase
 
 public:
 
-	SceneInGame();
+	SceneInGame(int stageID);
 	~SceneInGame() = default;
 
 	void Init()override;
@@ -27,9 +27,11 @@ public:
 
 private:
 
-	void BuildWorld(int id);
+	void BuildStage(int id);
 
 private:
+
+	int m_stageID;
 
 	std::unique_ptr<GameObjectManager>m_pGameObjectMgr;
 

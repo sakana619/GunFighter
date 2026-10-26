@@ -9,8 +9,8 @@
 
 namespace {
 
-	const char* const START_MESSAGE = "ゲームスタート";
-	constexpr Vector3 START_MESSAGE_POS{ 230,400,0 };
+	const char* const STAGE_SELECT_MESSAGE = "ステージを選択";
+	constexpr Vector3 STAGE_SELECT_MESSAGE_POS{ 230,400,0 };
 
 	const char* const END_MESSAGE = "ゲーム終了";
 	constexpr Vector3 END_MESSAGE_POS{ 230,500,0 };
@@ -33,7 +33,7 @@ namespace {
 
 TitleMenu::TitleMenu() :
 	m_currentSelectIndex(0),
-	m_pStartMessage(nullptr),
+	m_pStageSelectMessage(nullptr),
 	m_pEndMessage(nullptr),
 	m_pTitleLogo(nullptr),
 	m_pSelectImage(nullptr)
@@ -45,10 +45,10 @@ void TitleMenu::Init()
 
 	int messageFont = CreateFontToHandle(NULL, 50, 10);
 
-	m_pStartMessage = AddUI<UIMessage>(messageFont);
+	m_pStageSelectMessage = AddUI<UIMessage>(messageFont);
 
-	m_pStartMessage->SetPosition(START_MESSAGE_POS);
-	m_pStartMessage->SetMessage(START_MESSAGE);
+	m_pStageSelectMessage->SetPosition(STAGE_SELECT_MESSAGE_POS);
+	m_pStageSelectMessage->SetMessage(STAGE_SELECT_MESSAGE);
 
 	m_pEndMessage = AddUI<UIMessage>(messageFont);
 
@@ -108,8 +108,8 @@ void TitleMenu::SetSelectImagePos(int index)
 	SelectEffect indexEffect = static_cast<SelectEffect>(index);
 
 	//座標の設定
-	if (indexEffect == SelectEffect::ToInGame) {
-		m_pSelectImage->SetPosition(START_MESSAGE_POS + SELECT_IMAGE_OFFSET_POS);
+	if (indexEffect == SelectEffect::ToStageSelect) {
+		m_pSelectImage->SetPosition(STAGE_SELECT_MESSAGE_POS + SELECT_IMAGE_OFFSET_POS);
 	}
 	if (indexEffect == SelectEffect::ToEnd) {
 		m_pSelectImage->SetPosition(END_MESSAGE_POS + SELECT_IMAGE_OFFSET_POS);

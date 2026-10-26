@@ -16,6 +16,9 @@ namespace {
 	//チャージの完了時間
 	constexpr float CHARGE_COMPLETE_TIME_SEC = 0.9f;
 
+	//突進の速度
+	constexpr float RUSH_MOVE_SPEED = 400.0f;
+
 	//攻撃角度のセンサーの半径
 	constexpr float RUSH_SENSOR_RADIUS = 40;
 
@@ -52,37 +55,13 @@ void Boss2StateRush::Update(float deltaTime)
 
 	//チャージ状態か判定
 	if (m_isCharging) {
-
-		m_chargeTimerSec += deltaTime;
-
-		//チャージ完了していなければ処理しない
-		if (m_chargeTimerSec <= CHARGE_COMPLETE_TIME_SEC) return;
-
-		m_isCharging = false;
-		//プレイヤーの方向に攻撃
-		m_rushAngleRad = MyMath::ToTargetAngleRad(m_owner.GetPosition(), m_owner.GetPlayer()->GetPosition());
-		
-		m_rushAngleSensor->SetActive(true);
-
+		//チャージの更新
+		UpdateCharge(deltaTime);
 	}
-
-	Vector3 ownerPos = m_owner.GetPosition();
-
-	float speed = 400 * deltaTime;
-
-	ownerPos.x += cosf(m_rushAngleRad) * speed;
-	ownerPos.y += sinf(m_rushAngleRad) * speed;
-
-	m_owner.SetPosition(ownerPos);
-
-	//攻撃角度のセンサーの位置を計算
-	Vector3 rushAngleSensorPos{
-		ownerPos.x + cosf(m_rushAngleRad) * RUSH_SENSOR_OFFSET_X,
-		ownerPos.y + sinf(m_rushAngleRad) * RUSH_SENSOR_OFFSET_Y,
-		0.0f
-	};
-
-	m_rushAngleSensor->SetCenterPos(rushAngleSensorPos);
+	else {
+		//突進の更新
+		UpdateRush(deltaTime);
+	}
 
 }
 
@@ -120,10 +99,50 @@ void Boss2StateRush::Teardown()
 
 }
 
-void Boss2StateRush::StartCharge()
+void Boss2StateRush::UpdateCharge(float deltaTime)
 {
 
+	m_chargeTimerSec += deltaTime;
+
+	//チャージ完了していなければ処理しない
+	if (m_chargeTimerSec <= CHARGE_COMPLETE_TIME_SEC) return;
+
+	m_isCharging = false;
+	//プレイヤーの方向に攻撃
+	m_rushAngleRad = MyMath::ToTargetAngleRad(m_owner.GetPosition(), m_owner.GetPlayer()->GetPosition());
+
+	m_rushAngleSensor->SetActive(true);
+
+}
+
+void Boss2StateRush::UpdateRush(float deltaTime)
+{
+
+	Vector3 ownerPos = m_owner.GetPosition();
+
+	float speed = RUSH_MOVE_SPEED * deltaTime;
+	//移動
+	ownerPos.x += cosf(m_rushAngleRad) * speed;
+	ownerPos.y += sinf(m_rushAngleRad) * speed;
+
+	m_owner.SetPosition(ownerPos);
+
+	//攻撃角度のセンサーの位置を計算
+	Vector3 rushAngleSensorPos{
+		ownerPos.x + cosf(m_rushAngleRad) * RUSH_SENSOR_OFFSET_X,
+		ownerPos.y + sinf(m_rushAngleRad) * RUSH_SENSOR_OFFSET_Y,
+		0.0f
+	};
+
+	m_rushAngleSensor->SetCenterPos(rushAngleSensorPos);
+
+}
+
+void Boss2StateRush::StartCharge()
+{
+	//経過時間がステートの変更時間を超えているか判定
 	if (m_elapsedTimeSec >= CHANGE_NEXTSTATE_TIME_SEC) {
+		//ランダムな攻撃ステートに変更
 		m_stateMachine.ChangeRandomAttackState();
 		return;
 	}
