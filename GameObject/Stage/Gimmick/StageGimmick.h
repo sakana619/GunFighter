@@ -18,24 +18,18 @@ public:
 	StageGimmick();
 	~StageGimmick();
 
-	void Update(float deltaTIme);
-	void Draw();
-	void End();
-
-	void CheckCollision(GameObjectManager* pGameObjectMgr);
-
 	/// <summary>
 	/// É}ÉbÉvÇÃçÏê¨
 	/// </summary>
-	/// <param name="id"></param>
-	void BuildGimmick(int id);
+	/// <param name="stageID"></param>
+	void BuildGimmick(int stageID, GameObjectManager* pGameObjectManager);
 
-	const std::vector<std::unique_ptr<GimmickBase>>& GetObjects()const { return m_pObjects; }
+	const std::vector<GimmickBase*>& GetObjects()const { return m_pObjects; }
 
 private:
 
-	std::vector<std::function<std::unique_ptr<GimmickBase>()>>m_pGimmickDataList;
+	std::vector<std::function<GimmickBase* (GameObjectManager* pGameObjectManager)>>m_createGimmick;
 
-	std::vector<std::unique_ptr<GimmickBase>>m_pObjects;
+	std::vector<GimmickBase*>m_pObjects;
 
 };

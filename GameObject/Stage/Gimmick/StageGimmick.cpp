@@ -5,7 +5,9 @@
 #include"../GameObject/Stage/Gimmick/PassableFloor_00.h"
 #include"../GameObject/Stage/Gimmick/RotateStageGimmick_01.h"
 
+#include<cassert>
 #include<string>
+#include"../GameObject/GameObjectManager.h"
 #include"../Utility/Loader/DataLoader.h"
 
 namespace {
@@ -15,69 +17,39 @@ namespace {
 }
 
 StageGimmick::StageGimmick() :
-	m_pGimmickDataList(),
 	m_pObjects()
 {
-	m_pGimmickDataList.emplace_back([]() {return std::make_unique<PassableFloor_00>(); });
-	m_pGimmickDataList.emplace_back([]() {return std::make_unique<RotateStageGimmick_01>(); });
+	m_createGimmick.emplace_back([](GameObjectManager* pGameObjectManager) {return pGameObjectManager->CreateObject<PassableFloor_00>(); });
+	m_createGimmick.emplace_back([](GameObjectManager* pGameObjectManager) {return pGameObjectManager->CreateObject<RotateStageGimmick_01>(); });
 }
 
 StageGimmick::~StageGimmick() = default;
 
-void StageGimmick::Update(float deltaTIme)
+void StageGimmick::BuildGimmick(int stageID, GameObjectManager* pGameObjectManager)
 {
-	for (const auto& object : m_pObjects) {
-		if (!object->IsActive())continue;
-		object->Update(deltaTIme);
-
-	}
-
-}
-
-void StageGimmick::Draw()
-{
-	for (const auto& object : m_pObjects) {
-		if (!object->IsActive())continue;
-		object->Draw();
-
-	}
-
-}
-
-void StageGimmick::End()
-{
-
-	for (const auto& object : m_pObjects) {
-
-		object->End();
-
-	}
-
-}
-
-void StageGimmick::CheckCollision(GameObjectManager* pGameObjectMgr)
-{
-
-}
-
-void StageGimmick::BuildGimmick(int id)
-{
-
-	auto masterData = DataLoader::LoadMasterData<GimmickData>(std::string(GIMMICK_DATA_FILE_PATH + std::to_string(id) + ".csv"));
-
+	//csvのデータを取得
+	auto masterData = DataLoader::LoadMasterData<GimmickData>(std::string(GIMMICK_DATA_FILE_PATH + std::to_string(stageID) + ".csv"));
+	//ギミックの数を取得
 	int gimmickCount = masterData.size();
-
+	//要素の確保
 	m_pObjects.reserve(gimmickCount);
 
 	for (int i = 0; i < gimmickCount; i++) {
 
 		GimmickData data = masterData[i];
 
-		auto gimmick = m_pGimmickDataList[data.ID]();
+		//範囲外チェック
+		if (data.ID >= m_createGimmick.size()) {
+			assert(false && "ギミックのIDが不正");
+			continue;
+		}
 
-		gimmick->Init();
+		//ギミックの生成
+		GimmickBase* gimmick = m_createGimmick[data.ID](pGameObjectManager);
+
+		//座標を設定
 		gimmick->SetPosition(Vector3(data.posX, data.posY, 0));
-
+		//管理下に追加
 		m_pObjects.push_back(std::move(gimmick));
 
 	}

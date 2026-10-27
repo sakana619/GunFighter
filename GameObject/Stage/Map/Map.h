@@ -27,16 +27,16 @@ public:
 	/// マップの作成
 	/// </summary>
 	/// <param name="id"></param>
-	void BuildMap(int id);
+	void BuildMap(int id, GameObjectManager* pGameObjectManager);
 
-	const std::vector<std::unique_ptr<MapObject>>& GetObjects()const { return m_pObjects; }
+	const std::vector<MapObject*>& GetObjects()const { return m_pObjects; }
 
 private:
 
 	/// <summary>
 	/// 管理するマップオブジェクト
 	/// </summary>
-	std::vector<std::unique_ptr<MapObject>>m_pObjects;
+	std::vector<MapObject*>m_pObjects;
 
 	/// <summary>
 	/// マップタイルの画像の配列

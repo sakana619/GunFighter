@@ -17,17 +17,14 @@ public:
 	Stage();
 	~Stage();
 
-	void Update(float deltaTIme);
 	void Draw();
-
-	void CheckCollision(GameObjectManager* pGameObjectMgr);
 
 	/// <summary>
 	/// ID指定でステージを作る
 	/// </summary>
 	/// <param name="id"></param>
 	/// <param name="pGameObjectManager"></param>
-	void BuildStage(int id,GameObjectManager* pGameObjectManager);
+	void BuildStage(int id, GameObjectManager* pGameObjectManager);
 
 	/// <summary>
 	/// ステージの終了処理

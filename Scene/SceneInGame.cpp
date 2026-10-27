@@ -48,10 +48,8 @@ SceneBase* SceneInGame::Update(float deltaTime)
 {
 
 	m_pGameObjectMgr->Update(deltaTime);
-	m_pStage->Update(deltaTime);
 
 	m_pGameObjectMgr->CheckCollision();
-	m_pStage->CheckCollision(m_pGameObjectMgr.get());
 
 	//ゲームオーバー判定
 	if (m_pPlayer->IsFinishedDeathAction()) {

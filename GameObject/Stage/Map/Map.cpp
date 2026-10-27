@@ -35,17 +35,10 @@ void Map::Draw()
 		DrawExtendGraph(0, 0, Game::kScreenWidth, Game::kScreenHeight, m_bgGraphHandle, TRUE);
 	}
 
-	for (const auto& object : m_pObjects) {
-		object->Draw();
-	}
-
 }
 
 void Map::End()
 {
-	for (const auto& object : m_pObjects) {
-		object->End();
-	}
 
 	for (auto& graph : m_graphHandles) {
 		DeleteGraph(graph);
@@ -60,7 +53,7 @@ void Map::LoadMapGraph()
 
 }
 
-void Map::BuildMap(int id)
+void Map::BuildMap(int id, GameObjectManager* pGameObjectManager)
 {
 	//ファイルパスの作成
 	std::string filePath = MAP_DATA_FILE_PATH + std::to_string(id) + ".csv";
@@ -74,7 +67,7 @@ void Map::BuildMap(int id)
 	for (int y = 0; y < mapSizeY; y++) {
 		for (int x = 0; x < mapCsv[y].size(); x++) {
 			//オブジェクトの生成
-			auto createObject = std::make_unique<MapObject>(Data::Convert<MapTile>(mapCsv[y][x]), m_graphHandles[static_cast<int>(std::stoi(mapCsv[y][x]))]);
+			auto createObject = pGameObjectManager->CreateObject<MapObject>(Data::Convert<MapTile>(mapCsv[y][x]), m_graphHandles[static_cast<int>(std::stoi(mapCsv[y][x]))]);
 
 			float mapHarfSize = MapData::MAP_OBJECT_SIZE * 0.5f;
 
