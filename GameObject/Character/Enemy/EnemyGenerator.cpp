@@ -1,5 +1,6 @@
 #include "EnemyGenerator.h"
 
+#include<cassert>
 #include"../GameObject/GameObjectManager.h"
 #include"../GameObject/Character/Enemy/Boss1/EnemyBoss1.h"
 #include"../GameObject/Character/Enemy/Boss2/EnemyBoss2.h"
@@ -22,7 +23,10 @@ EnemyBase* EnemyGenerator::GenerateEnemy(int id, GameObjectManager* pGameObjectM
 		return pGameObjectManager->CreateObject<EnemyBoss2>(pGameObjectManager->SearchObject<Player>(), pBulletManager, pGameMainMenu);
 
 	default:
-		break;
+
+		assert(false && "ID‚ÌŽw’è‚ª•s³");
+		return pGameObjectManager->CreateObject<EnemyBoss1>(pGameObjectManager->SearchObject<Player>(), pBulletManager, pGameMainMenu);
+
 	}
 
 }

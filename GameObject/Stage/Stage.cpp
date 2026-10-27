@@ -38,6 +38,8 @@ void Stage::CheckCollision(GameObjectManager* pGameObjectMgr)
 	if (pGameObjectMgr->GetObjcts().empty())return;
 
 	for (const auto& obj : pGameObjectMgr->GetObjcts()) {
+		//アクティブ状態でないか、キャラクターでないなら処理しない
+		if (!obj->IsActive() || !obj->IsCharacter())continue;
 
 		for (const auto& objCollision : obj->GetCollisionData()) {
 
@@ -101,4 +103,5 @@ void Stage::BuildStage(int id, GameObjectManager* pGameObjectManager)
 void Stage::End()
 {
 	m_pMap->End();
+	m_pStageGimmick->End();
 }

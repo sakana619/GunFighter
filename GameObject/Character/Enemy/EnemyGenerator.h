@@ -16,6 +16,14 @@ public:
 	EnemyGenerator();
 	~EnemyGenerator() = default;
 
+	/// <summary>
+	/// IDw’è‚Ì“G‚Ì¶¬
+	/// </summary>
+	/// <param name="id"></param>
+	/// <param name="pGameObjectManager"></param>
+	/// <param name="pBulletManager"></param>
+	/// <param name="pGameMainMenu"></param>
+	/// <returns></returns>
 	EnemyBase* GenerateEnemy(int id, GameObjectManager* pGameObjectManager, BulletManager* pBulletManager, GameMainMenu* pGameMainMenu);
 
 };

@@ -114,9 +114,7 @@ void EnemyBoss2::ResolveCollision(GameObject* other, const Collision::Result res
 
 	m_transform.position += push;
 
-	for (auto& collision : m_collisions) {
-		collision.shape->SetCenterPos(m_transform.position);
-	}
+	myData.shape->SetCenterPos(m_transform.position);
 
 	//各ステート毎の衝突判定を処理
 	m_stateMachine->ResolveCollision(other, result, myData, otherData);

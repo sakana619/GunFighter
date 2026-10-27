@@ -23,8 +23,8 @@ namespace {
 	constexpr float RUSH_SENSOR_RADIUS = 40;
 
 	//攻撃角度のセンサーのオフセット
-	constexpr float RUSH_SENSOR_OFFSET_X = 10;
-	constexpr float RUSH_SENSOR_OFFSET_Y = 25;
+	constexpr float RUSH_SENSOR_OFFSET_X = 15;
+	constexpr float RUSH_SENSOR_OFFSET_Y = 30;
 
 }
 
@@ -69,6 +69,11 @@ void Boss2StateRush::OnDraw()
 {
 
 	if (m_isCharging)return;
+
+	for (const auto& collision : m_owner.GetCollisionData()) {
+		if (collision.type != GameObject::CollisionType::Body)continue;
+		collision.shape->DrawCollisionShape();
+	}
 
 	m_rushAngleSensor->DrawCollisionShape(0xff0000);
 
@@ -117,6 +122,17 @@ void Boss2StateRush::UpdateCharge(float deltaTime)
 	//センサーの有効
 	m_rushAngleSensor->SetActive(true);
 
+	Vector3 ownerPos = m_owner.GetPosition();
+
+	//攻撃角度のセンサーの位置を計算
+	Vector3 rushAngleSensorPos{
+		ownerPos.x + cosf(m_rushAngleRad) * RUSH_SENSOR_OFFSET_X,
+		ownerPos.y + sinf(m_rushAngleRad) * RUSH_SENSOR_OFFSET_Y,
+		0.0f
+	};
+
+	m_rushAngleSensor->SetCenterPos(rushAngleSensorPos);
+
 	//アニメーションの再生
 	m_owner.PlayAnimation(Animation::Boss2Animation::Run);
 
@@ -157,6 +173,8 @@ void Boss2StateRush::StartCharge()
 	//アニメーションの再生
 	m_owner.PlayAnimation(Animation::Boss2Animation::Idle);
 	
+	m_rushAngleSensor->SetActive(false);
+
 	m_isCharging = true;
 	m_chargeTimerSec = 0.0f;
 

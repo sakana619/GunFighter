@@ -21,7 +21,6 @@ SceneInGame::SceneInGame(int stageID) :
 	m_pMainMenu(nullptr),
 	m_pEnemyGenerator(nullptr),
 	m_pEnemy(nullptr)
-
 {
 }
 

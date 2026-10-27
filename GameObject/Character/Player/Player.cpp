@@ -316,7 +316,7 @@ void Player::UpdateInputMove(float deltaTime)
 		m_jumpHoldTimer = 0.0f;
 
 	}
-	else if (IsJumping() && m_jumpHoldTimer < JUMP_HOLD_RECEPTION_SEC) {
+	else if (!m_isOnGround && m_jumpHoldTimer < JUMP_HOLD_RECEPTION_SEC) {
 		//ジャンプボタン入力中か判定
 		if (Input::IsDown(PAD_INPUT_10)) {
 			//入力時間を加算

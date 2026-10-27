@@ -20,7 +20,6 @@ StageGimmick::StageGimmick() :
 {
 	m_pGimmickDataList.emplace_back([]() {return std::make_unique<PassableFloor_00>(); });
 	m_pGimmickDataList.emplace_back([]() {return std::make_unique<RotateStageGimmick_01>(); });
-
 }
 
 StageGimmick::~StageGimmick() = default;

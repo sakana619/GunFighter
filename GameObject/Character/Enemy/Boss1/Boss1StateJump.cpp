@@ -217,7 +217,7 @@ void Boss1StateJump::UpdateSearchAscent(float deltaTime)
 	const Vector3& collisionPos = m_pAscentSearchCollision->GetCenterPos();
 
 	//スピード
-	float moveSpeed = 600 * deltaTime;
+	float moveSpeed = 1200 * deltaTime;
 	//設定する座標を計算
 	float setX = collisionPos.x + cosf(m_ascentAngleRad) * moveSpeed;
 	float setY = collisionPos.y + sinf(m_ascentAngleRad) * moveSpeed;
