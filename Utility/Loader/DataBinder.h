@@ -1,7 +1,7 @@
 #pragma once
 #include"LoadData.h"
 #include"DataConvert.h"
-#include"../GameObject/Character/Enemy/EnemyData.h"
+#include"../GameObject/Stage/Gimmick/GimmickData.h"
 
 /// <summary>
 /// ƒf[ƒ^‚ÌŠ„‚èU‚è
@@ -36,14 +36,14 @@ namespace Data {
 	}
 
 	template<>
-	struct FromData<EnemyData> {
-		static EnemyData Binding(const HeaderData& data) {
+	struct FromData<GimmickData> {
+		static GimmickData Binding(const HeaderData& data) {
 
-			EnemyData param;
+			GimmickData param;
 			
-			param.maxHp = Get<int>(data, "maxHp");
-			param.power = Get<int>(data, "power");
-			param.speed = Get<float>(data, "speed");
+			param.ID = Get<int>(data, "ID");
+			param.posX = Get<float>(data, "posX");
+			param.posY = Get<float>(data, "posY");
 
 			return param;
 

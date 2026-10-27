@@ -1,4 +1,4 @@
-#include "PassableFloor.h"
+#include "PassableFloor_00.h"
 #include"../GameObject/Stage/Gimmick/GimmickBase.h"
 #include"../GameObject/Character/CharacterBase.h"
 
@@ -13,11 +13,11 @@ namespace {
 
 }
 
-PassableFloor::PassableFloor()
+PassableFloor_00::PassableFloor_00()
 {
 }
 
-void PassableFloor::Init()
+void PassableFloor_00::Init()
 {
 	AddCollision(std::make_unique<Collision::AABB>(Vector3::Zero, Vector3(100, 20, 0)), CollisionType::Body);
 
@@ -39,22 +39,22 @@ void PassableFloor::Init()
 
 }
 
-void PassableFloor::Update(float deltaTime)
+void PassableFloor_00::Update(float deltaTime)
 {
 	m_animController->Update(deltaTime);
 	CheckHitToIgnoreCollision();
 }
 
-void PassableFloor::Draw()
+void PassableFloor_00::Draw()
 {
 	m_animController->Draw(3.5f, 0);
 }
 
-void PassableFloor::End()
+void PassableFloor_00::End()
 {
 }
 
-void PassableFloor::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
+void PassableFloor_00::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
 {
 
 	if (other->GetCollisionTag() == GameObject::CollisionTag::Player) {
@@ -64,14 +64,14 @@ void PassableFloor::ResolveCollision(GameObject* other, const Collision::Result 
 
 }
 
-void PassableFloor::OnHitPlayer(Player* pPlayer, const CollisionData& playerCollisionData, const CollisionData& myData)
+void PassableFloor_00::OnHitPlayer(Player* pPlayer, const CollisionData& playerCollisionData, const CollisionData& myData)
 {
 
 	HitToCharacter(pPlayer, playerCollisionData, myData);
 
 }
 
-void PassableFloor::HitToCharacter(CharacterBase* pHitCharacter, const CollisionData& characterCollisionData, const CollisionData& myData)
+void PassableFloor_00::HitToCharacter(CharacterBase* pHitCharacter, const CollisionData& characterCollisionData, const CollisionData& myData)
 {
 
 	if (!pHitCharacter)return;
@@ -99,7 +99,7 @@ void PassableFloor::HitToCharacter(CharacterBase* pHitCharacter, const Collision
 
 }
 
-void PassableFloor::CheckHitToIgnoreCollision()
+void PassableFloor_00::CheckHitToIgnoreCollision()
 {
 
 	if (m_ignoreCollisionList.empty())return;

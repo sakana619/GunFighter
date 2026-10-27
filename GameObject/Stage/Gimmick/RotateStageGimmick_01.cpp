@@ -1,4 +1,4 @@
-#include "RotateStageGimmick.h"
+#include "RotateStageGimmick_01.h"
 #include"../GameObject/Bullet/BulletBase.h"
 
 #include<DxLib.h>
@@ -30,7 +30,7 @@ namespace {
 
 }
 
-RotateStageGimmick::RotateStageGimmick() :
+RotateStageGimmick_01::RotateStageGimmick_01() :
 	m_nextWaypoint(0),
 	m_waypoints(),
 	m_speed(NORMAL_MOVE_SPEED),
@@ -53,7 +53,7 @@ RotateStageGimmick::RotateStageGimmick() :
 
 }
 
-RotateStageGimmick::RotateStageGimmick(std::vector<Vector3> waypoints) :
+RotateStageGimmick_01::RotateStageGimmick_01(std::vector<Vector3> waypoints) :
 	m_nextWaypoint(0),
 	m_waypoints(waypoints),
 	m_speed(NORMAL_MOVE_SPEED),
@@ -63,7 +63,7 @@ RotateStageGimmick::RotateStageGimmick(std::vector<Vector3> waypoints) :
 {
 }
 
-void RotateStageGimmick::Init()
+void RotateStageGimmick_01::Init()
 {
 
 	AddCollision(std::make_unique<Collision::Sphere>(Vector3::Zero, 30), CollisionType::Ignore);
@@ -107,7 +107,7 @@ void RotateStageGimmick::Init()
 
 }
 
-void RotateStageGimmick::Update(float deltaTime)
+void RotateStageGimmick_01::Update(float deltaTime)
 {
 
 	if (m_state == State::SpeedUp) {
@@ -144,7 +144,7 @@ void RotateStageGimmick::Update(float deltaTime)
 
 }
 
-void RotateStageGimmick::Draw()
+void RotateStageGimmick_01::Draw()
 {
 
 	float drawAngle = MyMath::ToTargetAngleRad(m_transform.position, m_waypoints[m_nextWaypoint]);
@@ -153,16 +153,16 @@ void RotateStageGimmick::Draw()
 
 }
 
-void RotateStageGimmick::End()
+void RotateStageGimmick_01::End()
 {
 
 }
 
-void RotateStageGimmick::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
+void RotateStageGimmick_01::ResolveCollision(GameObject* other, const Collision::Result result, const CollisionData& myData, const CollisionData& otherData)
 {
 }
 
-void RotateStageGimmick::OnHitPlayer(Player* pPlayer, const CollisionData& playerCollisionData, const CollisionData& myData)
+void RotateStageGimmick_01::OnHitPlayer(Player* pPlayer, const CollisionData& playerCollisionData, const CollisionData& myData)
 {
 
 	if (myData.type == CollisionType::Ignore) {
@@ -192,11 +192,11 @@ void RotateStageGimmick::OnHitPlayer(Player* pPlayer, const CollisionData& playe
 
 }
 
-void RotateStageGimmick::HitToCharacter(CharacterBase* pHitCharacter, const CollisionData& characterCollisionData, const CollisionData& myData)
+void RotateStageGimmick_01::HitToCharacter(CharacterBase* pHitCharacter, const CollisionData& characterCollisionData, const CollisionData& myData)
 {
 }
 
-void RotateStageGimmick::ChangeStateNormal()
+void RotateStageGimmick_01::ChangeStateNormal()
 {
 	//パラメータの変更
 	m_speed = NORMAL_MOVE_SPEED;
@@ -206,7 +206,7 @@ void RotateStageGimmick::ChangeStateNormal()
 
 }
 
-void RotateStageGimmick::ChangeStateSpeedUp()
+void RotateStageGimmick_01::ChangeStateSpeedUp()
 {
 	//状態の変更
 	m_state = State::SpeedUp;

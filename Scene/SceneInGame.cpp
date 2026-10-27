@@ -12,12 +12,12 @@
 #include"../System/Time.h"
 #include"../UI/Menu/GameMainMenu.h"
 
-#include"../GameObject/Stage/Gimmick/PassableFloor.h"
-#include"../GameObject/Stage/Gimmick/RotateStageGimmick.h"
+#include"../GameObject/Stage/Gimmick/PassableFloor_00.h"
+#include"../GameObject/Stage/Gimmick/RotateStageGimmick_01.h"
 
 //テスト用
-PassableFloor* passableFloor;
-RotateStageGimmick* rotateStateGimmick;
+PassableFloor_00* passableFloor;
+RotateStageGimmick_01* rotateStateGimmick;
 
 SceneInGame::SceneInGame(int stageID) :
 	m_stageID(stageID),
@@ -44,7 +44,7 @@ void SceneInGame::Init()
 
 	m_pPlayer = m_pGameObjectMgr->CreateObject<Player>(m_pBulletMgr.get(), m_pMainMenu.get());
 
-	passableFloor = m_pGameObjectMgr->CreateObject<PassableFloor>();
+	passableFloor = m_pGameObjectMgr->CreateObject<PassableFloor_00>();
 	passableFloor->SetPosition(Vector3(400, 400, 0));
 
 	//rotateStateGimmick = m_pGameObjectMgr->CreateObject<RotateStageGimmick>();

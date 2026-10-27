@@ -5,6 +5,7 @@
 #include<vector>
 
 class BossImageUI;
+class UIImage;
 
 /// <summary>
 /// ステージ選択メニュー
@@ -63,5 +64,10 @@ private:
 	/// ボス達のイメージリスト
 	/// </summary>
 	std::array<std::vector<int>, STAGE_MAX_COUNT>m_bossesImageList;
+
+	/// <summary>
+	/// 矢印の画像
+	/// </summary>
+	std::array<UIImage*, 2> m_arrows;
 
 };

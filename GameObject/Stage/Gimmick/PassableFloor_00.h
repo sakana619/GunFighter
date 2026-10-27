@@ -4,13 +4,13 @@
 /// <summary>
 /// ’Ê‚è”²‚¯‰Â”\‚È°
 /// </summary>
-class PassableFloor :public GimmickBase
+class PassableFloor_00 :public GimmickBase
 {
 
 public:
 
-	PassableFloor();
-	~PassableFloor()override = default;
+	PassableFloor_00();
+	~PassableFloor_00()override = default;
 
 	void Init()override;
 	void Update(float deltaTime)override;

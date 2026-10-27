@@ -7,14 +7,14 @@
 /// <summary>
 /// ステージの決められた地点を回る弾
 /// </summary>
-class RotateStageGimmick :public GimmickBase
+class RotateStageGimmick_01 :public GimmickBase
 {
 
 public:
 
-	RotateStageGimmick();
-	RotateStageGimmick(std::vector<Vector3> waypoints);
-	~RotateStageGimmick()override = default;
+	RotateStageGimmick_01();
+	RotateStageGimmick_01(std::vector<Vector3> waypoints);
+	~RotateStageGimmick_01()override = default;
 
 	void Init()override;
 	void Update(float deltaTime)override;

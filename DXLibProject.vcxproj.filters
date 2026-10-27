@@ -75,7 +75,7 @@
     <ClCompile Include="GameObject\Stage\Gimmick\GimmickBase.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="GameObject\Stage\Gimmick\PassableFloor.cpp">
+    <ClCompile Include="GameObject\Stage\Gimmick\PassableFloor_00.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="GameObject\Bullet\BulletResourceManager.cpp">
@@ -153,7 +153,7 @@
     <ClCompile Include="UI\Menu\ResultMenu.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="GameObject\Stage\Gimmick\RotateStageGimmick.cpp">
+    <ClCompile Include="GameObject\Stage\Gimmick\RotateStageGimmick_01.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="GameObject\Bullet\NormalBullet.cpp">
@@ -187,6 +187,9 @@
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="UI\BossImageUI.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObject\Stage\Gimmick\StageGimmick.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>
@@ -271,7 +274,7 @@
     <ClInclude Include="GameObject\Stage\Gimmick\GimmickBase.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject\Stage\Gimmick\PassableFloor.h">
+    <ClInclude Include="GameObject\Stage\Gimmick\PassableFloor_00.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="GameObject\Bullet\BulletResourceManager.h">
@@ -373,7 +376,7 @@
     <ClInclude Include="UI\Menu\ResultMenu.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject\Stage\Gimmick\RotateStageGimmick.h">
+    <ClInclude Include="GameObject\Stage\Gimmick\RotateStageGimmick_01.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="GameObject\Bullet\NormalBullet.h">
@@ -410,6 +413,12 @@
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="UI\BossImageUI.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject\Stage\Gimmick\StageGimmick.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject\Stage\Gimmick\GimmickData.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
   </ItemGroup>

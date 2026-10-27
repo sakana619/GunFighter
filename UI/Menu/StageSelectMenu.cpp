@@ -4,6 +4,8 @@
 #include<DxLib.h>
 #include<string>
 #include"../UI/BossImageUI.h"
+#include"../UI/UIImage.h"
+#include"../Utility/MyMath.h"
 #include"../Utility/Vector3.h"
 
 namespace {
@@ -19,13 +21,20 @@ namespace {
 	//ボスのイメージ画像の拡大率
 	constexpr float BOSS_IMAGE_SCALE = 2.5f;
 
+	const char* const ARROW_IMAGE_FILE_PATH = ".\\Resource\\UI\\arrowSilver_right.png";
+
+	constexpr float ARROW_OFF_SETS[2]{ -90 * MyMath::ToRadian,90 * MyMath::ToRadian };
+
+	constexpr Vector3 ARROW_POSITIONS[2]{ Vector3(400,350,0),Vector3(400,500,0) };
+
 }
 
 StageSelectMenu::StageSelectMenu() :
 	m_currentSelectID(1),
 	m_stageFont(-1),
 	m_pBossImage(nullptr),
-	m_bossesImageList()
+	m_bossesImageList(),
+	m_arrows()
 {
 }
 
@@ -48,6 +57,16 @@ void StageSelectMenu::Init()
 	m_currentSelectID = 1;
 	m_pBossImage->SetImage(m_bossesImageList[m_currentSelectID - 1]);
 
+	int arrowImage = LoadGraph(ARROW_IMAGE_FILE_PATH);
+
+	for (int i = 0; i < m_arrows.size(); i++) {
+
+		m_arrows[i] = AddUI<UIImage>(arrowImage);
+		m_arrows[i]->SetAngle(ARROW_OFF_SETS[i]);
+		m_arrows[i]->SetPosition(ARROW_POSITIONS[i]);
+
+	}
+
 }
 
 void StageSelectMenu::Draw()
@@ -57,7 +76,7 @@ void StageSelectMenu::Draw()
 
 	UIMenu::Draw();
 
-	DrawStringToHandle(400, 400, std::to_string(m_currentSelectID).c_str(), 0xffffff, m_stageFont);
+	DrawStringToHandle(390, 400, std::to_string(m_currentSelectID).c_str(), 0xffffff, m_stageFont);
 
 }
 

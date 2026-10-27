@@ -11,7 +11,7 @@
 
 namespace {
 
-	const char* const MAP_DATA_FILE_PATH = ".\\Data\\Stage\\Map_";
+	const char* const MAP_DATA_FILE_PATH = ".\\Data\\Stage\\Map\\Map_";
 
 	const char* const BACKGROUND_FILE_PATH = ".\\Resource\\Map\\BackGround\\BackGround_";
 
