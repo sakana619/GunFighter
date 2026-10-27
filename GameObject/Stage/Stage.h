@@ -4,6 +4,7 @@
 
 class GameObjectManager;
 class Map;
+class StageGimmick;
 
 /// <summary>
 /// マップとギミックを管理するクラス
@@ -16,6 +17,7 @@ public:
 	Stage();
 	~Stage();
 
+	void Update(float deltaTIme);
 	void Draw();
 
 	void CheckCollision(GameObjectManager* pGameObjectMgr);
@@ -36,6 +38,6 @@ private:
 
 	std::unique_ptr<Map>m_pMap;
 
-
+	std::unique_ptr<StageGimmick>m_pStageGimmick;
 
 };

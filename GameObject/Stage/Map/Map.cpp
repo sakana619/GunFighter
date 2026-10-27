@@ -53,42 +53,6 @@ void Map::End()
 
 }
 
-void Map::CheckCollision(GameObjectManager* pGameObjectMgr)
-{
-
-	//空ならリターン
-	if (pGameObjectMgr->GetObjcts().empty())return;
-
-	for (const auto& mapObj : m_pObjects) {
-
-		for (const auto& mapCollision : mapObj->GetCollisionData()) {
-
-			if (!mapCollision.shape)continue;
-
-			//オブジェクトとマップの当たり判定を調べる
-			for (const auto& obj : pGameObjectMgr->GetObjcts()) {
-
-				for (const auto& objCollision : obj->GetCollisionData()) {
-
-					if (!objCollision.shape)continue;
-
-					//衝突の判定
-					auto result = objCollision.shape->CheckCollision(*mapCollision.shape);
-					//衝突していなかったら処理しない
-					if (!result.isHit)continue;
-					//衝突結果を渡す
-					obj->ResolveCollision(mapObj.get(), result, objCollision, mapCollision);
-
-				}
-
-			}
-
-		}
-
-	}
-
-}
-
 void Map::LoadMapGraph()
 {
 	//画像の読み込み

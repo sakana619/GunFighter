@@ -12,13 +12,6 @@
 #include"../System/Time.h"
 #include"../UI/Menu/GameMainMenu.h"
 
-#include"../GameObject/Stage/Gimmick/PassableFloor_00.h"
-#include"../GameObject/Stage/Gimmick/RotateStageGimmick_01.h"
-
-//テスト用
-PassableFloor_00* passableFloor;
-RotateStageGimmick_01* rotateStateGimmick;
-
 SceneInGame::SceneInGame(int stageID) :
 	m_stageID(stageID),
 	m_pGameObjectMgr(nullptr),
@@ -44,11 +37,6 @@ void SceneInGame::Init()
 
 	m_pPlayer = m_pGameObjectMgr->CreateObject<Player>(m_pBulletMgr.get(), m_pMainMenu.get());
 
-	passableFloor = m_pGameObjectMgr->CreateObject<PassableFloor_00>();
-	passableFloor->SetPosition(Vector3(400, 400, 0));
-
-	//rotateStateGimmick = m_pGameObjectMgr->CreateObject<RotateStageGimmick>();
-
 	m_pBulletMgr->Init(m_pGameObjectMgr.get());
 
 	BuildStage(m_stageID);
@@ -61,6 +49,7 @@ SceneBase* SceneInGame::Update(float deltaTime)
 {
 
 	m_pGameObjectMgr->Update(deltaTime);
+	m_pStage->Update(deltaTime);
 
 	m_pGameObjectMgr->CheckCollision();
 	m_pStage->CheckCollision(m_pGameObjectMgr.get());

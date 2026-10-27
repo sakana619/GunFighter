@@ -18,8 +18,6 @@ public:
 	void Draw();
 	void End();
 
-	void CheckCollision(GameObjectManager* pGameObjectMgr);
-
 	/// <summary>
 	/// ‰æ‘œ‚Ì“Ç‚İ‚İ‚ğs‚¤
 	/// </summary>
@@ -30,6 +28,8 @@ public:
 	/// </summary>
 	/// <param name="id"></param>
 	void BuildMap(int id);
+
+	const std::vector<std::unique_ptr<MapObject>>& GetObjects()const { return m_pObjects; }
 
 private:
 

@@ -2,6 +2,7 @@
 
 #include<vector>
 #include<memory>
+#include<functional>
 
 class GimmickBase;
 class GameObjectManager;
@@ -12,9 +13,12 @@ class GameObjectManager;
 class StageGimmick
 {
 
-	StageGimmick();
-	~StageGimmick() = default;
+public:
 
+	StageGimmick();
+	~StageGimmick();
+
+	void Update(float deltaTIme);
 	void Draw();
 	void End();
 
@@ -26,9 +30,11 @@ class StageGimmick
 	/// <param name="id"></param>
 	void BuildGimmick(int id);
 
+	const std::vector<std::unique_ptr<GimmickBase>>& GetObjects()const { return m_pObjects; }
+
 private:
 
-	std::vector<std::unique_ptr<GimmickBase>>m_pGimmickDataList;
+	std::vector<std::function<std::unique_ptr<GimmickBase>()>>m_pGimmickDataList;
 
 	std::vector<std::unique_ptr<GimmickBase>>m_pObjects;
 

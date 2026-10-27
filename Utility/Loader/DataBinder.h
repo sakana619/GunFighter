@@ -42,8 +42,8 @@ namespace Data {
 			GimmickData param;
 			
 			param.ID = Get<int>(data, "ID");
-			param.posX = Get<float>(data, "posX");
-			param.posY = Get<float>(data, "posY");
+			param.posX = Get<float>(data, "PosX");
+			param.posY = Get<float>(data, "PosY");
 
 			return param;
 
