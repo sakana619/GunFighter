@@ -7,6 +7,7 @@
 #include"../GameObject/Bullet/BulletManager.h"
 #include"../GameObject/Character/Enemy/Boss2/Boss2State.h"
 #include"../GameObject/Character/Enemy/Boss2/Boss2StateMachine.h"
+#include"../GameObject/Stage/Gimmick/BarrierGeneratorGimmick_02.h"
 #include"../UI/Menu/GameMainMenu.h"
 
 namespace {
@@ -272,8 +273,27 @@ void EnemyBoss2::UpdateBarrier(float deltaTime)
 
 	if (!m_pBarrier)return;
 
-	m_pBarrier->Update(deltaTime);
+	if (!m_pBarrier->IsActive())return;
 
+	//バリアのアクティブ判定
+	bool isActiveBarrier = false;
+
+	for (const auto& barrierGenerator : m_pBarrierGeneratorList) {
+
+		if (!barrierGenerator->IsActive())continue;
+
+		//有効でなければ処理しない
+		if (!barrierGenerator->IsValid())continue;
+		//一つでも有効なギミックがあればバリアを有効にする
+		isActiveBarrier = true;
+
+	}
+
+	//アクティブ状態の設定
+	m_pBarrier->SetActive(isActiveBarrier);
+
+	m_pBarrier->Update(deltaTime);
+	//座標の更新
 	m_pBarrier->SetPosition(m_transform.position);
 
 }
