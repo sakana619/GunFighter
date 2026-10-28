@@ -81,6 +81,8 @@ void EnemyBoss2::Draw()
 
 	m_stateMachine->Draw();
 
+	DrawBarrier();
+
 }
 
 void EnemyBoss2::End()
@@ -101,7 +103,7 @@ void EnemyBoss2::ResolveCollision(GameObject* other, const Collision::Result res
 {
 
 	//相手がプレイヤーで、死亡状態でないなら
-	if (other->GetCollisionTag() == CollisionTag::Player && !m_isDead) {
+	if (other->GetCollisionTag() == CollisionTag::Player && !m_isDead && myData.type == CollisionType::Body) {
 		//プレイヤーにダメージを与える
 		other->Damage(ON_HIT_DAMAGE, -result.normal);
 	}
@@ -110,11 +112,13 @@ void EnemyBoss2::ResolveCollision(GameObject* other, const Collision::Result res
 
 	if (result.penetration <= 0)return;
 
-	Vector3 push = result.normal * result.penetration;
+	if (myData.type == CollisionType::Body) {
+		Vector3 push = result.normal * result.penetration;
 
-	m_transform.position += push;
+		m_transform.position += push;
 
-	myData.shape->SetCenterPos(m_transform.position);
+		myData.shape->SetCenterPos(m_transform.position);
+	}
 
 	//各ステート毎の衝突判定を処理
 	m_stateMachine->ResolveCollision(other, result, myData, otherData);
@@ -150,6 +154,23 @@ bool EnemyBoss2::IsFinishedDeathEffect()
 {
 	//死亡状態で、アニメーションの再生が終わっていたらtrue
 	return m_stateMachine->GetState() == Boss2State::Death && !m_animController->GetIsPlaying();
+}
+
+void EnemyBoss2::GenerateBarrier(std::vector<BarrierGeneratorGimmick_02*> pBarrierGeneratorList)
+{
+
+	if (pBarrierGeneratorList.empty())return;
+
+	//バリア生成ギミックの設定
+	m_pBarrierGeneratorList = pBarrierGeneratorList;
+
+	//バリアコリジョンの作成
+	auto barrierCollision = std::make_unique<Collision::Sphere>(Vector3::Zero, 75);
+	m_pBarrier = barrierCollision.get();
+
+	//コリジョンの追加
+	AddCollision(std::move(barrierCollision), CollisionType::Sensor);
+
 }
 
 void EnemyBoss2::PlayAnimation(Animation::Boss2Animation playAnim)
@@ -242,5 +263,14 @@ void EnemyBoss2::InitAnimation()
 
 	m_animController->PlayAnimation(idleID);
 
+
+}
+
+void EnemyBoss2::DrawBarrier()
+{
+
+	if (!m_pBarrier)return;
+
+	m_pBarrier->DrawCollisionShape();
 
 }

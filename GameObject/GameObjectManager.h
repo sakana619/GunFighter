@@ -37,6 +37,14 @@ public:
 	T* SearchObject();
 
 	/// <summary>
+	/// 全ての指定されたオブジェクトを探す (処理が重いので初期化時に使用)
+	/// </summary>
+	/// <typeparam name="T"></typeparam>
+	/// <returns></returns>
+	template<class T>
+	std::vector<T*> SearchAllObjects();
+
+	/// <summary>
 	/// 管理しているオブジェクトの取得
 	/// </summary>
 	/// <returns></returns>
@@ -86,5 +94,26 @@ inline T* GameObjectManager::SearchObject()
 
 	//見つからなかったのでnullptrを返す
 	return nullptr;
+
+}
+
+template<class T>
+inline std::vector<T*> GameObjectManager::SearchAllObjects()
+{
+
+	//GameObjectを継承しているか確認
+	static_assert(std::is_base_of<GameObject, T>::value, "");
+
+	std::vector<T*>res;
+
+	for (const auto& object : m_pObjects) {
+		//探しているクラスにキャスト
+		T* check = dynamic_cast<T*>(object.get());
+		//キャストが成功したオブジェクトを追加
+		if (check)res.push_back(check);
+
+	}
+
+	return res;
 
 }

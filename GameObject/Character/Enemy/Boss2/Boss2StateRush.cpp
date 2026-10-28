@@ -67,22 +67,12 @@ void Boss2StateRush::Update(float deltaTime)
 
 void Boss2StateRush::OnDraw()
 {
-
-	if (m_isCharging)return;
-
-	for (const auto& collision : m_owner.GetCollisionData()) {
-		if (collision.type != GameObject::CollisionType::Body)continue;
-		collision.shape->DrawCollisionShape();
-	}
-
-	m_rushAngleSensor->DrawCollisionShape(0xff0000);
-
 }
 
 void Boss2StateRush::ResolveCollision(GameObject* other, const Collision::Result result, const GameObject::CollisionData& myData, const GameObject::CollisionData& otherData)
 {
 
-	if (myData.type != GameObject::CollisionType::Sensor)return;
+	if (m_rushAngleSensor != myData.shape.get())return;
 
 	if (m_isCharging)return;
 

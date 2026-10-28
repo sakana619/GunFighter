@@ -4,6 +4,7 @@
 #include"../GameObject/Stage/Gimmick/GimmickData.h"
 #include"../GameObject/Stage/Gimmick/PassableFloor_00.h"
 #include"../GameObject/Stage/Gimmick/RotateStageGimmick_01.h"
+#include"../GameObject/Stage/Gimmick/BarrierGeneratorGimmick_02.h"
 
 #include<cassert>
 #include<string>
@@ -21,6 +22,7 @@ StageGimmick::StageGimmick() :
 {
 	m_createGimmick.emplace_back([](GameObjectManager* pGameObjectManager) {return pGameObjectManager->CreateObject<PassableFloor_00>(); });
 	m_createGimmick.emplace_back([](GameObjectManager* pGameObjectManager) {return pGameObjectManager->CreateObject<RotateStageGimmick_01>(); });
+	m_createGimmick.emplace_back([](GameObjectManager* pGameObjectManager) {return pGameObjectManager->CreateObject<BarrierGeneratorGimmick_02>(); });
 }
 
 StageGimmick::~StageGimmick() = default;

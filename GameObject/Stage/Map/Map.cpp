@@ -41,8 +41,11 @@ void Map::End()
 {
 
 	for (auto& graph : m_graphHandles) {
+		if (graph == -1)continue;
 		DeleteGraph(graph);
 	}
+
+	if (m_bgGraphHandle == -1)DeleteGraph(m_bgGraphHandle);
 
 }
 

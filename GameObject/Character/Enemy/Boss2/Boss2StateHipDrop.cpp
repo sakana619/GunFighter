@@ -83,7 +83,7 @@ void Boss2StateHipDrop::OnDraw()
 void Boss2StateHipDrop::ResolveCollision(GameObject* other, const Collision::Result result, const GameObject::CollisionData& myData, const GameObject::CollisionData& otherData)
 {
 
-	if (m_step != Step::Fall)return;
+	if (m_step != Step::Fall || myData.type != GameObject::CollisionType::Body)return;
 
 	//マップに着地していなければ処理しない
 	if (other->GetCollisionTag() != GameObject::CollisionTag::Map && result.normal.y < 0)return;
