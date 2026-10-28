@@ -69,10 +69,8 @@ void BulletBase::ResolveCollision(GameObject* other, const Collision::Result res
 	if (isDifferent && !m_isHit) {
 		//相手にダメージを与える
 		other->Damage(m_data.damage, -result.normal);
-		//アニメーションの再生
-		m_animController->PlayAnimation(HIT_ANIMATION_ID);
-		//ヒット状態に設定
-		m_isHit = true;
+		//衝突時の処理を実行
+		ExecuteOnHit();
 	}
 
 }
@@ -95,6 +93,15 @@ void BulletBase::Shoot(const BulletData& bulletData, const Vector3& spawnPos, fl
 	m_elapsedTimeSec = 0.0f;
 	//ヒット状態をリセット
 	m_isHit = false;
+
+}
+
+void BulletBase::ExecuteOnHit()
+{
+	//アニメーションの再生
+	m_animController->PlayAnimation(HIT_ANIMATION_ID);
+	//ヒット状態に設定
+	m_isHit = true;
 
 }
 

@@ -38,6 +38,19 @@ public:
 	/// <param name="moveAngleRad"></param>
 	virtual void Shoot(const BulletData& bulletData, const Vector3& spawnPos, float moveAngleRad);
 
+	/// <summary>
+	/// Õ“Ë‚Ìˆ—
+	/// </summary>
+	void ExecuteOnHit();
+
+	/// <summary>
+	/// BulletData‚Ìæ“¾
+	/// </summary>
+	/// <returns></returns>
+	const BulletData& GetData()const { return m_data; }
+
+	bool IsHit()const { return m_isHit; }
+
 private:
 
 	void SetCollisionSize();
@@ -45,7 +58,7 @@ private:
 protected:
 
 	/// <summary>
-	/// 
+	/// Õ“Ë‚µ‚½‚©”»’è
 	/// </summary>
 	bool m_isHit;
 
