@@ -139,6 +139,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="GameObject\Barrier\Barrier.cpp" />
     <ClCompile Include="GameObject\Stage\Gimmick\BarrierGeneratorGimmick_02.cpp" />
     <ClCompile Include="GameObject\Stage\Gimmick\StageGimmick.cpp" />
     <ClCompile Include="UI\BossImageUI.cpp" />
@@ -204,6 +205,7 @@
     <Image Include="Image\Cloud.png" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="GameObject\Barrier\Barrier.h" />
     <ClInclude Include="GameObject\Stage\Gimmick\BarrierGeneratorGimmick_02.h" />
     <ClInclude Include="GameObject\Stage\Gimmick\GimmickData.h" />
     <ClInclude Include="GameObject\Stage\Gimmick\StageGimmick.h" />

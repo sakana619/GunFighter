@@ -4,6 +4,8 @@
 class Boss2StateMachine;
 struct BulletData;
 class BarrierGeneratorGimmick_02;
+class GameObjectManager;
+class Barrier;
 
 class EnemyBoss2 :public EnemyBase
 {
@@ -35,7 +37,7 @@ public:
 
 	bool IsFinishedDeathEffect()override;
 
-	void GenerateBarrier(std::vector<BarrierGeneratorGimmick_02*> pBarrierGeneratorList);
+	void GenerateBarrier(GameObjectManager* pGameObjectManager, std::vector<BarrierGeneratorGimmick_02*> pBarrierGeneratorList);
 
 	/// <summary>
 	/// プレイヤーの取得
@@ -51,6 +53,8 @@ private:
 
 	void InitAnimation();
 
+	void UpdateBarrier(float deltaTime);
+
 	void DrawBarrier();
 
 private:
@@ -63,8 +67,8 @@ private:
 	std::vector<BarrierGeneratorGimmick_02*>m_pBarrierGeneratorList;
 
 	/// <summary>
-	/// バリアのコリジョン
+	/// バリア
 	/// </summary>
-	Collision::Shape* m_pBarrier;
+	Barrier* m_pBarrier;
 
 };

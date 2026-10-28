@@ -24,7 +24,7 @@ EnemyBase* EnemyGenerator::GenerateEnemy(int id, GameObjectManager* pGameObjectM
 	{
 		EnemyBoss2* enemy = pGameObjectManager->CreateObject<EnemyBoss2>(pGameObjectManager->SearchObject<Player>(), pBulletManager, pGameMainMenu);
 
-		enemy->GenerateBarrier(pGameObjectManager->SearchAllObjects<BarrierGeneratorGimmick_02>());
+		enemy->GenerateBarrier(pGameObjectManager, pGameObjectManager->SearchAllObjects<BarrierGeneratorGimmick_02>());
 
 		return enemy;
 	}

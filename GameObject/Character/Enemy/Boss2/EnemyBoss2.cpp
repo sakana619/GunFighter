@@ -1,7 +1,9 @@
 #include "EnemyBoss2.h"
 
 #include<DxLib.h>
+#include"../GameObject/GameObjectManager.h"
 #include"../GameObject/Animation/Animation.h"
+#include"../GameObject/Barrier/Barrier.h"
 #include"../GameObject/Bullet/BulletManager.h"
 #include"../GameObject/Character/Enemy/Boss2/Boss2State.h"
 #include"../GameObject/Character/Enemy/Boss2/Boss2StateMachine.h"
@@ -72,6 +74,9 @@ void EnemyBoss2::Update(float deltaTime)
 {
 	m_animController->Update(deltaTime);
 	m_stateMachine->Update(deltaTime);
+
+	UpdateBarrier(deltaTime);
+
 }
 
 void EnemyBoss2::Draw()
@@ -156,7 +161,7 @@ bool EnemyBoss2::IsFinishedDeathEffect()
 	return m_stateMachine->GetState() == Boss2State::Death && !m_animController->GetIsPlaying();
 }
 
-void EnemyBoss2::GenerateBarrier(std::vector<BarrierGeneratorGimmick_02*> pBarrierGeneratorList)
+void EnemyBoss2::GenerateBarrier(GameObjectManager* pGameObjectManager, std::vector<BarrierGeneratorGimmick_02*> pBarrierGeneratorList)
 {
 
 	if (pBarrierGeneratorList.empty())return;
@@ -164,12 +169,8 @@ void EnemyBoss2::GenerateBarrier(std::vector<BarrierGeneratorGimmick_02*> pBarri
 	//バリア生成ギミックの設定
 	m_pBarrierGeneratorList = pBarrierGeneratorList;
 
-	//バリアコリジョンの作成
-	auto barrierCollision = std::make_unique<Collision::Sphere>(Vector3::Zero, 75);
-	m_pBarrier = barrierCollision.get();
-
-	//コリジョンの追加
-	AddCollision(std::move(barrierCollision), CollisionType::Sensor);
+	//バリアの作成
+	m_pBarrier = pGameObjectManager->CreateObject<Barrier>(Character::Type::Enemy, 75);
 
 }
 
@@ -266,11 +267,20 @@ void EnemyBoss2::InitAnimation()
 
 }
 
-void EnemyBoss2::DrawBarrier()
+void EnemyBoss2::UpdateBarrier(float deltaTime)
 {
 
 	if (!m_pBarrier)return;
 
-	m_pBarrier->DrawCollisionShape();
+	m_pBarrier->Update(deltaTime);
+
+	m_pBarrier->SetPosition(m_transform.position);
+
+}
+
+void EnemyBoss2::DrawBarrier()
+{
+
+	if (!m_pBarrier)return;
 
 }

@@ -23,6 +23,12 @@ public:
 		const CollisionData& myData,
 		const CollisionData& otherData)override;
 
+	/// <summary>
+	/// —LŒø‚©Žæ“¾
+	/// </summary>
+	/// <returns></returns>
+	bool IsValid()const { return m_hp > 0; }
+
 private:
 
 	void OnHitPlayer(Player* pPlayer, const CollisionData& playerCollisionData, const CollisionData& myData)override {};
