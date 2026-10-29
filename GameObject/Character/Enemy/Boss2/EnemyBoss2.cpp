@@ -19,7 +19,7 @@ namespace {
 	const char* const FALL_ANIMATION_FILE_PATH = ".\\Resource\\Enemy\\Boss2\\Fall.png";
 
 	//最大体力
-	constexpr int MAX_HP = 100;
+	constexpr int MAX_HP = 150;
 
 	//当たった時に与えるダメージ
 	constexpr int ON_HIT_DAMAGE = 10;
@@ -35,10 +35,14 @@ namespace {
 	//初期座標
 	constexpr Vector3 INIT_POS{ 700.0f,300.0f,0.0f };
 
+	constexpr float BARRIER_RADIUS = 75;
+
 }
 
 EnemyBoss2::EnemyBoss2(Player* pPlayer, BulletManager* pBulletMgr, GameMainMenu* pGameMainMenu) :
-    EnemyBase(pPlayer, pBulletMgr, pGameMainMenu)
+    EnemyBase(pPlayer, pBulletMgr, pGameMainMenu),
+	m_pBarrierGeneratorList(),
+	m_pBarrier(nullptr)
 {
 }
 
@@ -73,6 +77,7 @@ void EnemyBoss2::Init()
 
 void EnemyBoss2::Update(float deltaTime)
 {
+	return;
 	m_animController->Update(deltaTime);
 	m_stateMachine->Update(deltaTime);
 
@@ -171,7 +176,7 @@ void EnemyBoss2::GenerateBarrier(GameObjectManager* pGameObjectManager, std::vec
 	m_pBarrierGeneratorList = pBarrierGeneratorList;
 
 	//バリアの作成
-	m_pBarrier = pGameObjectManager->CreateObject<Barrier>(Character::Type::Enemy, 75);
+	m_pBarrier = pGameObjectManager->CreateObject<Barrier>(Character::Type::Enemy, BARRIER_RADIUS);
 
 }
 
@@ -272,8 +277,6 @@ void EnemyBoss2::UpdateBarrier(float deltaTime)
 {
 
 	if (!m_pBarrier)return;
-
-	if (!m_pBarrier->IsActive())return;
 
 	//バリアのアクティブ判定
 	bool isActiveBarrier = false;

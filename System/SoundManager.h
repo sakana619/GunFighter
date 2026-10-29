@@ -22,6 +22,7 @@ namespace Sound {
 		Landing,	//着地
 		EnemyDeath,	//敵の死亡
 		StageClear,	//ステージのクリア
+		Explosion,	//爆発
 
 		Max,
 

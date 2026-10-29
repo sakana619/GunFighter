@@ -5,13 +5,13 @@
 #include"../GameObject/Bullet/BulletBase.h"
 
 namespace {
-
+	//画像のファイルパス
 	const char* const IMAGE_FAILE_PATH = ".\\Resource\\Gimmick\\Effect_ElectricShield_1_265x265.png";
-
+	//画像切り分けサイズ
 	constexpr int GRAPH_DIVIDE_SIZE = 265;
-
+	//画像変更時間
 	constexpr float GRAPH_CHANGE_TIME = 0.2f;
-
+	//拡大率のオフセット
 	constexpr float GRAPH_SCALE_OFFSET = 0.01f;
 
 }

@@ -1,6 +1,8 @@
 #pragma once
 #include"../GameObject/Stage/Gimmick/GimmickBase.h"
 
+class UIGauge;
+
 /// <summary>
 /// ボスのバリアを生成するギミック
 /// </summary>
@@ -35,10 +37,17 @@ private:
 
 	void HitToCharacter(CharacterBase* pHitCharacter, const CollisionData& characterCollisionData, const CollisionData& myData)override {};
 
+	void UpdateActivate(float deltaTime);
+
+	void DrawActivateTimeGauge();
+
 	void Damage(int damage);
 
 private:
 
+	/// <summary>
+	/// 有効、無効をもつ
+	/// </summary>
 	enum class State {
 		Effective,	//ギミックの有効時
 		Broken,		//ギミックの無効時
@@ -47,6 +56,19 @@ private:
 
 	State m_state;
 
+	/// <summary>
+	/// 耐久値
+	/// </summary>
 	int m_hp;
+
+	/// <summary>
+	/// 再起動までの時間
+	/// </summary>
+	float m_activateTimer;
+
+	/// <summary>
+	/// 再起動までの時間のUI
+	/// </summary>
+	std::unique_ptr<UIGauge>m_pActivateTimeGauge;
 
 };

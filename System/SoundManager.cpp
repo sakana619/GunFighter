@@ -19,6 +19,7 @@ namespace {
     const char* const LANDING_SE_FILE_PATH = ".\\Resource\\SE\\LandingSE.mp3";
     const char* const ENEMY_DEATH_SE_FILE_PATH = ".\\Resource\\SE\\EnemyDeath.mp3";
     const char* const STAGE_CLEAR_SE_FILE_PATH = ".\\Resource\\SE\\StageClear.mp3";
+    const char* const EXPLOSION_SE_FILE_PATH = ".\\Resource\\SE\\ExplosionSE.mp3";
 
     //音量のデフォルト
     constexpr int DEFAULT_VOLUME = 160;
@@ -193,6 +194,7 @@ void SoundManager::LoadSe()
     m_seHandles[static_cast<int>(Sound::SE::Landing)] = LoadSoundMem(LANDING_SE_FILE_PATH);
     m_seHandles[static_cast<int>(Sound::SE::EnemyDeath)] = LoadSoundMem(ENEMY_DEATH_SE_FILE_PATH);
     m_seHandles[static_cast<int>(Sound::SE::StageClear)] = LoadSoundMem(STAGE_CLEAR_SE_FILE_PATH);
+    m_seHandles[static_cast<int>(Sound::SE::Explosion)] = LoadSoundMem(EXPLOSION_SE_FILE_PATH);
 
     //SEの初期化
     for (auto& se : m_seHandles) {
