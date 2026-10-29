@@ -229,7 +229,7 @@ Result CheckToSphereBySphere(const Collision::Shape& sphere, const Collision::Sh
 	//半径の合計
 	float sumRadius = sphere.GetHalfSize().x + other.GetHalfSize().x;
 	//距離の差が半径の合計より大きいなら当たっていない
-	if (dif.GetSqLength() > sumRadius * sumRadius)return result;
+	if (dif.GetSqLength() > (sumRadius * sumRadius))return result;
 
 	result.isHit = true;
 

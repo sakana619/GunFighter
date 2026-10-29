@@ -27,7 +27,7 @@ public:
 	/// 有効か取得
 	/// </summary>
 	/// <returns></returns>
-	bool IsValid()const { return m_hp > 0; }
+	bool IsEffective()const { return m_state == State::Effective; }
 
 private:
 
@@ -35,7 +35,17 @@ private:
 
 	void HitToCharacter(CharacterBase* pHitCharacter, const CollisionData& characterCollisionData, const CollisionData& myData)override {};
 
+	void Damage(int damage);
+
 private:
+
+	enum class State {
+		Effective,	//ギミックの有効時
+		Broken,		//ギミックの無効時
+		Max
+	};
+
+	State m_state;
 
 	int m_hp;
 

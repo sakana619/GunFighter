@@ -283,7 +283,7 @@ void EnemyBoss2::UpdateBarrier(float deltaTime)
 		if (!barrierGenerator->IsActive())continue;
 
 		//有効でなければ処理しない
-		if (!barrierGenerator->IsValid())continue;
+		if (!barrierGenerator->IsEffective())continue;
 		//一つでも有効なギミックがあればバリアを有効にする
 		isActiveBarrier = true;
 
