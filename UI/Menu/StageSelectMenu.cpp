@@ -3,6 +3,7 @@
 
 #include<DxLib.h>
 #include<string>
+#include"../System/SoundManager.h"
 #include"../UI/BossImageUI.h"
 #include"../UI/UIImage.h"
 #include"../Utility/MyMath.h"
@@ -83,12 +84,14 @@ void StageSelectMenu::Draw()
 void StageSelectMenu::OnInputUp()
 {
 	m_currentSelectID++;
+	SoundManager::GetInstance().PlaySe(Sound::SE::CursorMove);
 	ClampSelectID();
 }
 
 void StageSelectMenu::OnInputDown()
 {
 	m_currentSelectID--;
+	SoundManager::GetInstance().PlaySe(Sound::SE::CursorMove);
 	ClampSelectID();
 }
 

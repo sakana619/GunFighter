@@ -3,6 +3,7 @@
 
 #include<DxLib.h>
 #include"../GameObject/Bullet/BulletBase.h"
+#include"../System/SoundManager.h"
 
 namespace {
 	//画像のファイルパス
@@ -54,8 +55,6 @@ void Barrier::Update(float deltaTime)
 void Barrier::Draw()
 {
 
-	m_collisions[0].shape->DrawCollisionShape();
-
 	DrawRotaGraph(m_transform.position.x, m_transform.position.y, m_radius * GRAPH_SCALE_OFFSET, 0.0f, m_graphHandleList[m_graphFrame], TRUE);
 
 }
@@ -82,5 +81,25 @@ void Barrier::ResolveCollision(GameObject* other, const Collision::Result result
 
 	//弾の衝突時処理を実行
 	bullet->ExecuteOnHit();
+
+}
+
+void Barrier::Activate()
+{
+	//既にアクティブなら処理しない
+	if (m_isActive)return;
+
+	m_isActive = true;
+	//SEの再生
+	SoundManager::GetInstance().PlaySe(Sound::SE::ActivateBarrier);
+
+}
+
+void Barrier::Deactivate()
+{
+	//既にアクティブでないなら処理しない
+	if (!m_isActive)return;
+
+	m_isActive = false;
 
 }

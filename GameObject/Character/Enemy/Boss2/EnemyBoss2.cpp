@@ -77,7 +77,6 @@ void EnemyBoss2::Init()
 
 void EnemyBoss2::Update(float deltaTime)
 {
-	return;
 	m_animController->Update(deltaTime);
 	m_stateMachine->Update(deltaTime);
 
@@ -278,22 +277,23 @@ void EnemyBoss2::UpdateBarrier(float deltaTime)
 
 	if (!m_pBarrier)return;
 
-	//バリアのアクティブ判定
-	bool isActiveBarrier = false;
+	int effectiveGeneratorCount = 0;
 
-	for (const auto& barrierGenerator : m_pBarrierGeneratorList) {
+	for (int i = 0; i < m_pBarrierGeneratorList.size(); i++) {
 
+		auto barrierGenerator = m_pBarrierGeneratorList[i];
 		if (!barrierGenerator->IsActive())continue;
 
 		//有効でなければ処理しない
 		if (!barrierGenerator->IsEffective())continue;
-		//一つでも有効なギミックがあればバリアを有効にする
-		isActiveBarrier = true;
+		effectiveGeneratorCount++;
 
 	}
 
-	//アクティブ状態の設定
-	m_pBarrier->SetActive(isActiveBarrier);
+	//一つでも有効なギミックがあればバリアの起動、そうでなければ無効
+	effectiveGeneratorCount > 0 ? m_pBarrier->Activate() : m_pBarrier->Deactivate();
+
+	if (!m_pBarrier->IsActive())return;
 
 	m_pBarrier->Update(deltaTime);
 	//座標の更新

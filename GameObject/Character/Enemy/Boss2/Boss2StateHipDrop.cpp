@@ -14,7 +14,7 @@ namespace {
 	//ジャンプ時の速度
 	constexpr float JUMP_SPEED = 500.0f;
 	//落下時の速度
-	constexpr float FALL_SPEED = 1000.0f;
+	constexpr float FALL_SPEED = 700.0f;
 
 	//落下開始の高さ
 	constexpr float FALL_START_HEIGHT = 100.0f;

@@ -26,6 +26,10 @@ public:
 		const CollisionData& myData,
 		const CollisionData& otherData)override;
 
+	void Activate();
+
+	void Deactivate();
+
 private:
 
 	/// <summary>

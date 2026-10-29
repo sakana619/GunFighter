@@ -53,6 +53,8 @@ SceneBase* ResultScene::Update(float deltaTime)
 
 	//PAD_INPUT_10 = スペースキー
 	if (Input::IsPressed(PAD_INPUT_10)) {
+		//決定音の再生
+		SoundManager::GetInstance().PlaySe(Sound::SE::Decide);
 
 		switch (m_pMenu->GetCurrentSelect())
 		{

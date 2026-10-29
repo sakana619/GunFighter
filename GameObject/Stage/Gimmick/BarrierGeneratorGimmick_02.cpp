@@ -16,13 +16,15 @@ namespace {
 
 	constexpr int GRAPH_DIVIDE_SIZE = 32;
 
+	constexpr float DRAW_SCALE = 1.2f;
+
 	const char* const ACTIVETE_GAUGE_GRAPH_FILE_PATH = ".\\Resource\\Gimmick\\BarrierGenerator_Gauge.png";
 	const char* const ACTIVETE_GAUGE_BG_GRAPH_FILE_PATH = ".\\Resource\\Gimmick\\BarrierGenerator_Gauge_BG.png";
 
 	//ゲージのオフセット
 	constexpr Vector3 ACTIVATE_GAUGE_OFFSET_POS{ 0.0f,-25.0f,0.0f };
 	//ゲージのサイズX
-	constexpr float ACTIVETE_GAUGE_SIZE_X=30;
+	constexpr float ACTIVETE_GAUGE_SIZE_X = 30;
 	//ゲージのサイズY
 	constexpr float ACTIVETE_GAUGE_SIZE_Y = 20;
 	//ダメージ時の点滅時間
@@ -33,7 +35,7 @@ namespace {
 	//再起動までの時間
 	constexpr float ACTIVATE_TIME = 15.0f;
 	//ヒット時の再起動までの時間減少割合
-	constexpr float ON_HIT_TIME_DECREASE_RATE = 0.2f;
+	constexpr float ON_HIT_TIME_DECREASE_RATE = 0.35f;
 
 }
 
@@ -112,7 +114,7 @@ void BarrierGeneratorGimmick_02::Update(float deltaTime)
 
 void BarrierGeneratorGimmick_02::Draw()
 {
-	m_animController->Draw(1.2f, 0.0f);
+	m_animController->Draw(DRAW_SCALE, 0.0f);
 	DrawActivateTimeGauge();
 }
 

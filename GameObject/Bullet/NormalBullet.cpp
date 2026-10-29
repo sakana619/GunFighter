@@ -44,7 +44,7 @@ void NormalBullet::Update(float deltaTime)
 
 void NormalBullet::Draw()
 {
-	m_collisions[0].shape->DrawCollisionShape();
+
 	//ヒットの場合真っ直ぐ表示する、そうでないなら角度を合わせる
 	float angle = IsPlayingHitAnim() ? 0.0f : m_moveAngleRad;
 

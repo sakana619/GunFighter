@@ -78,6 +78,9 @@ SceneBase* SceneTitle::UpdateSelectMode(float deltaTime)
 	//PAD_INPUT_10 = スペースキー
 	if (!Input::IsPressed(PAD_INPUT_10)) return nullptr;
 
+	//決定音の再生
+	SoundManager::GetInstance().PlaySe(Sound::SE::Decide);
+
 	switch (m_pMenu->GetCurrentSelect()) {
 	case TitleMenu::SelectEffect::ToStageSelect:
 		//ステージセレクトメニューを開く
@@ -113,6 +116,9 @@ SceneBase* SceneTitle::UpdateSelectStage(float deltaTime)
 
 	//PAD_INPUT_10 = スペースキー
 	if (!Input::IsPressed(PAD_INPUT_10)) return nullptr;
+
+	//決定音の再生
+	SoundManager::GetInstance().PlaySe(Sound::SE::Decide);
 
 	return new SceneInGame(m_pStageSelectMenu->GetSelectID());
 

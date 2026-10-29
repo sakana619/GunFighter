@@ -2,6 +2,7 @@
 #include"../UI/Menu/UIMenu.h"
 
 #include<DxLib.h>
+#include"../System/SoundManager.h"
 #include"../UI/UIImage.h"
 #include"../UI/UIMessage.h"
 #include"../Utility/MyMath.h"
@@ -72,12 +73,14 @@ void TitleMenu::Init()
 void TitleMenu::OnInputUp()
 {
 	m_currentSelectIndex++;
+	SoundManager::GetInstance().PlaySe(Sound::SE::CursorMove);
 	ClampSelectIndex();
 }
 
 void TitleMenu::OnInputDown()
 {
 	m_currentSelectIndex--;
+	SoundManager::GetInstance().PlaySe(Sound::SE::CursorMove);
 	ClampSelectIndex();
 }
 

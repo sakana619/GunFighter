@@ -80,6 +80,9 @@ void Boss2StateShoot::ResolveCollision(GameObject* other, const Collision::Resul
 
 void Boss2StateShoot::Setup()
 {
+
+	m_owner.PlayAnimation(Animation::Boss2Animation::Idle);
+
 }
 
 void Boss2StateShoot::Teardown()
