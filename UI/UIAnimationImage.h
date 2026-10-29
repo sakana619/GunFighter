@@ -4,16 +4,16 @@
 #include<vector>
 
 /// <summary>
-/// ボスのイメージ画像
+/// イメージUIのアニメーション
 /// </summary>
-class BossImageUI :public UIImage
+class UIAnimationImage :public UIImage
 {
 
 public:
 
-	BossImageUI();
-	BossImageUI(std::vector<int> imageList);
-	~BossImageUI()override = default;
+	UIAnimationImage();
+	UIAnimationImage(std::vector<int> imageList);
+	~UIAnimationImage()override = default;
 
 	void Init();
 	void Update(float deltaTime);
@@ -25,7 +25,7 @@ public:
 private:
 
 	/// <summary>
-	/// ボスのイメージ画像のリスト
+	/// アニメーション画像のリスト
 	/// </summary>
 	std::vector<int>m_imageList;
 

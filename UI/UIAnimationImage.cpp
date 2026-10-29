@@ -1,4 +1,4 @@
-#include "BossImageUI.h"
+#include "UIAnimationImage.h"
 #include"../UI/UIImage.h"
 
 #include<DxLib.h>
@@ -10,25 +10,25 @@ namespace {
 
 }
 
-BossImageUI::BossImageUI() :
+UIAnimationImage::UIAnimationImage() :
 	m_imageList(),
 	m_imageFrame(0),
 	m_frameChangeTimerSec(0.0f)
 {
 }
 
-BossImageUI::BossImageUI(std::vector<int> imageList) :
+UIAnimationImage::UIAnimationImage(std::vector<int> imageList) :
 	m_imageList(imageList),
 	m_imageFrame(0),
 	m_frameChangeTimerSec(0.0f)
 {
 }
 
-void BossImageUI::Init()
+void UIAnimationImage::Init()
 {
 }
 
-void BossImageUI::Update(float deltaTime)
+void UIAnimationImage::Update(float deltaTime)
 {
 
 	if (m_imageList.empty())return;
@@ -48,7 +48,7 @@ void BossImageUI::Update(float deltaTime)
 
 }
 
-void BossImageUI::Draw()
+void UIAnimationImage::Draw()
 {
 	if (m_imageList.empty())return;
 
@@ -56,7 +56,7 @@ void BossImageUI::Draw()
 
 }
 
-void BossImageUI::End()
+void UIAnimationImage::End()
 {
 
 	for (auto& image : m_imageList) {

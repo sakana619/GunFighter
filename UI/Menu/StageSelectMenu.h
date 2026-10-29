@@ -4,8 +4,9 @@
 #include<array>
 #include<vector>
 
-class BossImageUI;
+class UIAnimationImage;
 class UIImage;
+class UIMessage;
 
 /// <summary>
 /// ステージ選択メニュー
@@ -53,9 +54,14 @@ private:
 	int m_stageFont;
 
 	/// <summary>
+	/// ステージ選択のメッセージ
+	/// </summary>
+	UIMessage* m_pSelectMessage;
+
+	/// <summary>
 	/// ボスのイメージ画像
 	/// </summary>
-	BossImageUI* m_pBossImage;
+	UIAnimationImage* m_pBossImage;
 
 	//ステージの最大数
 	static constexpr int STAGE_MAX_COUNT = 2;

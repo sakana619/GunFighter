@@ -65,6 +65,11 @@ private:
 	int m_currentSelectIndex;
 
 	/// <summary>
+	/// リザルトのメッセージ
+	/// </summary>
+	UIMessage* m_pResultMessage;
+
+	/// <summary>
 	/// ゲーム開始メッセージ
 	/// </summary>
 	UIMessage* m_toGameMessage;

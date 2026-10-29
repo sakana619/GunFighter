@@ -3,6 +3,7 @@
 
 class UIMessage;
 class UIImage;
+class UIAnimationImage;
 
 class TitleMenu :public UIMenu
 {
@@ -71,6 +72,11 @@ private:
 	/// タイトルロゴ
 	/// </summary>
 	UIImage* m_pTitleLogo;
+
+	/// <summary>
+	/// プレイヤーのイメージ画像
+	/// </summary>
+	UIAnimationImage* m_pPlayerImage;
 
 	/// <summary>
 	/// 選択中を表示画像

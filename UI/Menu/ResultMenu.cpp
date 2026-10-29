@@ -5,10 +5,17 @@
 #include"../System/SoundManager.h"
 #include"../UI/UIImage.h"
 #include"../UI/UIMessage.h"
+#include"../Utility/Color.h"
 #include"../Utility/MyMath.h"
 #include"../Utility/Vector3.h"
 
 namespace {
+
+	constexpr Vector3 RESULT_MESSAGE_POS{ 140,200,0 };
+
+	const char* const GAMECLEAR_MESSAGE = "VICTORY";
+	const char* const GAMEOVER_MESSAGE = "YOU DIED";
+
 	//ゲームシーンへのメッセージ
 	const char* const TO_GAME_MESSAGE = "もう一度プレイ";
 	constexpr Vector3 TO_GAME_MESSAGE_POS{ 230,400,0 };
@@ -26,7 +33,7 @@ namespace {
 	constexpr float GAMECLEAR_LOGO_SCALE = 0.6f;
 
 	//リザルトロゴ座標
-	constexpr Vector3 RESULT_LOGO_POS{ 400,170,0 };
+	constexpr Vector3 RESULT_LOGO_POS{ 400,100,0 };
 
 	const char* const SELECT_IMAGE_FILE_PATH = ".\\Resource\\UI\\RubyArrow_preview.png";
 
@@ -40,6 +47,7 @@ namespace {
 
 ResultMenu::ResultMenu() :
 	m_currentSelectIndex(0),
+	m_pResultMessage(nullptr),
 	m_toGameMessage(nullptr),
 	m_toTitleMessage(nullptr),
 	m_pResultLogo(nullptr),
@@ -50,21 +58,29 @@ ResultMenu::ResultMenu() :
 void ResultMenu::Init()
 {
 
-	int messageFont = CreateFontToHandle(NULL, 50, 10);
+	int resultMessageFont = CreateFontToHandle(NULL, 130, 20, DX_FONTTYPE_EDGE);
 
-	m_toGameMessage = AddUI<UIMessage>(messageFont);
+	m_pResultMessage = AddUI<UIMessage>(resultMessageFont);
+	m_pResultMessage->SetPosition(RESULT_MESSAGE_POS);
+
+	//
+	int SceneChangeFont = CreateFontToHandle(NULL, 50, 10);
+
+	//ゲーム開始メッセージの設定
+	m_toGameMessage = AddUI<UIMessage>(SceneChangeFont);
 	m_toGameMessage->SetMessage(TO_GAME_MESSAGE);
 	m_toGameMessage->SetPosition(TO_GAME_MESSAGE_POS);
-	m_toGameMessage->SetEdgeColor(0x008800);
 
-	m_toTitleMessage = AddUI<UIMessage>(messageFont);
+	//ゲーム終了メッセージの設定
+	m_toTitleMessage = AddUI<UIMessage>(SceneChangeFont);
 	m_toTitleMessage->SetMessage(TO_TITLE_MESSAGE);
 	m_toTitleMessage->SetPosition(TO_TITLE_MESSAGE_POS);
-	m_toTitleMessage->SetEdgeColor(0xffff00);
 
+	//リザルトのロゴの設定
 	m_pResultLogo = AddUI<UIImage>();
 	m_pResultLogo->SetPosition(RESULT_LOGO_POS);
 
+	//選択中の画像の設定
 	m_pSelectImage = AddUI<UIImage>(LoadGraph(SELECT_IMAGE_FILE_PATH));
 	m_pSelectImage->SetAngle(SELECT_IMAGE_ANGLE);
 	m_pSelectImage->SetScale(SELECT_IMAGE_SCALE);
@@ -82,12 +98,20 @@ void ResultMenu::LoadResultLogo(ResultScene::Reason reason)
 	switch (reason)
 	{
 	case ResultScene::Reason::Clear:
+		//メッセージの設定
+		m_pResultMessage->SetMessage(GAMECLEAR_MESSAGE);
+		m_pResultMessage->SetColor(Color::kYellow);
+
 		//画像の読み込み
 		graphHandle = LoadGraph(GAMECLEAR_LOGO_FILE_PATH);
 		//拡大率の設定
 		m_pResultLogo->SetScale(GAMECLEAR_LOGO_SCALE);
 		break;
 	case ResultScene::Reason::GameOver:
+		//メッセージの設定
+		m_pResultMessage->SetMessage(GAMEOVER_MESSAGE);
+		m_pResultMessage->SetColor(Color::kMagenta);
+
 		//画像の読み込み
 		graphHandle = LoadGraph(GAMEOVER_LOGO_FILE_PATH);
 		//拡大率の設定

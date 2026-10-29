@@ -77,8 +77,8 @@ void EnemyBoss2::Init()
 
 void EnemyBoss2::Update(float deltaTime)
 {
-	m_animController->Update(deltaTime);
 	m_stateMachine->Update(deltaTime);
+	m_animController->Update(deltaTime);
 
 	UpdateBarrier(deltaTime);
 

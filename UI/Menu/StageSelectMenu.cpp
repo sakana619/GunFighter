@@ -4,12 +4,17 @@
 #include<DxLib.h>
 #include<string>
 #include"../System/SoundManager.h"
-#include"../UI/BossImageUI.h"
+#include"../UI/UIAnimationImage.h"
 #include"../UI/UIImage.h"
+#include"../UI/UIMessage.h"
 #include"../Utility/MyMath.h"
 #include"../Utility/Vector3.h"
 
 namespace {
+
+	const char* const STAGE_SELECT_MESSAGE = "ボスを選択";
+
+	constexpr Vector3 STAGE_SELECT_MESSAGE_POS{ 290.0f, 20.0f, 0.0f };
 
 	//ボスのイメージ画像
 	const char* const BOSS1_IMAGE_FILE_PATH = ".\\Resource\\Enemy\\Boss1\\Idle.png";
@@ -33,6 +38,7 @@ namespace {
 StageSelectMenu::StageSelectMenu() :
 	m_currentSelectID(1),
 	m_stageFont(-1),
+	m_pSelectMessage(nullptr),
 	m_pBossImage(nullptr),
 	m_bossesImageList(),
 	m_arrows()
@@ -44,7 +50,13 @@ void StageSelectMenu::Init()
 
 	m_stageFont = CreateFontToHandle(NULL, 50, 10);
 
-	m_pBossImage = AddUI<BossImageUI>();
+	//ステージ選択のメッセージの設定
+	m_pSelectMessage = AddUI<UIMessage>(m_stageFont);
+	m_pSelectMessage->SetMessage(STAGE_SELECT_MESSAGE);
+	m_pSelectMessage->SetPosition(STAGE_SELECT_MESSAGE_POS);
+
+	//ボスイメージ画像の設定
+	m_pBossImage = AddUI<UIAnimationImage>();
 	m_pBossImage->SetPosition(BOSS_IMAGE_POS);
 	m_pBossImage->SetScale(BOSS_IMAGE_SCALE);
 

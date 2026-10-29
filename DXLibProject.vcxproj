@@ -142,7 +142,7 @@
     <ClCompile Include="GameObject\Barrier\Barrier.cpp" />
     <ClCompile Include="GameObject\Stage\Gimmick\BarrierGeneratorGimmick_02.cpp" />
     <ClCompile Include="GameObject\Stage\Gimmick\StageGimmick.cpp" />
-    <ClCompile Include="UI\BossImageUI.cpp" />
+    <ClCompile Include="UI\UIAnimationImage.cpp" />
     <ClCompile Include="GameObject\Character\Enemy\Boss2\Boss2StateDeath.cpp" />
     <ClCompile Include="GameObject\Character\Enemy\Boss2\Boss2StateHipDrop.cpp" />
     <ClCompile Include="GameObject\Character\Enemy\Boss2\Boss2StateRush.cpp" />
@@ -209,7 +209,7 @@
     <ClInclude Include="GameObject\Stage\Gimmick\BarrierGeneratorGimmick_02.h" />
     <ClInclude Include="GameObject\Stage\Gimmick\GimmickData.h" />
     <ClInclude Include="GameObject\Stage\Gimmick\StageGimmick.h" />
-    <ClInclude Include="UI\BossImageUI.h" />
+    <ClInclude Include="UI\UIAnimationImage.h" />
     <ClInclude Include="GameObject\Character\Enemy\Boss2\Boss2StateDeath.h" />
     <ClInclude Include="GameObject\Character\Enemy\Boss2\Boss2StateHipDrop.h" />
     <ClInclude Include="GameObject\Character\Enemy\Boss2\Boss2StateRush.h" />
