@@ -1,7 +1,7 @@
 #pragma once
 #include"../GameObject/GameObject.h"
 
-#include<type_traits>
+#include<array>
 #include"../GameObject/Character/Character.h"
 
 /// <summary>
@@ -28,6 +28,22 @@ public:
 
 private:
 
+	/// <summary>
+	/// Žg—pŽÒ
+	/// </summary>
 	Character::Type m_owner;
+
+	float m_radius;
+
+	static constexpr int GRAPH_FRAME_CONUT = 30;
+
+	/// <summary>
+	/// ‰æ‘œ
+	/// </summary>
+	std::array<int, GRAPH_FRAME_CONUT>m_graphHandleList;
+
+	int m_graphFrame;
+
+	float m_graphChangeTimerSec;
 
 };
