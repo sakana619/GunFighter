@@ -25,7 +25,7 @@ namespace {
 	};
 
 	//ˆÚ“®‘¬“x
-	constexpr float  MOVE_SPEED = 100.0f;
+	constexpr float  MOVE_SPEED = 200.0f;
 
 	//ˆÚ“®’n“_‚Ì”
 	constexpr int MOVEMENT_POINT_COUNT = 5;

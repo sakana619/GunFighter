@@ -5,6 +5,7 @@
 #include"../GameObject/Bullet/BulletData.h"
 #include"../GameObject/Character/Enemy/Boss1/Boss1StateMachine.h"
 #include"../UI/Menu/GameMainMenu.h"
+#include"../System/SoundManager.h"
 
 namespace {
 
@@ -100,6 +101,8 @@ void EnemyBoss1::Damage(int damage, Vector3 knockDirection)
 
 	//“_–ÅŠJŽn
 	m_animController->StartBlink(DAMAGE_BLINK_DURATION);
+
+	SoundManager::GetInstance().PlaySe(Sound::SE::Damage);
 
 	if (m_hp <= 0) {
 		//‘Ì—Í‚ð0‚É‚·‚é

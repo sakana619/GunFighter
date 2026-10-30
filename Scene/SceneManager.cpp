@@ -31,9 +31,9 @@ SceneManager::~SceneManager()
 void SceneManager::Init()
 {
 
-	//m_pScene = new SceneTitle();
+	m_pScene = new SceneTitle();
 	//m_pScene = new SceneInGame();
-	m_pScene = new ResultScene(ResultScene::Reason::GameOver, 1);
+	//m_pScene = new ResultScene(ResultScene::Reason::GameOver, 1);
 
 	SceneTitle::SetExecuteEnd([this]() {m_isEnd = true; });
 

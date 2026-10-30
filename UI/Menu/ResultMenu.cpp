@@ -64,15 +64,15 @@ void ResultMenu::Init()
 	m_pResultMessage->SetPosition(RESULT_MESSAGE_POS);
 
 	//
-	int SceneChangeFont = CreateFontToHandle(NULL, 50, 10);
+	int sceneChangeFont = CreateFontToHandle(NULL, 50, 10);
 
 	//ゲーム開始メッセージの設定
-	m_toGameMessage = AddUI<UIMessage>(SceneChangeFont);
+	m_toGameMessage = AddUI<UIMessage>(sceneChangeFont);
 	m_toGameMessage->SetMessage(TO_GAME_MESSAGE);
 	m_toGameMessage->SetPosition(TO_GAME_MESSAGE_POS);
 
 	//ゲーム終了メッセージの設定
-	m_toTitleMessage = AddUI<UIMessage>(SceneChangeFont);
+	m_toTitleMessage = AddUI<UIMessage>(sceneChangeFont);
 	m_toTitleMessage->SetMessage(TO_TITLE_MESSAGE);
 	m_toTitleMessage->SetPosition(TO_TITLE_MESSAGE_POS);
 
@@ -110,7 +110,7 @@ void ResultMenu::LoadResultLogo(ResultScene::Reason reason)
 	case ResultScene::Reason::GameOver:
 		//メッセージの設定
 		m_pResultMessage->SetMessage(GAMEOVER_MESSAGE);
-		m_pResultMessage->SetColor(Color::kMagenta);
+		m_pResultMessage->SetColor(Color::kMidnightBlue);
 
 		//画像の読み込み
 		graphHandle = LoadGraph(GAMEOVER_LOGO_FILE_PATH);

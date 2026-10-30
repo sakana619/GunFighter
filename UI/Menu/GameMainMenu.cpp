@@ -8,9 +8,9 @@ namespace {
 	const char* const PLAYER_HP_GAUGE_FILE_PATH = ".\\Resource\\UI\\barGreen_horizontalMid.png";
 	//プレイヤーHPゲージのサイズ
 	constexpr float PLAYER_HP_GAUGE_SCALE_X = 250.0f;
-	constexpr float PLAYER_HP_GAUGE_SCALE_Y = 50.0f;
+	constexpr float PLAYER_HP_GAUGE_SCALE_Y = 40.0f;
 	//プレイヤーHPゲージの座標
-	constexpr Vector3 PLAYER_HP_GAUGE_POS = { 150.0f, 35.0f, 0.0f };
+	constexpr Vector3 PLAYER_HP_GAUGE_POS = { 150.0f, 20.0f, 0.0f };
 	//プレイヤーHPゲージの背景の画像のファイルパス
 	const char* const PLAYER_BG_GAUGE_FILE_PATH = ".\\Resource\\UI\\buttonLong_grey_pressed.png";
 
@@ -21,9 +21,9 @@ namespace {
 	const char* const BOSS_HP_GAUGE_FILE_PATH = ".\\Resource\\UI\\enemy_health_bar_000.png";
 	//ボスHPゲージのサイズ
 	constexpr float BOSS_HP_GAUGE_SCALE_X = 250.0f;
-	constexpr float BOSS_HP_GAUGE_SCALE_Y = 75.0f;
+	constexpr float BOSS_HP_GAUGE_SCALE_Y = 60.0f;
 	//ボスHPゲージの座標
-	constexpr Vector3 BOSS_HP_GAUGE_POS = { 650.0f, 35.0f, 0.0f };
+	constexpr Vector3 BOSS_HP_GAUGE_POS = { 650.0f, 20.0f, 0.0f };
 	//ボスHPゲージの背景の画像のファイルパス
 	const char* const BOSS_BG_GAUGE_FILE_PATH = ".\\Resource\\UI\\enemy_health_bar_background_000.png";
 

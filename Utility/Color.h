@@ -36,4 +36,7 @@ namespace Color {
 	// マゼンタ
 	constexpr int kMagenta = 0xff00ff;
 
+	// ミッドナイトブルー
+	constexpr int kMidnightBlue = 0x191970;
+
 }
