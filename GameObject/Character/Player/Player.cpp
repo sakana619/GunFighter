@@ -48,6 +48,9 @@ namespace {
 	//ジャンプ長押し受付時間
 	constexpr float JUMP_HOLD_RECEPTION_SEC = 0.15f;
 
+	//初期座標
+	constexpr Vector3 INIT_POS = { 200.0f, 200.0f, 0.0f };
+
 	//無敵時間
 	constexpr float INVINCIBLE_TIME_SEC = 1.0f;
 
@@ -62,6 +65,9 @@ namespace {
 	constexpr float KNOCKBACK_DECREASE = 100.0f;
 	//移動可能なノックバック量
 	constexpr float MOVEABLE_KNOCKBACK_FORCE = 10.0f;
+
+	//死亡時のタイムスケール
+	constexpr float DEATH_EFFECT_TIME_SCALE = 0.5f;
 
 }
 
@@ -99,8 +105,8 @@ void Player::Init()
 	//HPの設定
 	m_pUIMenu->SetPlayerMaxHP(MAX_HP);
 	m_pUIMenu->SetPlayerHP(m_hp);
-
-	m_transform.position = Vector3(200, 200, 0);
+	//初期座標に設定
+	m_transform.position = INIT_POS;
 
 }
 
@@ -540,7 +546,7 @@ void Player::PlayDeathAction()
 	m_isDead = true;
 	m_drawScale = DEATHANIM_DRAW_SCALE;
 
-	Time::SetTimeScale(0.5f);
-
+	//死亡時のタイムスケールに設定する
+	Time::SetTimeScale(DEATH_EFFECT_TIME_SCALE);
 
 }

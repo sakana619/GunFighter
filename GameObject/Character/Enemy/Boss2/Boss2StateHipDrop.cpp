@@ -138,8 +138,9 @@ void Boss2StateHipDrop::GenerateShockwave()
 
 	Vector3 ownerPos = m_owner.GetPosition();
 
-	//¶‰E‚ÉUŒ‚
+	//‰E‚ÉUŒ‚
 	m_owner.Shoot(SHOCKWAVE_DATA, ownerPos, 0);
+	//¶‚ÉUŒ‚
 	m_owner.Shoot(SHOCKWAVE_DATA, ownerPos, -DX_PI_F);
 
 	//UŒ‚‰ñ”‚ğ‰ÁZ

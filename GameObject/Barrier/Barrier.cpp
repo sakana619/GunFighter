@@ -10,6 +10,9 @@ namespace {
 	const char* const IMAGE_FAILE_PATH = ".\\Resource\\Gimmick\\Effect_ElectricShield_1_265x265.png";
 	//画像切り分けサイズ
 	constexpr int GRAPH_DIVIDE_SIZE = 265;
+	//画像切り分ける数
+	constexpr int GRAPH_DIVIDE_COUNT_X = 6;
+	constexpr int GRAPH_DIVIDE_COUNT_Y = 5;
 	//画像変更時間
 	constexpr float GRAPH_CHANGE_TIME = 0.2f;
 	//拡大率のオフセット
@@ -29,8 +32,10 @@ Barrier::Barrier(Character::Type owner, float radius) :
 
 void Barrier::Init()
 {
-
-	LoadDivGraph(IMAGE_FAILE_PATH, GRAPH_FRAME_CONUT, 6, 5, GRAPH_DIVIDE_SIZE, GRAPH_DIVIDE_SIZE, m_graphHandleList.data());
+	//画像の読み込み
+	LoadDivGraph(IMAGE_FAILE_PATH, GRAPH_FRAME_CONUT,
+		GRAPH_DIVIDE_COUNT_X, GRAPH_DIVIDE_COUNT_Y,
+		GRAPH_DIVIDE_SIZE, GRAPH_DIVIDE_SIZE, m_graphHandleList.data());
 
 }
 
@@ -54,7 +59,7 @@ void Barrier::Update(float deltaTime)
 
 void Barrier::Draw()
 {
-
+	//バリアの描画
 	DrawRotaGraph(m_transform.position.x, m_transform.position.y, m_radius * GRAPH_SCALE_OFFSET, 0.0f, m_graphHandleList[m_graphFrame], TRUE);
 
 }

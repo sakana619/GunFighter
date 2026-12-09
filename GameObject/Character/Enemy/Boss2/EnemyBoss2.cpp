@@ -31,7 +31,7 @@ namespace {
 	constexpr Vector3 COLLISION_SIZE{ 80, 100, 0 };
 
 	//表示拡大率
-	constexpr float DRAW_SCALE = 2.0f;
+	constexpr float DRAW_SCALE = 1.0f;
 
 	//初期座標
 	constexpr Vector3 INIT_POS{ 700.0f,300.0f,0.0f };
@@ -88,11 +88,9 @@ void EnemyBoss2::Update(float deltaTime)
 void EnemyBoss2::Draw()
 {
 
-	m_animController->Draw(1.0f, 0.0f, m_direction);
-
+	m_animController->Draw(DRAW_SCALE, 0.0f, m_direction);
+	//各ステートごとの描画処理
 	m_stateMachine->Draw();
-
-	DrawBarrier();
 
 }
 
@@ -301,12 +299,5 @@ void EnemyBoss2::UpdateBarrier(float deltaTime)
 	m_pBarrier->Update(deltaTime);
 	//座標の更新
 	m_pBarrier->SetPosition(m_transform.position);
-
-}
-
-void EnemyBoss2::DrawBarrier()
-{
-
-	if (!m_pBarrier)return;
 
 }

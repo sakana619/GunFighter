@@ -53,9 +53,11 @@ private:
 
 	void InitAnimation();
 
+	/// <summary>
+	/// バリアの更新処理
+	/// </summary>
+	/// <param name="deltaTime"></param>
 	void UpdateBarrier(float deltaTime);
-
-	void DrawBarrier();
 
 private:
 

@@ -71,11 +71,12 @@ void Boss2StateRush::OnDraw()
 
 void Boss2StateRush::ResolveCollision(GameObject* other, const Collision::Result result, const GameObject::CollisionData& myData, const GameObject::CollisionData& otherData)
 {
-
+	//衝突したコリジョンがセンサーでないなら処理しない
 	if (m_rushAngleSensor != myData.shape.get())return;
-
+	//チャージ状態なら処理しない
+	//突進中の状態で壁に当たったらチャージ(突進待機状態)に変更するか判定
 	if (m_isCharging)return;
-
+	//チャージ状態に変更
 	StartCharge();
 
 }
@@ -132,12 +133,12 @@ void Boss2StateRush::UpdateRush(float deltaTime)
 {
 
 	Vector3 ownerPos = m_owner.GetPosition();
-
+	//移動速度の計算
 	float speed = RUSH_MOVE_SPEED * deltaTime;
 	//移動
 	ownerPos.x += cosf(m_rushAngleRad) * speed;
 	ownerPos.y += sinf(m_rushAngleRad) * speed;
-
+	//移動先の座標に設定
 	m_owner.SetPosition(ownerPos);
 
 	//攻撃角度のセンサーの位置を計算
@@ -146,7 +147,7 @@ void Boss2StateRush::UpdateRush(float deltaTime)
 		ownerPos.y + sinf(m_rushAngleRad) * RUSH_SENSOR_OFFSET_Y,
 		0.0f
 	};
-
+	//センサーの位置を設定
 	m_rushAngleSensor->SetCenterPos(rushAngleSensorPos);
 
 }
@@ -162,9 +163,9 @@ void Boss2StateRush::StartCharge()
 
 	//アニメーションの再生
 	m_owner.PlayAnimation(Animation::Boss2Animation::Idle);
-	
+	//壁との衝突判定用のセンサー有効化
 	m_rushAngleSensor->SetActive(false);
-
+	//チャージ状態に変更
 	m_isCharging = true;
 	m_chargeTimerSec = 0.0f;
 

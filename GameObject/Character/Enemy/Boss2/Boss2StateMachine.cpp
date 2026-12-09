@@ -22,12 +22,12 @@ Boss2StateMachine::~Boss2StateMachine() = default;
 
 void Boss2StateMachine::Init()
 {
-
+	//ステートの各インスタンス生成
 	m_stateList[static_cast<int>(Boss2State::Shoot)] = std::make_unique<Boss2StateShoot>(m_owner, *this);
 	m_stateList[static_cast<int>(Boss2State::Rush)] = std::make_unique<Boss2StateRush>(m_owner, *this);
 	m_stateList[static_cast<int>(Boss2State::HipDrop)] = std::make_unique<Boss2StateHipDrop>(m_owner, *this);
 	m_stateList[static_cast<int>(Boss2State::Death)] = std::make_unique<Boss2StateDeath>(m_owner, *this);
-
+	//最初のステートの設定
 	m_currentState = m_stateList[static_cast<int>(Boss2State::Shoot)].get();
 
 }

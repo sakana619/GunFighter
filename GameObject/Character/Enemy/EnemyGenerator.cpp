@@ -19,7 +19,6 @@ EnemyBase* EnemyGenerator::GenerateEnemy(int id, GameObjectManager* pGameObjectM
 
 	case 1:
 		return pGameObjectManager->CreateObject<EnemyBoss1>(pGameObjectManager->SearchObject<Player>(), pBulletManager, pGameMainMenu);
-
 	case 2:
 	{
 		EnemyBoss2* enemy = pGameObjectManager->CreateObject<EnemyBoss2>(pGameObjectManager->SearchObject<Player>(), pBulletManager, pGameMainMenu);

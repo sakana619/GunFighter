@@ -2,7 +2,7 @@
 #include"../GameObject/Character/Enemy/Boss2/Boss2StateBase.h"
 
 /// <summary>
-/// ËŒ‚UŒ‚
+/// ËŒ‚UŒ‚ 3‰ñ”­Ë‚ğ•¡”‰ñs‚¤
 /// </summary>
 class Boss2StateShoot:public Boss2StateBase
 {
