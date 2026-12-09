@@ -11,6 +11,9 @@
 
 namespace {
 
+	//移動エフェクトの描画拡大率
+	constexpr float MOVE_EFFECT_DRAW_SCALE = 0.02f;
+
 	//狙い状態の移動速度
 	constexpr float AIM_MOVE_SPEED = 300.0f;
 
@@ -25,8 +28,13 @@ namespace {
 	//攻撃回数
 	constexpr int ATTACK_COUNT = 4;
 
+	//上昇角度を探すセンサーの速度	
+	constexpr float SEARCH_ASCENT_SENSOR_SPEED = 1200.0f;
+
 	//上昇の角度
 	constexpr float ASCENT_ANGLE = -20 * MyMath::ToRadian;
+	//上昇の速度
+	constexpr float ASCENT_SPEED = 1200.0f;
 
 }
 
@@ -106,8 +114,9 @@ void Boss1StateJump::OnDraw()
 	//現在地点と目標地点の中心座標
 	Vector3 distanceCenter = Vector3::Lerp(ownerPos, m_ascentPos, 0.5f);
 
+	//移動エフェクトの描画
 	DrawRotaGraph(distanceCenter.x, distanceCenter.y,
-		0.02f * distance,
+		MOVE_EFFECT_DRAW_SCALE * distance,
 		angle + 90 * MyMath::ToRadian,
 		m_moveEffect[m_effectMotionFrame], TRUE);
 
@@ -217,7 +226,7 @@ void Boss1StateJump::UpdateSearchAscent(float deltaTime)
 	const Vector3& collisionPos = m_pAscentSearchCollision->GetCenterPos();
 
 	//スピード
-	float moveSpeed = 1200 * deltaTime;
+	float moveSpeed = SEARCH_ASCENT_SENSOR_SPEED * deltaTime;
 	//設定する座標を計算
 	float setX = collisionPos.x + cosf(m_ascentAngleRad) * moveSpeed;
 	float setY = collisionPos.y + sinf(m_ascentAngleRad) * moveSpeed;
@@ -231,7 +240,7 @@ void Boss1StateJump::UpdateSearchAscent(float deltaTime)
 void Boss1StateJump::UpdateAscent(float deltaTime, const Vector3& ownerPos)
 {
 	//スピード
-	float moveSpeed = 1200 * deltaTime;
+	float moveSpeed = ASCENT_SPEED * deltaTime;
 	//設定する座標を計算
 	float setX = ownerPos.x + cosf(m_ascentAngleRad) * moveSpeed;
 	float setY = ownerPos.y + sinf(m_ascentAngleRad) * moveSpeed;

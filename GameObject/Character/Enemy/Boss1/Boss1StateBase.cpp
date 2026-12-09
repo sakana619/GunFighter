@@ -11,6 +11,8 @@ namespace {
 	const char* const MOVE_EFFECT_PATH = ".\\Resource\\Enemy\\Boss1\\Effect\\force-field";
 	//移動エフェクトのアニメーションの数
 	constexpr int MOVE_EFFECT_ANIM_COUNT = 5;
+	//移動エフェクトのフレーム切り替え時間
+	constexpr float MOVE_EFFECT_ANIM_CHANGE_SEC = 0.1f;
 
 }
 
@@ -44,14 +46,15 @@ void Boss1StateBase::UpdateMoveEffect(float deltaTime)
 {
 
 	m_effectMotionCounter += deltaTime;
-
-	if (m_effectMotionCounter < 0.1f)return;
-
+	//アニメーションフレーム更新タイミングでなければ処理しない
+	if (m_effectMotionCounter < MOVE_EFFECT_ANIM_CHANGE_SEC)return;
+	//切り替えカウンターのリセット
 	m_effectMotionCounter = 0;
-
+	//フレームの更新
 	m_effectMotionFrame++;
-
+	//次のアニメーションが無いか判定
 	if (m_effectMotionFrame >= m_moveEffect.size() - 1) {
+		//最初のフレームに戻す
 		m_effectMotionFrame = 0;
 	}
 

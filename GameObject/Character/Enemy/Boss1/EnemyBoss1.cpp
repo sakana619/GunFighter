@@ -202,15 +202,17 @@ void EnemyBoss1::InitAnimation()
 		m_animData[i].index = i;
 		//ループ回数と死亡アニメーションのIDが同じならtrue
 		bool isDeathIndex = i == deathID;
-
+		//死亡アニメーションなら次の再生アニメーションを設定しない
+		//　それ以外のアニメーションなら同じアニメーションを設定(ループ)
 		m_animData[i].afterPlayAnimIndex = isDeathIndex ? -1 : i;
+		//死亡アニメーションなら割り込み不可、それ以外なら割り込み可能
 		m_animData[i].isForcePlay = isDeathIndex ? true : false;
 	}
-
+	//射撃アニメーション再生後は移動アニメーションを再生する
 	m_animData[shootID].afterPlayAnimIndex = moveID;
-
+	//アニメーションコントローラーの生成
 	m_animController = std::make_unique<AnimationController>(m_graphHandle, m_animData, &m_transform.position);
-
+	//待機アニメーションの再生
 	m_animController->PlayAnimation(idleID);
 
 }

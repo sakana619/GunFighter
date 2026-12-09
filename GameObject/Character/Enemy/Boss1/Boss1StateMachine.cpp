@@ -25,12 +25,12 @@ Boss1StateMachine::~Boss1StateMachine()
 
 void Boss1StateMachine::Init()
 {
-
+	//各ステートのインスタンス生成
 	m_stateList[static_cast<int>(Boss1State::Shoot)] = std::make_unique<Boss1StateShoot>(m_owner, *this);
 	m_stateList[static_cast<int>(Boss1State::Jump)] = std::make_unique<Boss1StateJump>(m_owner, *this);
 	m_stateList[static_cast<int>(Boss1State::TeleportAttack)] = std::make_unique<Boss1StateTeleportAttack>(m_owner, *this);
 	m_stateList[static_cast<int>(Boss1State::Death)] = std::make_unique<Boss1StateDeath>(m_owner, *this, [this]() {m_isFinishedDeathEffect = true; });
-	
+	//最初のステートのセット
 	m_currentState = m_stateList[static_cast<int>(Boss1State::Shoot)].get();
 
 }

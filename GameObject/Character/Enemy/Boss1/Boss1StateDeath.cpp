@@ -65,6 +65,7 @@ void Boss1StateDeath::Update(float deltaTime)
 			m_effectMotionFrame++;
 		}
 		else {
+			//死亡エフェクト終了イベント実行
 			m_finishDeathEffect();
 		}
 
@@ -76,7 +77,7 @@ void Boss1StateDeath::OnDraw()
 {
 
 	Vector3 ownerPos = m_owner.GetPosition();
-
+	//使用者の座標に死亡エフェクトの表示
 	DrawRotaGraph(ownerPos.x, ownerPos.y, DEATH_EFFECT_SCALE, 0.0f, m_effect[m_effectMotionFrame], TRUE);
 
 }

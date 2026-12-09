@@ -2,6 +2,7 @@
 #include"LoadData.h"
 #include"DataConvert.h"
 #include"../GameObject/Stage/Gimmick/GimmickData.h"
+#include"../System/SoundFilePathData.h"
 
 /// <summary>
 /// ƒf[ƒ^‚ÌŠ„‚èU‚è
@@ -44,6 +45,21 @@ namespace Data {
 			param.ID = Get<int>(data, "ID");
 			param.posX = Get<float>(data, "PosX");
 			param.posY = Get<float>(data, "PosY");
+
+			return param;
+
+		}
+
+	};
+
+	template<>
+	struct FromData<SoundFilePathData> {
+		static SoundFilePathData Binding(const HeaderData& data) {
+
+			SoundFilePathData param;
+
+			param.ID = Get<int>(data, "ID");
+			param.filePath = Get<std::string>(data, "filePath");
 
 			return param;
 

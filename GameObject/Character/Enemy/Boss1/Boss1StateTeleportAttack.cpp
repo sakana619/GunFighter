@@ -16,8 +16,11 @@ namespace {
 	//攻撃時の移動速度
 	constexpr float ATTACK_MOVE_SPEED = 1000;
 
-	//
+	//移動エフェクトの描画角度のオフセット
 	constexpr float SHOW_MOVE_EFFECT_ANGLE_OFFSET = 90 * MyMath::ToRadian;
+
+	//移動エフェクトの描画拡大率
+	constexpr float MOVE_EFFECT_DRAW_SCALE = 0.02f;
 
 }
 
@@ -62,7 +65,7 @@ void Boss1StateTeleportAttack::OnDraw()
 	Vector3 distanceCenter = Vector3::Lerp(ownerPos, m_teleportPos, 0.5f);
 	
 	DrawRotaGraph(distanceCenter.x, distanceCenter.y,
-		0.02f * distance,
+		MOVE_EFFECT_DRAW_SCALE * distance,
 		angle + SHOW_MOVE_EFFECT_ANGLE_OFFSET,
 		m_moveEffect[m_effectMotionFrame], TRUE);
 
