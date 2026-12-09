@@ -504,21 +504,21 @@ void Player::InitAnimation()
 	for (int i = 0; i < animCount; i++) {
 
 		m_animData[i].index = i;
-		m_animData[i].afterEndPlayAnimIndex = idleAnimID;
+		m_animData[i].afterPlayAnimIndex = idleAnimID;
 		m_animData[i].isForcePlay = i == idleAnimID ? false : true;
 
 	}
 	//ジャンプアニメーションの設定
 	m_animData[jumpAnimID].isForcePlay = false;
-	m_animData[jumpAnimID].afterEndPlayAnimIndex = jumpAnimID;
+	m_animData[jumpAnimID].afterPlayAnimIndex = jumpAnimID;
 
 	//死亡アニメーションの設定
-	m_animData[deadAnimID].afterEndPlayAnimIndex = -1;
+	m_animData[deadAnimID].afterPlayAnimIndex = -1;
 	//ジャンプアニメーション設定
 	m_animData[runAnimID].isForcePlay = false;
 
 	//ノックバックアニメーションの設定
-	m_animData[knockbackAnimID].afterEndPlayAnimIndex = knockbackAnimID;
+	m_animData[knockbackAnimID].afterPlayAnimIndex = knockbackAnimID;
 
 	m_animController = std::make_unique<AnimationController>(m_graphHandle, m_animData, &m_transform.position);
 	m_animController->PlayAnimation(idleAnimID);

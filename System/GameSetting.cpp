@@ -11,6 +11,6 @@ void GameSetting::InitWindow()
 	// ウィンドウのサイズを指定
 	SetGraphMode(Game::kScreenWidth, Game::kScreenHeight, Game::kColorBit);
 	// ウィンドウモードで起動
-	ChangeWindowMode(false);
+	ChangeWindowMode(true);
 
 }

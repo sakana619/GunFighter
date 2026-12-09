@@ -87,7 +87,7 @@ void BarrierGeneratorGimmick_02::Init()
 	//アニメーションのデータの設定
 	for (int i = 0; i < stateMaxCount; i++) {
 		animData[i].index = i;
-		animData[i].afterEndPlayAnimIndex = i;
+		animData[i].afterPlayAnimIndex = i;
 		animData[i].isForcePlay = false;
 	}
 

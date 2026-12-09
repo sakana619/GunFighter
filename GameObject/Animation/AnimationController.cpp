@@ -108,20 +108,20 @@ void AnimationController::UpdateAnimation(float deltaTime)
 	if (isExistAnimation) return;
 
 	//次のアニメーションがなければアニメーションの終了
-	if (m_currentData.afterEndPlayAnimIndex == -1) {
+	if (m_currentData.afterPlayAnimIndex == -1) {
 		m_isPlaying = false;
 		return;
 	}
 
 	//再生終了後に再生するアニメーション番号と再生中のアニメーション番号が一致していればtrue
-	bool isLoop = m_currentData.index == m_currentData.afterEndPlayAnimIndex;
+	bool isLoop = m_currentData.index == m_currentData.afterPlayAnimIndex;
 
 	if (isLoop) {
 		m_motionCounter = 0;
 		m_motionFrame = 0;
 	}
 	else {
-		PlayAfterEndPlayAnimation(m_animDataList[m_currentData.afterEndPlayAnimIndex].index);
+		PlayAfterEndPlayAnimation(m_animDataList[m_currentData.afterPlayAnimIndex].index);
 	}
 
 

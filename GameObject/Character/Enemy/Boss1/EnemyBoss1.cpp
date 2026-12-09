@@ -203,11 +203,11 @@ void EnemyBoss1::InitAnimation()
 		//ループ回数と死亡アニメーションのIDが同じならtrue
 		bool isDeathIndex = i == deathID;
 
-		m_animData[i].afterEndPlayAnimIndex = isDeathIndex ? -1 : i;
+		m_animData[i].afterPlayAnimIndex = isDeathIndex ? -1 : i;
 		m_animData[i].isForcePlay = isDeathIndex ? true : false;
 	}
 
-	m_animData[shootID].afterEndPlayAnimIndex = moveID;
+	m_animData[shootID].afterPlayAnimIndex = moveID;
 
 	m_animController = std::make_unique<AnimationController>(m_graphHandle, m_animData, &m_transform.position);
 
