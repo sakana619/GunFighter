@@ -262,7 +262,7 @@ void EnemyBoss2::InitAnimation()
 		//ループ回数と死亡アニメーションのIDが同じならtrue
 		bool isDeathIndex = i == deathID;
 
-		m_animData[i].afterEndPlayAnimIndex = isDeathIndex ? -1 : i;
+		m_animData[i].afterPlayAnimIndex = isDeathIndex ? -1 : i;
 		m_animData[i].isForcePlay = isDeathIndex ? true : false;
 	}
 

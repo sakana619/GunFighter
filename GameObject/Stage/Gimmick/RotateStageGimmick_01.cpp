@@ -99,7 +99,7 @@ void RotateStageGimmick_01::Init()
 	for (int i = 0; i < animData.size(); i++) {
 		animData[i].index = i;
 		animData[i].isForcePlay = false;
-		animData[i].afterEndPlayAnimIndex = i;
+		animData[i].afterPlayAnimIndex = i;
 	}
 
 	m_animController = std::make_unique<AnimationController>(m_graphHandle, animData, &m_transform.position);

@@ -13,6 +13,14 @@ namespace {
 
 	constexpr Vector3 RESULT_MESSAGE_POS{ 140,200,0 };
 
+	constexpr int RESULT_MESSAGE_FONT_SIZE = 130;
+
+	constexpr int RESULT_MESSAGE_FONT_THICK = 20;
+
+	constexpr int SCENE_CHANGE_MESSAGE_FONT_SiZE = 50;
+
+	constexpr int SCENE_CHANGE_MESSAGE_FONT_THICK = 10;
+
 	const char* const GAMECLEAR_MESSAGE = "VICTORY";
 	const char* const GAMEOVER_MESSAGE = "YOU DIED";
 
@@ -58,13 +66,13 @@ ResultMenu::ResultMenu() :
 void ResultMenu::Init()
 {
 
-	int resultMessageFont = CreateFontToHandle(NULL, 130, 20, DX_FONTTYPE_EDGE);
+	int resultMessageFont = CreateFontToHandle(NULL, RESULT_MESSAGE_FONT_SIZE, RESULT_MESSAGE_FONT_THICK, DX_FONTTYPE_EDGE);
 
 	m_pResultMessage = AddUI<UIMessage>(resultMessageFont);
 	m_pResultMessage->SetPosition(RESULT_MESSAGE_POS);
 
 	//
-	int sceneChangeFont = CreateFontToHandle(NULL, 50, 10);
+	int sceneChangeFont = CreateFontToHandle(NULL, SCENE_CHANGE_MESSAGE_FONT_SiZE, SCENE_CHANGE_MESSAGE_FONT_THICK);
 
 	//ゲーム開始メッセージの設定
 	m_toGameMessage = AddUI<UIMessage>(sceneChangeFont);

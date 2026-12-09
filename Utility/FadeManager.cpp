@@ -5,6 +5,13 @@
 #include"MyMath.h"
 #include"../System/Game.h"
 
+namespace {
+
+	//フェードの最大値
+	constexpr int kFadeMax = 255;
+
+}
+
 FadeManager::FadeManager() :
 	m_color(Color::kBlack),
 	m_bright(0),
@@ -29,7 +36,7 @@ void FadeManager::Update(float deltaTime)
 	m_bright += m_speed * deltaTime;
 
 	//フェードの終了判定
-	if (m_bright > 255) {
+	if (m_bright > kFadeMax) {
 		//フェードイン開始
 		StartFadeIn(m_durationSec, m_color);
 
@@ -63,13 +70,13 @@ void FadeManager::StartFadeIn(float durationSec, int color)
 {
 	//設定
 	m_color = color;
-	m_speed = 255 / durationSec;
+	m_speed = kFadeMax / durationSec;
 	m_speed = -m_speed;
 	m_durationSec = durationSec;
 	m_isFading = true;
 
 	//明るさを設定
-	m_bright = 255;
+	m_bright = kFadeMax;
 
 }
 
@@ -77,7 +84,7 @@ void FadeManager::StartFadeOut(float durationSec, int color)
 {
 	//設定
 	m_color = color;
-	m_speed = 255 / durationSec;
+	m_speed = kFadeMax / durationSec;
 	m_durationSec = durationSec;
 	m_isFading = true;
 

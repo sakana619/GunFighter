@@ -12,6 +12,10 @@
 
 namespace {
 
+	constexpr int STAGE_MESSAGE_FONT_SiZE = 50;
+
+	constexpr int STAGE_MESSAGE_FONT_THICK = 10;
+
 	const char* const STAGE_SELECT_MESSAGE = "ボスを選択";
 
 	constexpr Vector3 STAGE_SELECT_MESSAGE_POS{ 290.0f, 20.0f, 0.0f };
@@ -48,7 +52,7 @@ StageSelectMenu::StageSelectMenu() :
 void StageSelectMenu::Init()
 {
 
-	m_stageFont = CreateFontToHandle(NULL, 50, 10);
+	m_stageFont = CreateFontToHandle(NULL, STAGE_MESSAGE_FONT_SiZE, STAGE_MESSAGE_FONT_THICK);
 
 	//ステージ選択のメッセージの設定
 	m_pSelectMessage = AddUI<UIMessage>(m_stageFont);

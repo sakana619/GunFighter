@@ -134,13 +134,13 @@ void TitleMenu::ClampSelectIndex()
 void TitleMenu::SetSelectImagePos(int index)
 {
 
-	SelectEffect indexEffect = static_cast<SelectEffect>(index);
+	SelectEffect effectIndex = static_cast<SelectEffect>(index);
 
 	//À•W‚ÌÝ’è
-	if (indexEffect == SelectEffect::ToStageSelect) {
+	if (effectIndex == SelectEffect::ToStageSelect) {
 		m_pSelectImage->SetPosition(STAGE_SELECT_MESSAGE_POS + SELECT_IMAGE_OFFSET_POS);
 	}
-	if (indexEffect == SelectEffect::ToEnd) {
+	if (effectIndex == SelectEffect::ToEnd) {
 		m_pSelectImage->SetPosition(END_MESSAGE_POS + SELECT_IMAGE_OFFSET_POS);
 	}
 

@@ -38,11 +38,11 @@ void BulletBase::Init()
 	int noramlAnimID = static_cast<int>(Animation::BulletAnimation::Normal);
 	m_animData[noramlAnimID].index = noramlAnimID;
 	m_animData[noramlAnimID].isForcePlay = false;
-	m_animData[noramlAnimID].afterEndPlayAnimIndex = noramlAnimID;
+	m_animData[noramlAnimID].afterPlayAnimIndex = noramlAnimID;
 	//アニメーションの設定
 	m_animData[HIT_ANIMATION_ID].index = HIT_ANIMATION_ID;
 	m_animData[HIT_ANIMATION_ID].isForcePlay = false;
-	m_animData[HIT_ANIMATION_ID].afterEndPlayAnimIndex = -1;
+	m_animData[HIT_ANIMATION_ID].afterPlayAnimIndex = -1;
 
 	m_animController = std::make_unique<AnimationController>(m_graphHandle, m_animData, &m_transform.position);
 
