@@ -209,6 +209,7 @@
     <ClInclude Include="GameObject\Stage\Gimmick\BarrierGeneratorGimmick_02.h" />
     <ClInclude Include="GameObject\Stage\Gimmick\GimmickData.h" />
     <ClInclude Include="GameObject\Stage\Gimmick\StageGimmick.h" />
+    <ClInclude Include="System\SoundFilePathData.h" />
     <ClInclude Include="UI\UIAnimationImage.h" />
     <ClInclude Include="GameObject\Character\Enemy\Boss2\Boss2StateDeath.h" />
     <ClInclude Include="GameObject\Character\Enemy\Boss2\Boss2StateHipDrop.h" />

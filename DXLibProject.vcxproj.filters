@@ -433,5 +433,8 @@
     <ClInclude Include="GameObject\Barrier\Barrier.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
+    <ClInclude Include="System\SoundFilePathData.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
