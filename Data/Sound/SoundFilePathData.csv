@@ -1,0 +1,15 @@
+ID,Comment,filePath
+0,タイトルBGM,.\\Resource\\BGM\\GameClear.mp3
+1,ゲームシーンBGM,.\\Resource\\BGM\\GameScene.mp3
+2,クリアBGM,.\\Resource\\BGM\\Title.mp3
+3,ゲームオーバーBGM,.\\Resource\\BGM\\GameOver.mp3
+100,射撃,.\\Resource\\SE\\ShootSE.wav
+101,ジャンプ,.\\Resource\\SE\\JumpSE.mp3
+102,ダメージ,.\\Resource\\SE\\DamageSE.mp3
+103,着地,.\\Resource\\SE\\LandingSE.mp3
+104,敵の死亡,.\\Resource\\SE\\EnemyDeath.mp3
+105,ステージのクリア,.\\Resource\\SE\\StageClear.mp3
+106,爆発,.\\Resource\\SE\\ExplosionSE.mp3
+107,バリアの起動,.\\Resource\\SE\\ActivateBarrierSE.mp3
+108,カーソルの移動,.\\Resource\\SE\\CursorMoveSE.mp3
+109,決定音,.\\Resource\\SE\\DecideSE.mp3

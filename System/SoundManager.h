@@ -1,5 +1,7 @@
 #pragma once
 #include<array>
+#include<unordered_map>
+#include"../System/SoundFilePathData.h"
 
 namespace Sound {
 
@@ -93,6 +95,11 @@ private:
 	SoundManager& operator=(const SoundManager&&) = delete;
 
 	/// <summary>
+	/// リソースのファイルパス読み込み
+	/// </summary>
+	void LoadFilePath();
+
+	/// <summary>
 	/// BGMの読み込み
 	/// </summary>
 	void LoadBgm();
@@ -128,6 +135,11 @@ private:
 	/// SEのハンドル
 	/// </summary>
 	std::array<int, static_cast<int>(Sound::SE::Max)>m_seHandles;
+
+	/// <summary>
+	/// サウンドのリソースのファイルパスデータ
+	/// </summary>
+	std::unordered_map<int, SoundFilePathData>m_filePathData;
 
 	/// <summary>
 	/// 読み込みしたか

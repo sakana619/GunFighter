@@ -3,26 +3,12 @@
 
 #include"DxLib.h"
 #include<cassert>
+#include"../Utility/Loader/DataLoader.h"
 
 namespace {
 
-    //BGMのファイルパス
-    const char* const TITLE_BGM_FILE_PATH = ".\\Resource\\BGM\\GameClear.mp3";
-    const char* const GAME_SCENE_BGM_FILE_PATH = ".\\Resource\\BGM\\GameScene.mp3";
-    const char* const CLEAR_BGM_FILE_PATH = ".\\Resource\\BGM\\Title.mp3";
-    const char* const GAMEOVER_BGM_FILE_PATH = ".\\Resource\\BGM\\GameOver.mp3";
-
-    //SEのファイルパス
-    const char* const SHOOT_SE_FILE_PATH = ".\\Resource\\SE\\ShootSE.wav";
-    const char* const JUMP_SE_FILE_PATH = ".\\Resource\\SE\\JumpSE.mp3";
-    const char* const DAMAGE_SE_FILE_PATH = ".\\Resource\\SE\\DamageSE.mp3";
-    const char* const LANDING_SE_FILE_PATH = ".\\Resource\\SE\\LandingSE.mp3";
-    const char* const ENEMY_DEATH_SE_FILE_PATH = ".\\Resource\\SE\\EnemyDeath.mp3";
-    const char* const STAGE_CLEAR_SE_FILE_PATH = ".\\Resource\\SE\\StageClear.mp3";
-    const char* const EXPLOSION_SE_FILE_PATH = ".\\Resource\\SE\\ExplosionSE.mp3";
-    const char* const ACTIVATE_BARRIER_SE_FILE_PATH = ".\\Resource\\SE\\ActivateBarrierSE.mp3";
-    const char* const CURSOR_MOVE_SE_FILE_PATH = ".\\Resource\\SE\\CursorMoveSE.mp3";
-    const char* const DECIDE_SE_FILE_PATH = ".\\Resource\\SE\\DecideSE.mp3";
+    //サウンド素材のファイルパスのファイルパス
+    const char* const RESOURCE_FILE_PATH_DATA_FILE_PATH = ".\\Data\\Sound\\SoundFilePathData.csv";
 
     //音量のデフォルト
     constexpr int DEFAULT_VOLUME = 160;
@@ -35,6 +21,7 @@ namespace {
 SoundManager::SoundManager() :
     m_bgmHandles(),
     m_seHandles(),
+    m_filePathData(),
     m_isLoaded(false),
     m_currentVolume(DEFAULT_VOLUME),
     m_nextVolume(0),
@@ -62,6 +49,8 @@ void SoundManager::Init()
     //読み込んでいたらスルー
     if (m_isLoaded)return;
 
+    //ファイルパスデータの読み込み
+    LoadFilePath();
     //音の読み込み
     LoadBgm();
     LoadSe();
@@ -169,16 +158,36 @@ void SoundManager::UpdateFade(float deltaTime)
 
 }
 
+void SoundManager::LoadFilePath()
+{
+    //ファイルパスデータの読み込み
+    auto filePathDataList = DataLoader::LoadMasterData<SoundFilePathData>(RESOURCE_FILE_PATH_DATA_FILE_PATH);
+
+    for (const auto& filePathData : filePathDataList) {
+        //IDでのデータ設定
+        m_filePathData[filePathData.ID] = filePathData;
+    }
+
+}
+
 void SoundManager::LoadBgm()
 {
-    //BGMの読み込み
-    m_bgmHandles[static_cast<int>(Sound::BGM::TitleScene)] = LoadSoundMem(TITLE_BGM_FILE_PATH);
-    m_bgmHandles[static_cast<int>(Sound::BGM::GameScene)] = LoadSoundMem(GAME_SCENE_BGM_FILE_PATH);
-    m_bgmHandles[static_cast<int>(Sound::BGM::ClearScene)] = LoadSoundMem(CLEAR_BGM_FILE_PATH);
-    m_bgmHandles[static_cast<int>(Sound::BGM::GameOverScene)] = LoadSoundMem(GAMEOVER_BGM_FILE_PATH);
+    //BGMの読み込み、初期化
+    for (int i = 0; i < m_bgmHandles.size();i++) {
+        //BGMのハンドル
+        int bgm = m_bgmHandles[i];
 
-    //BGMの初期化
-    for (auto& bgm : m_bgmHandles) {
+        //データを探す
+        auto it = m_filePathData.find(i);
+        //見つからなかったら
+        if (it == m_filePathData.end()) {
+            assert(false && "BGMのデータのIDが見つかりません");
+            continue;
+        }
+
+        //BGMの読み込み
+        bgm = LoadSoundMem(it->second.filePath.c_str());
+
         //読み込みが失敗していたら警告
         assert(bgm != -1);
         //音量の調整
@@ -190,20 +199,22 @@ void SoundManager::LoadBgm()
 
 void SoundManager::LoadSe()
 {
-    //SEの読み込み
-    m_seHandles[static_cast<int>(Sound::SE::Shoot)] = LoadSoundMem(SHOOT_SE_FILE_PATH);
-    m_seHandles[static_cast<int>(Sound::SE::Jump)] = LoadSoundMem(JUMP_SE_FILE_PATH);
-    m_seHandles[static_cast<int>(Sound::SE::Damage)] = LoadSoundMem(DAMAGE_SE_FILE_PATH);
-    m_seHandles[static_cast<int>(Sound::SE::Landing)] = LoadSoundMem(LANDING_SE_FILE_PATH);
-    m_seHandles[static_cast<int>(Sound::SE::EnemyDeath)] = LoadSoundMem(ENEMY_DEATH_SE_FILE_PATH);
-    m_seHandles[static_cast<int>(Sound::SE::StageClear)] = LoadSoundMem(STAGE_CLEAR_SE_FILE_PATH);
-    m_seHandles[static_cast<int>(Sound::SE::Explosion)] = LoadSoundMem(EXPLOSION_SE_FILE_PATH);
-    m_seHandles[static_cast<int>(Sound::SE::ActivateBarrier)] = LoadSoundMem(ACTIVATE_BARRIER_SE_FILE_PATH);
-    m_seHandles[static_cast<int>(Sound::SE::CursorMove)] = LoadSoundMem(CURSOR_MOVE_SE_FILE_PATH);
-    m_seHandles[static_cast<int>(Sound::SE::Decide)] = LoadSoundMem(DECIDE_SE_FILE_PATH);
 
-    //SEの初期化
-    for (auto& se : m_seHandles) {
+    //SEの読み込み、初期化
+    for (int i = 0; i < m_seHandles.size(); i++) {
+        //SEのハンドル
+        int se = m_seHandles[i];
+        //データを探す
+        auto it = m_filePathData.find(i + SoundFilePathDataConst::SE_ID_OFF_SET);
+        //見つからなかったら
+        if (it == m_filePathData.end()) {
+            assert(false && "SEのデータのIDが見つかりません");
+            continue;
+        }
+
+        //SEの読み込み
+        se = LoadSoundMem(it->second.filePath.c_str());
+
         //読み込みが失敗していたら警告
         assert(se != -1);
         //音量の調整
